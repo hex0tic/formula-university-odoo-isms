@@ -36,7 +36,18 @@ class TestCampusIncidentPortal(HttpCase):
             "description": "A fake invitation to a grade portal arrived in my inbox.",
         })
         self.assertEqual(response.status_code, 200)
-        self.assertIn("Мэдээллийг хүлээн авлаа", response.text)
+        doc = fromstring(response.text)
+        if doc.xpath("//body/@data-atlas-screen") in (["S09A"], ["T07"]):
+            receipt = doc.xpath("//main//*[@role='status' or "
+                                "contains(concat(' ',normalize-space(@class),' '),' notice ')]")
+            case = self.env["isms.incident"].sudo().search([
+                ("reporter_id", "=", user.id), ("name", "=", title),
+            ])
+            self.assertEqual(len(case), 1)
+            confirmations = {element for element in receipt if case.code in element.text_content()}
+            self.assertEqual(len(confirmations), 1, "The report receipt must show the saved case number")
+        else:
+            self.assertIn("Мэдээллийг хүлээн авлаа", response.text)
         return response
 
     def test_student_and_teacher_can_report_without_direct_isms_access(self):

@@ -190,7 +190,13 @@ class TestStudentPortal(CampusPortalFixtures, HttpCase):
         allowed = self.url_open("/campus/teacher", allow_redirects=False)
         self.assertEqual(allowed.status_code, 200)
         self.assertIn("Миний хичээлүүд", allowed.text)
-        self.assertIn("/odoo/action-campus_portal.action_campus_teacher_portal", allowed.text)
+        if self.env["ir.module.module"].search_count([
+            ("name", "=", "formula_atlas_exact"), ("state", "=", "installed"),
+        ]):
+            self.assertIn('data-atlas-screen="T01"', allowed.text)
+            self.assertIn('href="/campus/teacher#teacher-attendance-work"', allowed.text)
+        else:
+            self.assertIn("/odoo/action-campus_portal.action_campus_teacher_portal", allowed.text)
 
     def test_student_is_portal_user_and_cannot_open_backend(self):
         self.assertTrue(self.student_a_user.has_group("base.group_portal"))

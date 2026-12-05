@@ -7,6 +7,7 @@ it simulates in its docstring. A failing test is a real finding and its assertio
 import ast
 import logging
 import os
+from pathlib import Path
 
 import odoo
 from odoo import Command
@@ -18,7 +19,6 @@ from odoo.tests import TransactionCase, new_test_user, tagged
 
 _logger = logging.getLogger(__name__)
 PWD = "Sec-Test-Pass-2026"
-CUSTOM_ADDON_MARKER = "extra-addons"
 
 
 def _export_values(recordset, fields):
@@ -320,9 +320,16 @@ class TestSecurityRegressions(TransactionCase):
     def _source_route_inventory(self):
         """Parse every custom addon source file (AST, no import) and collect each http.route call."""
         inventory = []
+        # Odoo may resolve an add-on through the Atlas symlink directory.
+        # Choose roots from representative add-ons after resolving those links.
+        sources = {Path(__file__).resolve().parents[2]}
+        for name in ("university_isms", "formula_atlas_exact"):
+            module = odoo.modules.module.get_module_path(name, display_warning=False)
+            if module:
+                sources.add(Path(module).resolve().parent)
         for name in odoo.modules.get_modules():
             path = odoo.modules.module.get_module_path(name) or ""
-            if CUSTOM_ADDON_MARKER not in path:
+            if not path or Path(path).resolve().parent not in sources:
                 continue
             for root, dirs, files in os.walk(path):
                 dirs[:] = [d for d in dirs if d not in ("tests", "__pycache__", "static")]
@@ -353,10 +360,14 @@ class TestSecurityRegressions(TransactionCase):
     def test_21_custom_http_routes_keep_csrf_enabled(self):
         """Attack: cross-site request forgery against a state-changing route that disables the
         CSRF token (csrf=False) while accepting POST with auth='user' or auth='public'.
-        Inventory: every http.route call in the custom addons (AST scan of the source), and the
-        routes of installed modules from the Odoo routing generator."""
+        Inventory: every http.route call in the custom addons (AST scan of the source)."""
         inventory = self._source_route_inventory()
         self.assertTrue(inventory, "route inventory is empty: the scan did not find any http.route")
+        if self.env["ir.module.module"].search_count([
+            ("name", "=", "formula_atlas_exact"), ("state", "=", "installed"),
+        ]):
+            self.assertTrue(any(e["module"] == "formula_atlas_exact" for e in inventory),
+                            "the active Atlas routes are missing from the inventory")
         for entry in inventory:
             _logger.info("SEC-04 route %(module)s %(file)s:%(line)s type=%(type)s auth=%(auth)s "
                          "csrf=%(csrf)s methods=%(methods)s", entry)

@@ -39,7 +39,14 @@ class TestTeacherWeb(CampusPortalFixtures, HttpCase):
         self.assertEqual(offering.status_code, 200)
         self.assertIn("Portal Student A", offering.text)
         self.assertNotIn("Portal Student B", offering.text)
-        self.assertIn("CP-R1", offering.text)
+        if 'data-atlas-screen="T02"' in offering.text:
+            sessions = self.url_open(f"{ROOT}/offerings/{self.offering_x.id}?tab=sessions")
+            self.assertEqual(sessions.status_code, 200)
+            self.assertIn("CP-R1", sessions.text)
+            self.assertIn(f'href="{ROOT}/sessions/{self.session_x.id}"', sessions.text)
+            self.assertNotIn("CP-R2", sessions.text)
+        else:
+            self.assertIn("CP-R1", offering.text)
         self.assertEqual(self.url_open(f"{ROOT}/notifications").status_code, 200)
 
     def test_teachers_cannot_open_another_teachers_details(self):

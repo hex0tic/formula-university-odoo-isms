@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-06",
+  "base_main": "8ba22896199a9af19c21e8f870f82de32f01472f",
+  "fresh_tests": 402,
+  "recheck_tests": 402,
+  "atlas_route_declarations_checked": 21,
+  "restore": {
+    "verified_seconds": 99.93,
+    "tables": 21,
+    "attachments": 742,
+    "hashes_match": true
+  },
+  "upgrade_row_counts": {
+    "assets": 18,
+    "attachments": 742,
+    "enrollments": 5,
+    "incidents": 24,
+    "risks": 16,
+    "students": 5
+  },
+  "upgrade_smoke": [
+    "public_home",
+    "admissions",
+    "login",
+    "student_role",
+    "faculty_role",
+    "student_own_pdf",
+    "student_denied_faculty_portal"
+  ],
+  "scheduler": {
+    "scheduled_control": "FND-2026-0001",
+    "control_runs": [
+      "scheduled_fail",
+      "manual_pass"
+    ],
+    "same_window_deduplicated": true,
+    "independent_capa_closed": "CAPA-2026-0001",
+    "owner_self_verification_blocked": true,
+    "overlapping_grants": [
+      "expired",
+      "expired"
+    ],
+    "preexisting_role_retained": true
+  },
+  "concurrency": {
+    "concurrent_grade_approval": [
+      "committed",
+      "denied"
+    ],
+    "grade_revision": 1,
+    "concurrent_final_seat": [
+      "committed",
+      "denied"
+    ],
+    "occupied_seats": 1
+  },
+  "scope": "Disposable local Atlas databases. No GitHub Actions, no changes to laptop 8072 or team database."
+}
