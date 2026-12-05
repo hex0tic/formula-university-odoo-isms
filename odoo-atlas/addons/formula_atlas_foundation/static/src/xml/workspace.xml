@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="formula_atlas_foundation.WebClient" t-inherit="web.WebClient" t-inherit-mode="extension">
+        <xpath expr="//ActionContainer" position="replace">
+            <div class="atlas-webclient">
+                <AtlasWorkspace t-if="!state.fullscreen"/>
+                <main class="atlas-action" id="atlas-workspace-content" tabindex="-1">
+                    <ActionContainer/>
+                </main>
+            </div>
+        </xpath>
+    </t>
+
+    <t t-name="formula_atlas_foundation.Header" t-inherit="web.NavBar" t-inherit-mode="extension">
+        <xpath expr="//nav" position="inside">
+            <a href="#atlas-workspace-content" class="atlas-skip">Үндсэн агуулга руу</a>
+            <div class="atlas-backend-brand">
+                <span class="atlas-mark" aria-hidden="true"><i/><i/><i/></span>
+                <span><strong>FORMULA ATLAS</strong><small>Дотоод ажлын орчин</small></span>
+            </div>
+        </xpath>
+    </t>
+
+    <t t-name="formula_atlas_foundation.Workspace">
+        <aside t-att-data-atlas-role="role" class="atlas-workspace-nav">
+            <div class="atlas-nav-tools">
+                <button t-ref="launcher" class="atlas-search-trigger" type="button" t-on-click="openSearch" aria-haspopup="dialog">
+                    <i class="fa fa-search" aria-hidden="true"/> Цэс хайх
+                </button>
+                <label class="atlas-appearance">
+                    <span>Харагдац</span>
+                    <select t-att-value="state.appearance" t-on-change="changeAppearance">
+                        <option value="system" t-att-selected="state.appearance === 'system'">Системийн</option>
+                        <option value="light" t-att-selected="state.appearance === 'light'">Цайвар</option>
+                        <option value="dark" t-att-selected="state.appearance === 'dark'">Бараан</option>
+                    </select>
+                </label>
+            </div>
+            <details class="atlas-mobile-nav" t-ref="mobileNav">
+                <summary><i class="fa fa-th-large" aria-hidden="true"/> Ажлын хэсгүүд</summary>
+                <t t-call="formula_atlas_foundation.MenuTree"/>
+            </details>
+            <div class="atlas-desktop-nav"><t t-call="formula_atlas_foundation.MenuTree"/></div>
+
+            <dialog class="atlas-quick-search" t-ref="dialog" aria-labelledby="atlas-search-title" t-on-close="restoreFocus" t-on-keydown="onSearchKey">
+                <div class="atlas-search-head">
+                    <h2 id="atlas-search-title">Ажлын хэсэг хайх</h2>
+                    <button type="button" t-on-click="closeSearch" class="atlas-dialog-close" aria-label="Хаах">×</button>
+                </div>
+                <label for="atlas-search-field">Зөвшөөрөгдсөн цэсийн нэр</label>
+                <input id="atlas-search-field" type="search" t-ref="queryField" t-model="state.query" placeholder="Жишээ: Эрсдэл"/>
+                <p class="atlas-no-results" t-if="!searchResults.length" role="status">Тохирох цэс олдсонгүй.</p>
+                <ul class="atlas-search-results">
+                    <li t-foreach="searchResults" t-as="result" t-key="result.menu.id">
+                        <button type="button" t-on-click="() => this.select(result.menu)">
+                            <strong t-esc="result.menu.name"/><small t-esc="result.trail"/>
+                        </button>
+                    </li>
+                </ul>
+            </dialog>
+        </aside>
+    </t>
+
+    <t t-name="formula_atlas_foundation.MenuTree">
+        <nav aria-label="Эрхтэй ажлын хэсгүүд">
+            <section t-foreach="groups" t-as="group" t-key="group.label">
+                <p class="atlas-nav-caption" t-esc="group.label"/>
+                <ul>
+                    <li t-foreach="group.apps" t-as="menu" t-key="menu.id">
+                        <t t-call="formula_atlas_foundation.MenuItem"/>
+                    </li>
+                </ul>
+            </section>
+        </nav>
+    </t>
+    <t t-name="formula_atlas_foundation.MenuItem">
+        <details t-if="menu.childrenTree.length" t-att-open="currentApp?.id === menu.id || (state.selected === menu.id)">
+            <summary t-esc="menu.name"/>
+            <ul>
+                <li t-if="menu.actionID &amp;&amp; !menu.childrenTree.some(child => child.actionID === menu.actionID)">
+                    <button type="button" t-att-disabled="state.pending" t-on-click="() => this.select(menu)">Үндсэн дэлгэц</button>
+                </li>
+                <li t-foreach="menu.childrenTree" t-as="child" t-key="child.id">
+                    <t t-call="formula_atlas_foundation.MenuItem">
+                        <t t-set="menu" t-value="child"/>
+                    </t>
+                </li>
+            </ul>
+        </details>
+        <button t-elif="menu.actionID" type="button" t-att-disabled="state.pending" t-att-aria-current="state.selected === menu.id ? 'page' : undefined" t-on-click="() => this.select(menu)" t-esc="menu.name"/>
+    </t>
+</templates>

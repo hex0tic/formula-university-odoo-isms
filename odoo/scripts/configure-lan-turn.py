@@ -40,8 +40,11 @@ for kind, suffix in [('stun', ':3478'), ('turn', ':3478?transport=udp'), ('turn'
         row.write(vals)
     else:
         Ice.create(vals)
+params = env['ir.config_parameter'].sudo()
+params.set_param('web.base.url', 'https://' + p['ip'] + ':8443')
+params.set_param('web.base.url.freeze', 'True')
 env.cr.commit()
-print('LAN ICE CONFIGURED: STUN + authenticated TURN UDP/TCP')
+print('LAN ICE CONFIGURED: STUN, authenticated TURN UDP/TCP, and Odoo base URL')
 """.replace('PAYLOAD', repr(payload))
 result = subprocess.run(['docker', 'exec', '-i', 'isms-odoo', 'odoo', 'shell', '-c',
     '/etc/odoo/odoo.conf', '-d', 'orgil_isms', '--no-http', '--logfile=/dev/null'],

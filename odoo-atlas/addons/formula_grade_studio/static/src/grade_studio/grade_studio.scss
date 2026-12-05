@@ -1,0 +1,460 @@
+// Grade Change Approval Studio.
+// Colours come from the Formula design system tokens (--fds-*) when that addon is
+// loaded; the hex values after each var() are fallbacks so the studio still renders
+// correctly without it. No min()/max()/clamp() calls are used here on purpose:
+// libsass mixes units in those functions badly, so widths use plain values.
+
+.o_formula_grade_studio {
+    .fgs {
+        --fgs-bg: var(--fds-bg, #f5f7fa);
+        --fgs-surface: var(--fds-surface, #ffffff);
+        --fgs-surface-raised: var(--fds-surface-raised, #ffffff);
+        --fgs-border: var(--fds-border, #d9dee7);
+        --fgs-text: var(--fds-text, #1b2230);
+        --fgs-text-muted: var(--fds-text-muted, #5b6474);
+        --fgs-primary: var(--fds-primary, #1f5fa8);
+        --fgs-primary-text: var(--fds-primary-text, #ffffff);
+        --fgs-primary-soft: var(--fds-primary-soft, #e4eefb);
+        --fgs-danger: var(--fds-danger, #b42318);
+        --fgs-danger-text: var(--fds-danger-text, #b42318);
+        --fgs-success-text: var(--fds-success-text, #1d7a46);
+        --fgs-warning-text: var(--fds-warning-text, #9a5b00);
+        --fgs-danger-soft: var(--fds-danger-soft, #fdecea);
+        --fgs-warning: var(--fds-warning, #9a5b00);
+        --fgs-warning-soft: var(--fds-warning-soft, #fff4e0);
+        --fgs-success: var(--fds-success, #1d7a46);
+        --fgs-success-soft: var(--fds-success-soft, #e6f5ec);
+        --fgs-focus: var(--fds-focus, #1f5fa8);
+        --fgs-radius: var(--fds-radius-md, 8px);
+        --fgs-radius-sm: var(--fds-radius-sm, 6px);
+        --fgs-space: var(--fds-space-3, 12px);
+        --fgs-font: var(--fds-font-family, inherit);
+
+        box-sizing: border-box;
+        padding: 16px;
+        color: var(--fgs-text);
+        font-family: var(--fgs-font);
+        background: var(--fgs-bg);
+        max-width: 1440px;
+        margin: 0 auto;
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        // Headings do not inherit colour in Odoo: set it explicitly on every level.
+        .fgs-h1, .fgs-h2, .fgs-h3 {
+            color: var(--fgs-text);
+            margin: 0;
+            font-weight: 600;
+        }
+        .fgs-h1 { font-size: 1.5rem; }
+        .fgs-h2 { font-size: 1.125rem; margin-bottom: 8px; }
+        .fgs-h3 { font-size: 1rem; margin-bottom: 8px; }
+
+        .fgs-text, .fgs-sub, .fgs-hint {
+            color: var(--fgs-text-muted);
+            margin: 0 0 var(--fgs-space);
+            line-height: 1.5;
+        }
+        .fgs-hint { font-size: 0.875rem; margin-top: 6px; margin-bottom: 0; }
+        .fgs-prewrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+        .fgs-num { font-variant-numeric: tabular-nums; }
+
+        .fgs-header {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--fgs-space);
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+        .fgs-heading { flex: 1 1 320px; }
+
+        .fgs-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .fgs-queue, .fgs-detail, .fgs-card, .fgs-state {
+            background: var(--fgs-surface);
+            border: 1px solid var(--fgs-border);
+            border-radius: var(--fgs-radius);
+            padding: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        // Filter chips are real buttons: keyboard users tab to them and press Enter/Space.
+        .fgs-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .fgs-chip {
+            display: inline-flex;
+            gap: 6px;
+            align-items: center;
+            padding: 6px 10px;
+            border-radius: var(--fgs-radius-sm);
+            border: 1px solid var(--fgs-border);
+            background: var(--fgs-surface-raised);
+            color: var(--fgs-text);
+            cursor: pointer;
+            font: inherit;
+            font-size: 0.875rem;
+
+            &.is-active {
+                background: var(--fgs-primary-soft);
+                border-color: var(--fgs-primary);
+                color: var(--fgs-text);
+                font-weight: 600;
+            }
+        }
+        .fgs-count {
+            font-variant-numeric: tabular-nums;
+            color: var(--fgs-text-muted);
+        }
+
+        .fgs-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .fgs-row {
+            width: 100%;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 10px 12px;
+            border-radius: var(--fgs-radius-sm);
+            border: 1px solid var(--fgs-border);
+            background: var(--fgs-surface-raised);
+            color: var(--fgs-text);
+            cursor: pointer;
+            font: inherit;
+
+            &.is-selected {
+                border-color: var(--fgs-primary);
+                background: var(--fgs-primary-soft);
+            }
+        }
+        .fgs-row-title { font-weight: 600; color: var(--fgs-text); }
+        .fgs-row-sub { font-size: 0.875rem; color: var(--fgs-text-muted); }
+        .fgs-row-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.8125rem;
+            color: var(--fgs-text-muted);
+            align-items: center;
+        }
+
+        .fgs-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid var(--fgs-border);
+            color: var(--fgs-text);
+            background: var(--fgs-surface-raised);
+
+            &.is-pending { background: var(--fgs-primary-soft); color: var(--fgs-text); }
+            &.is-ok { background: var(--fgs-success-soft); color: var(--fgs-success-text); }
+            &.is-warn { background: var(--fgs-warning-soft); color: var(--fgs-warning-text); }
+            &.is-muted { color: var(--fgs-text-muted); }
+        }
+
+        .fgs-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            padding: 8px 14px;
+            border-radius: var(--fgs-radius-sm);
+            border: 1px solid var(--fgs-border);
+            background: var(--fgs-surface-raised);
+            color: var(--fgs-text);
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+
+            &:disabled {
+                opacity: 0.55;
+                cursor: not-allowed;
+            }
+            &--primary {
+                background: var(--fgs-primary);
+                border-color: var(--fgs-primary);
+                color: #FFFFFF;
+            }
+            &--danger {
+                color: var(--fgs-danger-text);
+                border-color: var(--fgs-danger);
+            }
+        }
+
+        button:focus-visible,
+        .fgs-textarea:focus-visible {
+            outline: 3px solid var(--fgs-focus);
+            outline-offset: 2px;
+        }
+
+        .fgs-state {
+            text-align: left;
+            &--denied { border-style: dashed; }
+            &--error { border-color: var(--fgs-danger); }
+        }
+        .fgs-empty {
+            padding: 16px 0;
+            margin: 0;
+        }
+        .fgs-error-text { color: var(--fgs-danger-text); margin: 6px 0 0; font-weight: 600; }
+
+        .fgs-card { display: flex; flex-direction: column; gap: 16px; }
+        .fgs-detail-head {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .fgs-alert {
+            border-radius: var(--fgs-radius-sm);
+            padding: 12px;
+            border: 1px solid var(--fgs-warning);
+            background: var(--fgs-warning-soft);
+            color: var(--fgs-text);
+            &--warn { background: var(--fgs-warning-soft); }
+        }
+        .fgs-alert-title { font-weight: 700; margin: 0 0 4px; color: var(--fgs-text); }
+
+        .fgs-section {
+            border-top: 1px solid var(--fgs-border);
+            padding-top: 12px;
+        }
+
+        .fgs-compare {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+            margin: 0;
+        }
+        .fgs-compare-cell {
+            border: 1px solid var(--fgs-border);
+            border-radius: var(--fgs-radius-sm);
+            padding: 10px 12px;
+            background: var(--fgs-surface-raised);
+        }
+        .fgs-dt { font-size: 0.8125rem; color: var(--fgs-text-muted); margin: 0; }
+        .fgs-dd {
+            margin: 4px 0 0;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--fgs-text);
+            &.is-up { color: var(--fgs-success-text); }
+            &.is-down { color: var(--fgs-danger-text); }
+        }
+
+        .fgs-meta {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4px 12px;
+            margin: 0;
+            font-size: 0.9375rem;
+            dt { color: var(--fgs-text-muted); font-weight: 600; }
+            dd { margin: 0 0 6px; color: var(--fgs-text); }
+        }
+        .fgs-label {
+            display: block;
+            font-weight: 600;
+            margin: 8px 0 4px;
+            color: var(--fgs-text);
+        }
+
+        .fgs-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        .fgs-action { display: flex; flex-direction: column; }
+
+        .fgs-timeline, .fgs-audit-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .fgs-timeline-item, .fgs-audit-item {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2px;
+            padding-left: 12px;
+            border-left: 3px solid var(--fgs-primary-soft);
+            color: var(--fgs-text);
+            font-size: 0.9375rem;
+        }
+        .fgs-timeline-date { font-size: 0.8125rem; color: var(--fgs-text-muted); }
+        .fgs-audit-changes { font-family: monospace; font-size: 0.8125rem; color: var(--fgs-text-muted); }
+
+        .fgs-textarea {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: var(--fgs-radius-sm);
+            border: 1px solid var(--fgs-border);
+            background: var(--fgs-surface-raised);
+            color: var(--fgs-text);
+            font: inherit;
+            resize: vertical;
+        }
+        .fgs-dialog-body { color: var(--fgs-text); margin: 0 0 12px; }
+
+        // Wide screens: queue on the left, detail on the right.
+        @media (min-width: 768px) {
+            padding: 24px;
+
+            .fgs-compare { grid-template-columns: repeat(3, 1fr); }
+            .fgs-meta { grid-template-columns: 180px 1fr; }
+            .fgs-actions { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (min-width: 1024px) {
+            .fgs-layout {
+                grid-template-columns: 340px 1fr;
+                align-items: start;
+            }
+            .fgs-queue {
+                position: sticky;
+                top: 16px;
+                max-height: #{"calc(100vh - 160px)"};
+                overflow-y: auto;
+            }
+        }
+    }
+}
+
+.formula-atlas :is(.fgs, .fgs-dialog, .fgs-dialog-actions)[data-atlas-role="operations"] {
+    --fgs-bg: var(--atlas-canvas, #f7f4ee);
+    --fgs-surface: var(--atlas-paper, #fff);
+    --fgs-surface-raised: var(--fgs-surface);
+    --fgs-text: var(--atlas-ink, #182c30);
+    --fgs-text-muted: var(--atlas-muted, #526567);
+    --fgs-border: var(--atlas-border, #dfded5);
+    --fgs-primary: var(--atlas-accent, #72552e);
+    --fgs-primary-soft: var(--atlas-soft, #f6eddc);
+    --fgs-focus: var(--atlas-focus, #2563eb);
+    --fgs-radius: var(--atlas-radius, 16px);
+    --fgs-radius-sm: 10px;
+    --fgs-motion: var(--atlas-motion, 150ms);
+}
+
+.formula-atlas .o_formula_grade_studio .fgs[data-atlas-role="operations"] {
+    container-type: inline-size;
+    padding: clamp(14px, 2.2vw, 32px);
+    max-width: none;
+    min-height: 100%;
+    font-size: 14px;
+
+    .fgs-header, .fgs-layout { max-width: 1520px; margin-inline: auto; }
+    .fgs-header { align-items: flex-end; }
+    .fgs-h1 { font-size: clamp(25px, 3vw, 36px); font-weight: 750; letter-spacing: -.028em; }
+    .fgs-h2 { font-size: 19px; font-weight: 730; }
+    .fgs-sub { margin: 5px 0 0; }
+    .fgs-layout { grid-template-columns: minmax(0, 1fr); }
+    .fgs-queue { position: static; max-height: none; }
+    .fgs-queue, .fgs-detail { min-width: 0; padding: clamp(12px, 1.8vw, 20px); }
+    .fgs-card { border: 0; border-radius: 0; padding: 0; gap: 14px; }
+    .fgs-detail-head p { margin-bottom: 0; }
+    .fgs-list { gap: 0; }
+    .fgs-list-item + .fgs-list-item { border-top: 1px solid var(--fgs-border); }
+    .fgs-row {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: start;
+        gap: 8px;
+        min-height: 64px;
+        border-color: transparent;
+        padding: 10px 6px;
+        transition: background-color var(--fgs-motion) ease;
+    }
+    .fgs-row:hover:not(:disabled) { background: var(--fgs-primary-soft); }
+    .fgs-row:disabled { cursor: default; }
+    .fgs-row-icon {
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        background: var(--fgs-primary-soft);
+        color: var(--fgs-primary);
+    }
+    .fgs-row-identity { display: grid; min-width: 0; }
+    .fgs-row-status { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .fgs-badge.is-pending { color: var(--fgs-primary); background: var(--fgs-primary-soft); }
+    .fgs-score-section { padding-top: 0; border-top: 0; }
+    .fgs-compare {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin: 0;
+    }
+    .fgs-compare-cell { padding: 12px; border-radius: var(--fgs-radius-sm); background: var(--fgs-bg); }
+    .fgs-compare-old { background: var(--fgs-bg); }
+    .fgs-compare-new { background: var(--fgs-primary-soft); }
+    .fgs-compare-new .fgs-dd { color: var(--fgs-primary); }
+    .fgs-compare :is(.fgs-compare-old, .fgs-compare-new) .fgs-dd { font-size: clamp(23px, 3.2vw, 36px); }
+    .fgs-compare .fgs-compare-delta { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 8px; background: none; border: 0; padding: 0; }
+    .fgs-compare-delta .fgs-dd { font-size: 14px; }
+    .fgs-btn, .fgs-chip { min-height: 44px; }
+    .fgs-btn--primary { background: var(--fgs-primary); color: var(--fds-on-action, #fff); }
+
+    @container (min-width: 720px) {
+        .fgs-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .fgs-row { transition: none; }
+    }
+}
+
+.formula-atlas .fgs-decision-modal {
+    border-radius: var(--atlas-radius, 16px);
+    background: var(--atlas-paper, var(--fds-surface, #fff));
+    color: var(--atlas-ink, var(--fds-text, #182c30));
+
+    .modal-header, .modal-footer { border-color: var(--atlas-border, #dfded5); }
+    .modal-title { font-weight: 730; }
+    .fgs-dialog-body { color: var(--fgs-text-muted); }
+    .fgs-label { display: block; color: var(--fgs-text); font-weight: 650; margin-bottom: 5px; }
+    .fgs-textarea {
+        width: 100%;
+        padding: 9px;
+        border: 1px solid var(--fgs-border);
+        border-radius: var(--fgs-radius-sm);
+        color: var(--fgs-text);
+        background: var(--fgs-surface);
+        resize: vertical;
+    }
+    .fgs-error-text { margin: 6px 0 0; color: var(--fds-danger-text, #a83545); }
+    .fgs-dialog-actions { display: flex; justify-content: space-between; gap: 8px; width: 100%; }
+    .fgs-btn {
+        min-height: 44px;
+        padding: 8px 14px;
+        border: 1px solid var(--fgs-border);
+        border-radius: var(--fgs-radius-sm);
+        color: var(--fgs-text);
+        background: var(--fgs-surface);
+        font-weight: 650;
+    }
+    .fgs-btn--danger { background: #a83545; color: #fff; border-color: #a83545; }
+    .fgs-btn:disabled { opacity: .6; }
+    :is(.fgs-btn, .fgs-textarea):focus-visible { outline: 2px solid var(--fgs-focus); outline-offset: 2px; }
+}

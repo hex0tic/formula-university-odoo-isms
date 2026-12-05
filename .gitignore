@@ -11,6 +11,9 @@
 # Local runtime state and generated caches
 /odoo/logs/
 /management/runtime.lock
+/reports/backup/
+/Formula_Atlas_Redesign_Package/
+.ruff_cache/
 __pycache__/
 *.py[cod]
 .venv/

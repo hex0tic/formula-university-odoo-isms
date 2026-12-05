@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-05",
+  "timezone": "Asia/Ulaanbaatar",
+  "github": {
+    "pull_request": 3,
+    "merge": "161742195f6a7a21b0ea92745033b5cb56eafc57",
+    "workflow": "disabled_and_removed"
+  },
+  "lan": {
+    "tls_ca_verification": true,
+    "public_page": "HTTP 200",
+    "student_portal": "PASS",
+    "student_pdf_transcript": "PASS",
+    "teacher_portal": "PASS"
+  },
+  "mfa": {
+    "environment": "laptop-only copy",
+    "local_access_and_mfa_suite": 32,
+    "totp_sign_in_roles": [
+      "reviewer",
+      "CISO"
+    ],
+    "unenrolled_protected_action": "blocked",
+    "main_mfa_policy_enforced": false
+  },
+  "admissions": {
+    "reference": "ADM-2026-00002",
+    "application_to_first_portal_login": "PASS",
+    "smtp": "laptop Mailpit only"
+  },
+  "isms": {
+    "case": "CLASSROOM-ISMS-01",
+    "grade_request": "GCR/2026/00078",
+    "grade_change": [
+      78,
+      84
+    ],
+    "helpdesk_stages_verified": 5,
+    "separate_approval_and_audit": true,
+    "evidence_digest": "match",
+    "rehearsal_state_rolled_back": true
+  },
+  "finance": {
+    "invoice": "INV/2026/00001",
+    "currency": "MNT",
+    "tuition": 1000000,
+    "scholarship": 250000,
+    "offline_payment": 750000,
+    "balance": 0,
+    "portal_ownership": "PASS",
+    "online_providers": "disabled"
+  },
+  "restore": {
+    "team_database_seconds": 76.48,
+    "classroom_copy_seconds": 102.44,
+    "stored_and_plaintext_hashes_ok": true,
+    "attachments_ok": true,
+    "counts_match": true,
+    "modules_match": true,
+    "offsite_configured": false
+  },
+  "external_integrations": {
+    "mode": "offline rehearsal; outbound disabled",
+    "sso": "verified claims fixture and RBAC mapping, no live identity provider",
+    "moodle": "mock service response only",
+    "siem": "mock receiver with pseudonymized payload"
+  }
+}

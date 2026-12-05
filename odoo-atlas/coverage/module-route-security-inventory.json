@@ -1,0 +1,634 @@
+[
+  {
+    "name": "campus_academic_plus",
+    "version": "18.0.1.0.0",
+    "manifest": "odoo/addons/campus_academic_plus/__manifest__.py",
+    "depends": [
+      "campus_university"
+    ],
+    "static_assets": [],
+    "security_files": [
+      "odoo/addons/campus_academic_plus/security/campus_academic_plus_security.xml",
+      "odoo/addons/campus_academic_plus/security/ir.model.access.csv"
+    ],
+    "routes": []
+  },
+  {
+    "name": "campus_isms_bridge",
+    "version": "18.0.1.2.0",
+    "manifest": "odoo-atlas/addons/campus_isms_bridge/__manifest__.py",
+    "depends": [
+      "campus_university",
+      "campus_portal",
+      "university_isms"
+    ],
+    "static_assets": [
+      "web.assets_backend"
+    ],
+    "security_files": [
+      "odoo-atlas/addons/campus_isms_bridge/security/bridge_groups.xml"
+    ],
+    "routes": [
+      {
+        "function": "incident_form",
+        "source": "odoo-atlas/addons/campus_isms_bridge/controllers/incident.py",
+        "route_declaration": "http.route('/my/campus/incidents', type='http', auth='user', website=True, methods=['GET'])"
+      },
+      {
+        "function": "submit_incident",
+        "source": "odoo-atlas/addons/campus_isms_bridge/controllers/incident.py",
+        "route_declaration": "http.route('/my/campus/incidents', type='http', auth='user', website=True, methods=['POST'], csrf=True)"
+      }
+    ]
+  },
+  {
+    "name": "campus_portal",
+    "version": "18.0.1.0.0",
+    "manifest": "odoo-atlas/addons/campus_portal/__manifest__.py",
+    "depends": [
+      "campus_university",
+      "campus_academic_plus",
+      "portal",
+      "web"
+    ],
+    "static_assets": [
+      "web.assets_frontend",
+      "web.assets_backend"
+    ],
+    "security_files": [],
+    "routes": [
+      {
+        "function": "home",
+        "source": "odoo-atlas/addons/campus_portal/controllers/student.py",
+        "route_declaration": "http.route()"
+      },
+      {
+        "function": "campus_overview",
+        "source": "odoo-atlas/addons/campus_portal/controllers/student.py",
+        "route_declaration": "http.route(['/my/campus'], type='http', auth='user', website=True)"
+      },
+      {
+        "function": "campus_grades",
+        "source": "odoo-atlas/addons/campus_portal/controllers/student.py",
+        "route_declaration": "http.route(['/my/campus/grades'], type='http', auth='user', website=True)"
+      },
+      {
+        "function": "campus_schedule",
+        "source": "odoo-atlas/addons/campus_portal/controllers/student.py",
+        "route_declaration": "http.route(['/my/campus/schedule'], type='http', auth='user', website=True)"
+      },
+      {
+        "function": "campus_attendance",
+        "source": "odoo-atlas/addons/campus_portal/controllers/student.py",
+        "route_declaration": "http.route(['/my/campus/attendance'], type='http', auth='user', website=True)"
+      },
+      {
+        "function": "campus_register",
+        "source": "odoo-atlas/addons/campus_portal/controllers/student.py",
+        "route_declaration": "http.route(['/my/campus/register'], type='http', auth='user', website=True)"
+      },
+      {
+        "function": "campus_requests",
+        "source": "odoo-atlas/addons/campus_portal/controllers/student.py",
+        "route_declaration": "http.route(['/my/campus/requests'], type='http', auth='user', website=True)"
+      },
+      {
+        "function": "campus_notifications",
+        "source": "odoo-atlas/addons/campus_portal/controllers/student.py",
+        "route_declaration": "http.route(['/my/campus/notifications'], type='http', auth='user', website=True)"
+      },
+      {
+        "function": "campus_settings",
+        "source": "odoo-atlas/addons/campus_portal/controllers/student.py",
+        "route_declaration": "http.route('/my/campus/settings', type='http', auth='user', website=True, methods=['GET'])"
+      },
+      {
+        "function": "campus_register_post",
+        "source": "odoo-atlas/addons/campus_portal/controllers/student.py",
+        "route_declaration": "http.route(['/my/campus/register/<int:offering_id>'], type='http', auth='user', methods=['POST'], website=True)"
+      },
+      {
+        "function": "campus_drop_post",
+        "source": "odoo-atlas/addons/campus_portal/controllers/student.py",
+        "route_declaration": "http.route(['/my/campus/drop/<int:enrollment_id>'], type='http', auth='user', methods=['POST'], website=True)"
+      },
+      {
+        "function": "campus_transcript",
+        "source": "odoo-atlas/addons/campus_portal/controllers/student.py",
+        "route_declaration": "http.route(['/my/campus/transcript.pdf'], type='http', auth='user', website=True)"
+      },
+      {
+        "function": "teacher_dashboard",
+        "source": "odoo-atlas/addons/campus_portal/controllers/teacher.py",
+        "route_declaration": "http.route(ROOT, type='http', auth='user', website=True, methods=['GET'])"
+      },
+      {
+        "function": "teacher_offering",
+        "source": "odoo-atlas/addons/campus_portal/controllers/teacher.py",
+        "route_declaration": "http.route(ROOT + '/offerings/<int:offering_id>', type='http', auth='user', website=True, methods=['GET'])"
+      },
+      {
+        "function": "teacher_notifications",
+        "source": "odoo-atlas/addons/campus_portal/controllers/teacher.py",
+        "route_declaration": "http.route(ROOT + '/notifications', type='http', auth='user', website=True, methods=['GET'])"
+      },
+      {
+        "function": "teacher_settings",
+        "source": "odoo-atlas/addons/campus_portal/controllers/teacher.py",
+        "route_declaration": "http.route(ROOT + '/settings', type='http', auth='user', website=True, methods=['GET'])"
+      },
+      {
+        "function": "teacher_attendance",
+        "source": "odoo-atlas/addons/campus_portal/controllers/teacher.py",
+        "route_declaration": "http.route(ROOT + '/sessions/<int:session_id>', type='http', auth='user', website=True, methods=['GET', 'POST'], csrf=True)"
+      },
+      {
+        "function": "teacher_grade_request",
+        "source": "odoo-atlas/addons/campus_portal/controllers/teacher.py",
+        "route_declaration": "http.route(ROOT + '/grades/<int:enrollment_id>', type='http', auth='user', website=True, methods=['GET', 'POST'], csrf=True)"
+      }
+    ]
+  },
+  {
+    "name": "campus_rtc_fix",
+    "version": "18.0.1.0.0",
+    "manifest": "odoo/addons/campus_rtc_fix/__manifest__.py",
+    "depends": [
+      "mail"
+    ],
+    "static_assets": [
+      "web.assets_web"
+    ],
+    "security_files": [],
+    "routes": []
+  },
+  {
+    "name": "campus_university",
+    "version": "18.0.1.1.0",
+    "manifest": "odoo/addons/campus_university/__manifest__.py",
+    "depends": [
+      "base",
+      "mail"
+    ],
+    "static_assets": [],
+    "security_files": [
+      "odoo/addons/campus_university/security/campus_security.xml",
+      "odoo/addons/campus_university/security/ir.model.access.csv"
+    ],
+    "routes": []
+  },
+  {
+    "name": "formula_assistant",
+    "version": "18.0.1.0.0",
+    "manifest": "odoo/addons/formula_assistant/__manifest__.py",
+    "depends": [
+      "campus_portal",
+      "project"
+    ],
+    "static_assets": [
+      "formula_assistant._widget",
+      "web.assets_backend",
+      "web.assets_frontend"
+    ],
+    "security_files": [],
+    "routes": [
+      {
+        "function": "brief",
+        "source": "odoo/addons/formula_assistant/controllers/assistant.py",
+        "route_declaration": "http.route('/formula/form/brief', type='json', auth='user', methods=['POST'])"
+      },
+      {
+        "function": "settings",
+        "source": "odoo/addons/formula_assistant/controllers/assistant.py",
+        "route_declaration": "http.route('/formula/form/settings', type='json', auth='user', methods=['POST'])"
+      },
+      {
+        "function": "chat",
+        "source": "odoo/addons/formula_assistant/controllers/assistant.py",
+        "route_declaration": "http.route('/formula/form/chat', type='json', auth='user', methods=['POST'])"
+      }
+    ]
+  },
+  {
+    "name": "formula_atlas_foundation",
+    "version": "18.0.1.0.0",
+    "manifest": "odoo-atlas/addons/formula_atlas_foundation/__manifest__.py",
+    "depends": [
+      "formula_design_system",
+      "website",
+      "auth_totp"
+    ],
+    "static_assets": [
+      "web.assets_frontend",
+      "web.assets_backend"
+    ],
+    "security_files": [],
+    "routes": []
+  },
+  {
+    "name": "formula_campus_finance",
+    "version": "18.0.1.0.0",
+    "manifest": "odoo/addons/formula_campus_finance/__manifest__.py",
+    "depends": [
+      "account",
+      "campus_academic_plus",
+      "portal"
+    ],
+    "static_assets": [],
+    "security_files": [
+      "odoo/addons/formula_campus_finance/security/finance_security.xml",
+      "odoo/addons/formula_campus_finance/security/ir.model.access.csv"
+    ],
+    "routes": [
+      {
+        "function": "home",
+        "source": "odoo/addons/formula_campus_finance/controllers/portal.py",
+        "route_declaration": "http.route()"
+      },
+      {
+        "function": "campus_finance",
+        "source": "odoo/addons/formula_campus_finance/controllers/portal.py",
+        "route_declaration": "http.route('/my/campus-finance', type='http', auth='user', methods=['GET'], website=True)"
+      },
+      {
+        "function": "campus_scholarship_submit",
+        "source": "odoo/addons/formula_campus_finance/controllers/portal.py",
+        "route_declaration": "http.route('/my/campus-finance/<int:tuition_id>/scholarship', type='http', auth='user', methods=['POST'], csrf=True, website=True)"
+      }
+    ]
+  },
+  {
+    "name": "formula_campus_web",
+    "version": "18.0.1.1.0",
+    "manifest": "odoo-atlas/addons/formula_campus_web/__manifest__.py",
+    "depends": [
+      "web",
+      "auth_signup",
+      "campus_portal"
+    ],
+    "static_assets": [],
+    "security_files": [
+      "odoo-atlas/addons/formula_campus_web/security/ir.model.access.csv"
+    ],
+    "routes": [
+      {
+        "function": "home",
+        "source": "odoo-atlas/addons/formula_campus_web/controllers/campus.py",
+        "route_declaration": "http.route('/university', type='http', auth='public', methods=['GET'])"
+      },
+      {
+        "function": "programs",
+        "source": "odoo-atlas/addons/formula_campus_web/controllers/campus.py",
+        "route_declaration": "http.route('/university/programs', type='http', auth='public', methods=['GET'])"
+      },
+      {
+        "function": "program",
+        "source": "odoo-atlas/addons/formula_campus_web/controllers/campus.py",
+        "route_declaration": "http.route('/university/programs/<string:slug>', type='http', auth='public', methods=['GET'])"
+      },
+      {
+        "function": "admissions",
+        "source": "odoo-atlas/addons/formula_campus_web/controllers/campus.py",
+        "route_declaration": "http.route('/university/admissions', type='http', auth='public', methods=['GET'])"
+      },
+      {
+        "function": "inquiry",
+        "source": "odoo-atlas/addons/formula_campus_web/controllers/campus.py",
+        "route_declaration": "http.route('/university/admissions/inquiry', type='http', auth='public', methods=['POST'], csrf=True)"
+      },
+      {
+        "function": "received",
+        "source": "odoo-atlas/addons/formula_campus_web/controllers/campus.py",
+        "route_declaration": "http.route('/university/admissions/received', type='http', auth='public', methods=['GET'])"
+      },
+      {
+        "function": "apply",
+        "source": "odoo-atlas/addons/formula_campus_web/controllers/campus.py",
+        "route_declaration": "http.route('/university/admissions/apply', type='http', auth='public', methods=['GET'])"
+      },
+      {
+        "function": "submit_application",
+        "source": "odoo-atlas/addons/formula_campus_web/controllers/campus.py",
+        "route_declaration": "http.route('/university/admissions/apply', type='http', auth='public', methods=['POST'], csrf=True)"
+      },
+      {
+        "function": "application_receipt",
+        "source": "odoo-atlas/addons/formula_campus_web/controllers/campus.py",
+        "route_declaration": "http.route('/university/admissions/receipt', type='http', auth='public', methods=['GET'])"
+      },
+      {
+        "function": "application_status",
+        "source": "odoo-atlas/addons/formula_campus_web/controllers/campus.py",
+        "route_declaration": "http.route('/university/admissions/status', type='http', auth='public', methods=['GET', 'POST'], csrf=True)"
+      }
+    ]
+  },
+  {
+    "name": "formula_command_center",
+    "version": "18.0.1.1.0",
+    "manifest": "odoo-atlas/addons/formula_command_center/__manifest__.py",
+    "depends": [
+      "web",
+      "university_isms",
+      "project"
+    ],
+    "static_assets": [
+      "web.assets_backend"
+    ],
+    "security_files": [],
+    "routes": []
+  },
+  {
+    "name": "formula_control_explorer",
+    "version": "18.0.1.0.0",
+    "manifest": "odoo-atlas/addons/formula_control_explorer/__manifest__.py",
+    "depends": [
+      "web",
+      "university_isms"
+    ],
+    "static_assets": [
+      "web.assets_backend"
+    ],
+    "security_files": [],
+    "routes": []
+  },
+  {
+    "name": "formula_design_system",
+    "version": "18.0.1.0.0",
+    "manifest": "odoo-atlas/addons/formula_design_system/__manifest__.py",
+    "depends": [
+      "web"
+    ],
+    "static_assets": [
+      "web.assets_frontend",
+      "web.assets_backend",
+      "web.assets_web_dark"
+    ],
+    "security_files": [],
+    "routes": []
+  },
+  {
+    "name": "formula_grade_studio",
+    "version": "18.0.1.0.0",
+    "manifest": "odoo-atlas/addons/formula_grade_studio/__manifest__.py",
+    "depends": [
+      "campus_isms_bridge"
+    ],
+    "static_assets": [
+      "web.assets_backend"
+    ],
+    "security_files": [],
+    "routes": []
+  },
+  {
+    "name": "formula_incident_console",
+    "version": "18.0.1.1.0",
+    "manifest": "odoo-atlas/addons/formula_incident_console/__manifest__.py",
+    "depends": [
+      "web",
+      "university_isms"
+    ],
+    "static_assets": [
+      "web.assets_backend"
+    ],
+    "security_files": [],
+    "routes": []
+  },
+  {
+    "name": "formula_integration_hub",
+    "version": "18.0.1.0.0",
+    "manifest": "odoo/addons/formula_integration_hub/__manifest__.py",
+    "depends": [
+      "base",
+      "mail",
+      "campus_university",
+      "university_isms"
+    ],
+    "static_assets": [],
+    "security_files": [
+      "odoo/addons/formula_integration_hub/security/integration_security.xml",
+      "odoo/addons/formula_integration_hub/security/ir.model.access.csv"
+    ],
+    "routes": [
+      {
+        "function": "incidents_summary",
+        "source": "odoo/addons/formula_integration_hub/controllers/api.py",
+        "route_declaration": "http.route(API_PREFIX + '/ism/incidents/summary', type='http', auth='public', methods=['GET'], csrf=False)"
+      },
+      {
+        "function": "offerings",
+        "source": "odoo/addons/formula_integration_hub/controllers/api.py",
+        "route_declaration": "http.route(API_PREFIX + '/campus/offerings', type='http', auth='public', methods=['GET'], csrf=False)"
+      }
+    ]
+  },
+  {
+    "name": "helpdesk_mgmt",
+    "version": "18.0.1.19.5",
+    "manifest": "odoo/addons/helpdesk_mgmt/__manifest__.py",
+    "depends": [
+      "mail",
+      "portal"
+    ],
+    "static_assets": [
+      "web.assets_frontend",
+      "web.assets_backend",
+      "web.assets_unit_tests"
+    ],
+    "security_files": [
+      "odoo/addons/helpdesk_mgmt/security/helpdesk_security.xml",
+      "odoo/addons/helpdesk_mgmt/security/ir.model.access.csv"
+    ],
+    "routes": [
+      {
+        "function": "support_ticket_close",
+        "source": "odoo/addons/helpdesk_mgmt/controllers/main.py",
+        "route_declaration": "http.route('/ticket/close', type='http', auth='user')"
+      },
+      {
+        "function": "create_new_ticket",
+        "source": "odoo/addons/helpdesk_mgmt/controllers/main.py",
+        "route_declaration": "http.route('/new/ticket', type='http', auth='user', website=True)"
+      },
+      {
+        "function": "submit_ticket",
+        "source": "odoo/addons/helpdesk_mgmt/controllers/main.py",
+        "route_declaration": "http.route('/submitted/ticket', type='http', auth='user', website=True, csrf=True)"
+      },
+      {
+        "function": "portal_my_tickets",
+        "source": "odoo/addons/helpdesk_mgmt/controllers/myaccount.py",
+        "route_declaration": "http.route(['/my/tickets', '/my/tickets/page/<int:page>'], type='http', auth='user', website=True)"
+      },
+      {
+        "function": "portal_my_ticket",
+        "source": "odoo/addons/helpdesk_mgmt/controllers/myaccount.py",
+        "route_declaration": "http.route(['/my/ticket/<int:ticket_id>'], type='http', auth='public', website=True)"
+      }
+    ]
+  },
+  {
+    "name": "university_access_governance",
+    "version": "18.0.1.1.0",
+    "manifest": "odoo/addons/university_access_governance/__manifest__.py",
+    "depends": [
+      "base",
+      "mail",
+      "hr",
+      "university_isms",
+      "university_access_review"
+    ],
+    "static_assets": [],
+    "security_files": [
+      "odoo/addons/university_access_governance/security/access_governance_security.xml",
+      "odoo/addons/university_access_governance/security/ir.model.access.csv"
+    ],
+    "routes": []
+  },
+  {
+    "name": "university_access_review",
+    "version": "18.0.1.1.0",
+    "manifest": "odoo/addons/university_access_review/__manifest__.py",
+    "depends": [
+      "base",
+      "mail",
+      "hr",
+      "project",
+      "university_isms"
+    ],
+    "static_assets": [],
+    "security_files": [
+      "odoo/addons/university_access_review/security/ir.model.access.csv"
+    ],
+    "routes": []
+  },
+  {
+    "name": "university_isms",
+    "version": "18.0.1.1.0",
+    "manifest": "odoo/addons/university_isms/__manifest__.py",
+    "depends": [
+      "base",
+      "mail",
+      "hr",
+      "project"
+    ],
+    "static_assets": [],
+    "security_files": [
+      "odoo/addons/university_isms/security/ir.model.access.csv",
+      "odoo/addons/university_isms/security/isms_security.xml"
+    ],
+    "routes": []
+  },
+  {
+    "name": "university_isms_audit_chain",
+    "version": "18.0.1.0.0",
+    "manifest": "odoo/addons/university_isms_audit_chain/__manifest__.py",
+    "depends": [
+      "university_isms",
+      "university_isms_monitoring_plus"
+    ],
+    "static_assets": [],
+    "security_files": [
+      "odoo/addons/university_isms_audit_chain/security/ir.model.access.csv"
+    ],
+    "routes": []
+  },
+  {
+    "name": "university_isms_capa",
+    "version": "18.0.1.0.0",
+    "manifest": "odoo/addons/university_isms_capa/__manifest__.py",
+    "depends": [
+      "mail",
+      "university_isms"
+    ],
+    "static_assets": [],
+    "security_files": [
+      "odoo/addons/university_isms_capa/security/ir.model.access.csv",
+      "odoo/addons/university_isms_capa/security/isms_capa_security.xml"
+    ],
+    "routes": []
+  },
+  {
+    "name": "university_isms_evidence",
+    "version": "18.0.1.0.0",
+    "manifest": "odoo/addons/university_isms_evidence/__manifest__.py",
+    "depends": [
+      "university_isms"
+    ],
+    "static_assets": [],
+    "security_files": [
+      "odoo/addons/university_isms_evidence/security/evidence_security.xml",
+      "odoo/addons/university_isms_evidence/security/ir.model.access.csv"
+    ],
+    "routes": []
+  },
+  {
+    "name": "university_isms_helpdesk",
+    "version": "18.0.1.0.0",
+    "manifest": "odoo/addons/university_isms_helpdesk/__manifest__.py",
+    "depends": [
+      "university_isms",
+      "helpdesk_mgmt"
+    ],
+    "static_assets": [],
+    "security_files": [
+      "odoo/addons/university_isms_helpdesk/security/helpdesk_security.xml",
+      "odoo/addons/university_isms_helpdesk/security/ir.model.access.csv"
+    ],
+    "routes": []
+  },
+  {
+    "name": "university_isms_inventory_catalog",
+    "version": "18.0.1.1.0",
+    "manifest": "odoo/addons/university_isms_inventory_catalog/__manifest__.py",
+    "depends": [
+      "university_isms_stock"
+    ],
+    "static_assets": [],
+    "security_files": [
+      "odoo/addons/university_isms_inventory_catalog/security/ir.model.access.csv"
+    ],
+    "routes": []
+  },
+  {
+    "name": "university_isms_monitoring_plus",
+    "version": "18.0.1.0.0",
+    "manifest": "odoo/addons/university_isms_monitoring_plus/__manifest__.py",
+    "depends": [
+      "university_isms_capa"
+    ],
+    "static_assets": [],
+    "security_files": [
+      "odoo/addons/university_isms_monitoring_plus/security/ir.model.access.csv"
+    ],
+    "routes": []
+  },
+  {
+    "name": "university_isms_stock",
+    "version": "18.0.1.1.0",
+    "manifest": "odoo/addons/university_isms_stock/__manifest__.py",
+    "depends": [
+      "university_isms",
+      "stock"
+    ],
+    "static_assets": [],
+    "security_files": [],
+    "routes": []
+  },
+  {
+    "name": "university_mfa_policy",
+    "version": "18.0.1.0.0",
+    "manifest": "odoo/addons/university_mfa_policy/__manifest__.py",
+    "depends": [
+      "auth_totp",
+      "university_isms",
+      "campus_university",
+      "university_access_review"
+    ],
+    "static_assets": [
+      "web.assets_backend"
+    ],
+    "security_files": [],
+    "routes": []
+  }
+]

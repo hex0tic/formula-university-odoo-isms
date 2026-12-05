@@ -1,0 +1,46 @@
+// Formula Design System - dark token overrides.
+// Loaded only by web.assets_web_dark, which Odoo 18 CE serves when the
+// color_scheme cookie is "dark". Keep the same token names as fds_tokens.scss.
+
+:root {
+    --fds-bg: var(--fds-brand-navy);
+    --fds-bg-muted: #202f47;
+    --fds-surface: #18253b;
+    --fds-surface-raised: #22324c;
+    --fds-border: #3d5067;
+    --fds-border-strong: #7a8da3;
+    --fds-list-stripe: #1c2a41;
+
+    --fds-text: var(--fds-brand-cream);
+    --fds-text-muted: #b9c6d6;
+    --fds-info-text: #91d9ef;
+
+    --fds-navbar-bg: #0b1527;
+
+    --fds-primary: #007c70;
+    --fds-primary-text: #9ce0cf;
+    --fds-primary-soft: #1d3b40;
+    --fds-action-fill: var(--fds-brand-mint);
+    --fds-action-hover: #e3f69f;
+    --fds-action-active: #bbd768;
+    --fds-on-action: var(--fds-brand-navy);
+
+    --fds-success-fill: #0F766E;
+    --fds-success-text: #5EEAD4;
+    --fds-success-soft: rgba(13, 148, 136, .22);
+
+    --fds-warning-text: #FCD34D;
+    --fds-warning-soft: rgba(245, 158, 11, .18);
+
+    --fds-danger-fill: #DC2626;
+    --fds-danger-hover: #B91C1C;
+    --fds-danger-active: #991B1B;
+    --fds-danger-text: #FCA5A5;
+    --fds-danger-soft: rgba(239, 68, 68, .18);
+
+    --fds-focus: var(--fds-brand-mint);
+
+    --fds-shadow-card: 0 1px 2px rgba(0, 0, 0, .4);
+    --fds-shadow-hover: 0 4px 14px rgba(0, 0, 0, .5);
+    --fds-shadow-overlay: 0 16px 40px rgba(0, 0, 0, .6);
+}

@@ -1,0 +1,110 @@
+// Semantic aliases; assign the workspace palette before selecting its appearance.
+:root { --atlas-motion: 160ms; --atlas-radius: 16px; --atlas-control-radius: 11px; }
+:root, [data-atlas-role] {
+    --atlas-canvas: #f1f4f0;
+    --atlas-accent: #285c50;
+    --atlas-soft: #e8f2ea;
+    --atlas-hero: #204a43;
+    --atlas-hero-accent: #9ccead;
+    --atlas-ink: #182c30;
+    --atlas-muted: #546967;
+    --atlas-paper: #fff;
+    --atlas-border: #dfe6e0;
+    --atlas-focus: #2563eb;
+    --atlas-success: #286047;
+    --atlas-success-soft: #e3f3e6;
+    --atlas-warning: #855213;
+    --atlas-warning-soft: #fff0d5;
+    --atlas-danger: #a83545;
+    --atlas-danger-soft: #f9e4e5;
+}
+[data-atlas-role="faculty"] {
+    --atlas-canvas: #f1f2f7; --atlas-accent: #49558b; --atlas-soft: #edf0fa;
+    --atlas-hero: #343b69; --atlas-hero-accent: #c5c8f1;
+}
+[data-atlas-role="sentinel"] {
+    --atlas-canvas: #f0f4f4; --atlas-accent: #175b61; --atlas-soft: #e1f1ee;
+    --atlas-hero: #173e48; --atlas-hero-accent: #83d5cb;
+}
+[data-atlas-role="operations"] {
+    --atlas-canvas: #f7f4ee; --atlas-accent: #72552e; --atlas-soft: #f6eddc;
+    --atlas-hero: #59482e; --atlas-hero-accent: #e9c88e;
+}
+[data-atlas-role="public"] {
+    --atlas-canvas: #f8f6ee; --atlas-accent: #315a46; --atlas-soft: #e7efe4;
+    --atlas-hero: #274b3f; --atlas-hero-accent: #d6dcb0;
+}
+
+@mixin atlas-dark {
+    --atlas-canvas: #141e2a;
+    --atlas-paper: #1d2b39;
+    --atlas-ink: #eaf3f2;
+    --atlas-muted: #a7b8c0;
+    --atlas-border: #344656;
+    --atlas-accent: #8de1ca;
+    --atlas-soft: #253d43;
+    --atlas-focus: #a5c9ff;
+    --atlas-success: #a7e8b9; --atlas-success-soft: #233c35;
+    --atlas-warning: #fcdc9c; --atlas-warning-soft: #433729;
+    --atlas-danger: #ffb3bd; --atlas-danger-soft: #462a39;
+}
+html[data-atlas-theme="dark"], html[data-atlas-theme="dark"] [data-atlas-role] { @include atlas-dark; }
+@media (prefers-color-scheme: dark) {
+    html:not([data-atlas-theme]), html:not([data-atlas-theme]) [data-atlas-role],
+    html[data-atlas-theme="system"], html[data-atlas-theme="system"] [data-atlas-role] { @include atlas-dark; }
+}
+[data-atlas-role] {
+    font-family: "Inter", "Noto Sans", "DejaVu Sans", system-ui, sans-serif;
+    :is(a, button, input, select, textarea, summary):focus-visible {
+        outline: 2px solid var(--atlas-focus);
+        outline-offset: 3px;
+    }
+    .atlas-number { font-variant-numeric: tabular-nums; }
+    .atlas-surface { background: var(--atlas-paper); color: var(--atlas-ink); border: 1px solid var(--atlas-border); border-radius: var(--atlas-radius); }
+    .atlas-primary {
+        min-height: 44px;
+        padding: .6rem 1rem;
+        border: 1px solid transparent;
+        border-radius: var(--atlas-control-radius);
+        background: var(--atlas-accent);
+        color: var(--atlas-paper);
+        font-weight: 700;
+        transition: filter var(--atlas-motion), translate var(--atlas-motion);
+        &:hover:not(:disabled) { filter: brightness(.89); }
+        &:active:not(:disabled) { translate: 0 1px; }
+        &:disabled { opacity: .65; }
+    }
+}
+.atlas-mark {
+    display: inline-grid;
+    width: 42px;
+    height: 42px;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: end;
+    gap: 3px;
+    padding: 9px;
+    border-radius: 12px;
+    background: var(--atlas-hero);
+    flex: none;
+
+    i { display: block; width: 100%; background: var(--atlas-hero-accent); border-radius: 2px; transform: skew(-15deg); height: 45%; }
+    i:nth-child(2) { height: 70%; }
+    i:nth-child(3) { height: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    :root { --atlas-motion: 0ms; }
+    [data-atlas-role] { scroll-behavior: auto; }
+    [data-atlas-role] *, [data-atlas-role] *::before, [data-atlas-role] *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+.atlas-appearance-settings {
+    color: var(--atlas-ink);
+    h2 { font-size: 1.2rem; font-weight: 750; }
+    > label { display: block; margin-block: .7rem .3rem; font-weight: 650; }
+    select { width: 100%; max-width: 24rem; min-height: 44px; padding: .35rem .6rem; color: var(--atlas-ink); background: var(--atlas-paper); border: 1px solid var(--atlas-border); border-radius: var(--atlas-control-radius); }
+    p { color: var(--atlas-muted); margin-block: .5rem 1rem; }
+}

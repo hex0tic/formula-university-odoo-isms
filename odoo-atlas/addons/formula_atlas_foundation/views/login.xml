@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="login_intro" name="Formula Atlas login identity">
+        <aside class="atlas-login-intro" data-atlas-role="sentinel">
+            <div class="atlas-login-brand">
+                <span class="atlas-mark" aria-hidden="true"><i/><i/><i/></span>
+                <span><strong>FORMULA<span>.</span></strong><small>UNIVERSITY</small></span>
+            </div>
+            <div class="atlas-login-copy">
+                <p class="atlas-login-kicker">FORMULA ATLAS</p>
+                <p class="atlas-login-title">Сургуулийн нэгдсэн орчин</p>
+                <p>Оюутны үйлчилгээ, сургалтын үйл ажиллагаа, мэдээллийн аюулгүй байдлаа нэг бүртгэлээр удирдана.</p>
+            </div>
+            <a href="/university">Сургуулийн веб рүү <span aria-hidden="true">↗</span></a>
+        </aside>
+    </template>
+    <template id="atlas_login" inherit_id="web.login" name="Formula Atlas login">
+        <xpath expr="//t[@t-call='web.login_layout']/owl-component" position="before">
+            <t t-call="formula_atlas_foundation.login_intro"/>
+        </xpath>
+        <xpath expr="//form[starts-with(@t-attf-class, 'oe_login_form')]" position="attributes">
+            <attribute name="t-attf-class">oe_login_form</attribute>
+        </xpath>
+        <xpath expr="//form/input[@name='csrf_token']" position="after">
+            <div class="atlas-login-heading">
+                <p class="atlas-login-kicker">FORMULA UNIVERSITY</p>
+                <h1>Нэвтрэх</h1>
+                <p>Сургуулийн бүртгэлээ ашиглана уу.</p>
+            </div>
+        </xpath>
+    </template>
+    <template id="atlas_totp" inherit_id="auth_totp.auth_totp_form" name="Formula Atlas two-factor authentication">
+        <xpath expr="//div[hasclass('oe_login_form')]" position="before">
+            <t t-call="formula_atlas_foundation.login_intro"/>
+        </xpath>
+        <xpath expr="//form[.//input[@name='totp_token']]/div[hasclass('mt-2', 'text-muted')][./a[@target='_blank']]" position="replace">
+            <p class="atlas-totp-help" id="atlas-totp-help">Баталгаажуулах апп дээрх зургаан оронтой кодыг оруулна уу.</p>
+        </xpath>
+        <xpath expr="//label[@for='totp_token']" position="replace">
+            <label class="fw-bold" for="totp_token">Баталгаажуулах код</label>
+        </xpath>
+        <xpath expr="//input[@name='totp_token']" position="attributes">
+            <attribute name="placeholder">Жишээ: 123456</attribute>
+            <attribute name="aria-describedby">atlas-totp-help</attribute>
+        </xpath>
+        <xpath expr="//label[@for='switch-remember']" position="replace">
+            <label for="switch-remember">Энэ төхөөрөмж дээр дахин код асуухгүй</label>
+        </xpath>
+        <xpath expr="//h5" position="replace">
+            <div class="atlas-login-heading">
+                <p class="atlas-login-kicker">FORMULA UNIVERSITY</p>
+                <h1>Хоёр шатлалт баталгаажуулалт</h1>
+            </div>
+        </xpath>
+    </template>
+</odoo>

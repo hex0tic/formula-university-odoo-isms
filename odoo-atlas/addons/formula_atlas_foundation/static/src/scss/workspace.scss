@@ -1,0 +1,148 @@
+.o_web_client:has(> .atlas-webclient .atlas-workspace-nav) > .o_navbar {
+    --o-navbar-background: var(--atlas-paper);
+    .o_main_navbar {
+        align-items: center;
+        min-height: 64px;
+        padding-inline: 1rem;
+        background: var(--atlas-paper);
+        color: var(--atlas-ink);
+        border-bottom: 1px solid var(--atlas-border);
+        box-shadow: none;
+    }
+    :is(.o_navbar_apps_menu, .o_menu_toggle, .o_menu_brand, .o_menu_sections, .o_fds_theme_toggle) { display: none !important; }
+    .o_menu_systray { order: 2; }
+    .o_menu_systray > * > :is(button, a), .o_menu_systray .dropdown-toggle { color: var(--atlas-ink); }
+    .atlas-backend-brand {
+        order: -2;
+        display: flex;
+        align-items: center;
+        gap: .65rem;
+        line-height: 1.15;
+        letter-spacing: .07em;
+        strong { font-size: .83rem; }
+        small { display: block; color: var(--atlas-muted); font-size: .71rem; letter-spacing: 0; }
+    }
+}
+.atlas-skip {
+    position: fixed;
+    z-index: 1100;
+    top: .4rem;
+    left: .4rem;
+    translate: 0 -200%;
+    background: var(--atlas-paper);
+    color: var(--atlas-ink);
+    padding: .65rem 1rem;
+    border-radius: 8px;
+}
+.atlas-skip:focus { translate: 0; }
+.atlas-webclient {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    display: flex;
+    background: var(--atlas-canvas);
+    > .atlas-action {
+        min-height: 0;
+        min-width: 0;
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        > .o_action_manager { min-width: 0; }
+    }
+}
+.atlas-workspace-nav {
+    width: 26vw; max-width: 248px;
+    flex: none;
+    overflow: auto;
+    padding: .9rem .68rem 1.3rem;
+    color: var(--atlas-ink);
+    background: var(--atlas-paper);
+    border-inline-end: 1px solid var(--atlas-border);
+
+    ul { list-style: none; margin: 0; padding: 0; }
+    li > ul, li > details > ul { padding-inline-start: .55rem; }
+    nav section + section { margin-top: .8rem; }
+    :is(button, summary) {
+        width: 100%;
+        border: 0;
+        border-radius: 9px;
+        min-height: 42px;
+        padding: .52rem .65rem;
+        background: transparent;
+        text-align: start;
+        color: inherit;
+        font-weight: 650;
+        transition: background var(--atlas-motion);
+        overflow-wrap: anywhere;
+    }
+    :is(button, summary):hover, [aria-current="page"] { color: var(--atlas-accent); background: var(--atlas-soft); }
+    summary { cursor: pointer; }
+    details details summary { color: var(--atlas-muted); }
+    .atlas-nav-caption { color: var(--atlas-muted); margin: .65rem .65rem .3rem; font-size: .72rem; font-weight: 800; letter-spacing: .04em; }
+    .atlas-nav-tools { display: grid; gap: .45rem; margin-bottom: .6rem; }
+    .atlas-search-trigger { border: 1px solid var(--atlas-border); }
+    .atlas-search-trigger > i { margin-inline-end: .25rem; }
+    .atlas-appearance { display: flex; justify-content: space-between; align-items: center; gap: .4rem; padding-inline: .3rem; color: var(--atlas-muted); font-size: .76rem; }
+    .atlas-appearance select { max-width: 100%; min-height: 34px; padding-inline: .35rem; border-radius: 8px; border: 1px solid var(--atlas-border); background: var(--atlas-paper); color: var(--atlas-ink); }
+    .atlas-mobile-nav { display: none; }
+}
+.atlas-quick-search {
+    width: calc(100vw - 1.5rem); max-width: 36rem;
+    max-height: 82dvh;
+    margin-block: 9dvh auto;
+    border-radius: 18px;
+    border: 1px solid var(--atlas-border);
+    background: var(--atlas-paper);
+    color: var(--atlas-ink);
+    padding: 1rem;
+    &::backdrop { background: #101c2ac0; }
+    h2 { margin: 0; font-size: 1.2rem; font-weight: 800; }
+    input { width: 100%; display: block; padding: .7rem .8rem; background: var(--atlas-canvas); color: var(--atlas-ink); border: 1px solid var(--atlas-border); border-radius: 10px; margin-block: .3rem .65rem; }
+    .atlas-search-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: .45rem; }
+    .atlas-dialog-close { width: 44px; height: 44px; text-align: center; font-size: 1.45rem; padding: 0; }
+    .atlas-search-results small { display: block; color: var(--atlas-muted); }
+    .atlas-no-results { color: var(--atlas-muted); padding: .65rem; margin: 0; }
+}
+
+@media (max-width: 900px) {
+    .atlas-webclient { flex-direction: column; }
+    .atlas-workspace-nav {
+        width: 100%;
+        max-height: 45vh;
+        border-inline-end: 0;
+        border-bottom: 1px solid var(--atlas-border);
+        padding: .45rem .65rem;
+        .atlas-desktop-nav { display: none; }
+        .atlas-mobile-nav { display: block; }
+        .atlas-nav-tools { grid-template-columns: 1fr auto; margin: 0; }
+        .atlas-appearance > span { display: none; }
+    }
+}
+@media (max-width: 500px) {
+    .o_web_client:has(> .atlas-webclient .atlas-workspace-nav) .atlas-backend-brand .atlas-mark { width: 34px; height: 34px; padding: 7px; }
+    .o_web_client:has(> .atlas-webclient .atlas-workspace-nav) .atlas-backend-brand small { display: none !important; }
+}
+
+// Stock list/form actions continue to use Odoo's renderers and record rules.
+.atlas-webclient .atlas-action .o_view_controller {
+    .o_control_panel {
+        background: var(--atlas-paper);
+        color: var(--atlas-ink);
+        border-bottom: 1px solid var(--atlas-border);
+        padding-block: .72rem;
+    }
+    .o_list_renderer > table.o_list_table {
+        font-variant-numeric: tabular-nums;
+        thead th { background: var(--atlas-soft); color: var(--atlas-ink); border-bottom-color: var(--atlas-border); }
+        tbody td { border-bottom-color: var(--atlas-border); }
+    }
+    .o_form_view .o_form_sheet_bg > .o_form_sheet,
+    .o_form_sheet_bg > .o_form_sheet {
+        border-radius: var(--atlas-radius);
+        border-color: var(--atlas-border);
+    }
+    :is(.o_searchview, .o_statusbar_status, .o_control_panel) :is(button, a, input):focus-visible {
+        outline: 2px solid var(--atlas-focus);
+        outline-offset: 2px;
+    }
+}
