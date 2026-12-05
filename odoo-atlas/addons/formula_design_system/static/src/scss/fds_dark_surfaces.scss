@@ -1,0 +1,49 @@
+// Surfaces that retain light colors in Odoo Community's dark bundle.
+// The shared backend rules handle buttons, form sheets and list tables.
+.o_web_client {
+    --fds-workspace-art: none;
+    .o_content,
+    .o_kanban_renderer {
+        background-color: var(--fds-bg);
+        color: var(--fds-text);
+    }
+
+    :is(.modal-content, .dropdown-menu, .o_searchview) {
+        background-color: var(--fds-surface);
+        color: var(--fds-text);
+        border-color: var(--fds-border);
+    }
+
+    :is(.form-control, .form-select) {
+        background-color: var(--fds-surface-raised);
+        color: var(--fds-text);
+
+        &:not(:is(.is-invalid, .is-valid)) {
+            border-color: var(--fds-border-strong);
+        }
+    }
+
+    // Odoo's kanban card selector has additional specificity in this bundle.
+    .o_kanban_renderer .o_kanban_record {
+        background-color: var(--fds-surface) !important;
+        color: var(--fds-text);
+    }
+
+    .o_list_table .text-danger {
+        color: var(--fds-danger-text) !important;
+    }
+
+    code {
+        color: #f9a8d4;
+    }
+
+    .o_notification {
+        background-color: var(--fds-surface-raised);
+        color: var(--fds-text);
+        border-color: var(--fds-border);
+
+        .btn-close {
+            filter: invert(1) grayscale(100%);
+        }
+    }
+}

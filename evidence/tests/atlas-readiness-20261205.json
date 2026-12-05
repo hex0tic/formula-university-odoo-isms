@@ -1,0 +1,75 @@
+{
+  "date_local": "2026-12-05",
+  "instance": "laptop / 127.0.0.1:8072",
+  "coverage": {
+    "reference": 9,
+    "atlas": 61,
+    "partial": 4,
+    "deferred": 2,
+    "restyled": 15,
+    "existing": 3
+  },
+  "verified_restore": {
+    "tables_matched": 21,
+    "attachments_matched": 742,
+    "restore_seconds": 63.32
+  },
+  "fresh_database_local_odoo_tests": 145,
+  "browser": {
+    "checks": [
+      {
+        "name": "Public, catalog and admissions",
+        "ok": true
+      },
+      {
+        "name": "Student portal, personal transcript and role boundaries",
+        "ok": true
+      },
+      {
+        "name": "Faculty portal and assigned offering",
+        "ok": true
+      },
+      {
+        "name": "Sentinel: dashboard, incident console, theme and menu keyboard",
+        "ok": true
+      },
+      {
+        "name": "Operations: MFA registrar uses grade studio",
+        "ok": true
+      },
+      {
+        "name": "Classroom and primary retain independent builds",
+        "ok": true
+      }
+    ],
+    "browser_errors": 0,
+    "tested_viewport_widths": [
+      360,
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "captured_routes_and_viewports": 43,
+    "latest_internal": [
+      {
+        "name": "Sentinel: dashboard, incident console, theme and menu keyboard",
+        "ok": true
+      },
+      {
+        "name": "Operations: MFA registrar uses grade studio",
+        "ok": true
+      }
+    ]
+  },
+  "admissions": [
+    "application",
+    "one-time receipt",
+    "status with code",
+    "generic invalid code response",
+    "registrar approval",
+    "local Mailpit delivery",
+    "student first login"
+  ],
+  "isms_rehearsal": "Five Helpdesk stages, grade 78→84, separated approval, TOTP and audit; rolled back."
+}

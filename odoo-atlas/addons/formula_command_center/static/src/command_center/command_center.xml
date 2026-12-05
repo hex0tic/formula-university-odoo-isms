@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="formula_command_center.Dashboard">
+        <Layout display="{ controlPanel: {} }" className="'o_formula_command_center'">
+            <div class="fcc" data-atlas-role="sentinel">
+                <header class="fcc-header">
+                    <div class="fcc-title">
+                        <p class="fcc-eyebrow">Sentinel / Удирдлагын төв</p>
+                        <h1 class="fcc-h1">Аюулгүй байдлын удирдлагын төв</h1>
+                        <p class="fcc-sub">Зөрчил, эрсдэл, хяналтаа нэг дэлгэцээс хяна.</p>
+                    </div>
+                    <div class="fcc-hero-controls">
+                        <div class="fcc-toolbar">
+                            <div class="fcc-period-control">
+                                <label class="fcc-label" for="fcc-period">Зөрчлийн жагсаалтын хугацаа</label>
+                                <select id="fcc-period" class="fcc-select" t-on-change="onPeriodChange"
+                                        t-att-disabled="state.loading or !incidents.available">
+                                    <t t-foreach="periodOptions" t-as="opt" t-key="opt.value">
+                                        <option t-att-value="opt.value" t-att-selected="opt.value === state.incidentDays">
+                                            <t t-esc="opt.label"/>
+                                        </option>
+                                    </t>
+                                </select>
+                            </div>
+                            <button type="button" class="fcc-btn fcc-hero-refresh" t-on-click="load" t-att-disabled="state.loading">
+                                <i class="fa fa-refresh" aria-hidden="true"/> Шинэчлэх
+                            </button>
+                        </div>
+                        <p class="fcc-meta" t-if="state.data"><span class="fcc-meta-dot" aria-hidden="true"/> Сүүлд шинэчилсэн: <time t-esc="generatedAt"/></p>
+                    </div>
+                </header>
+
+                <!-- Loading skeleton -->
+                <div t-if="state.loading and !hasAnyData" class="fcc-skeleton" role="status" aria-live="polite"
+                     aria-label="Ачаалж байна" aria-busy="true">
+                    <div class="fcc-skel-block fcc-skel-hero"></div>
+                    <div class="fcc-skel-grid">
+                        <t t-foreach="[1, 2, 3, 4]" t-as="n" t-key="n">
+                            <div class="fcc-skel-card"></div>
+                        </t>
+                    </div>
+                    <div class="fcc-skel-block"></div>
+                    <div class="fcc-skel-block"></div>
+                </div>
+
+                <!-- Error state -->
+                <div t-elif="state.error" class="fcc-state fcc-state-error" role="alert">
+                    <span class="fcc-error-icon" aria-hidden="true"><i class="fa fa-exclamation-triangle"/></span>
+                    <h2 class="fcc-h2">Мэдээлэл ачаалж чадсангүй</h2>
+                    <p>Сүлжээ эсвэл серверийн алдаа гарсан байж магадгүй. Дахин оролдоно уу.</p>
+                    <button type="button" class="fcc-btn fcc-btn-primary" t-on-click="load">Дахин оролдох</button>
+                </div>
+
+                <t t-else="">
+                    <div class="fcc-live" aria-live="polite">
+                        <span t-if="state.loading">Шинэчилж байна…</span>
+                    </div>
+
+                    <div t-if="priorities.length" class="fcc-priority-brief">
+                        <section class="fcc-priority-hero" aria-labelledby="fcc-priority-hero-title">
+                            <p class="fcc-section-tag">Өнөөдөр анхаарах</p>
+                            <h2 id="fcc-priority-hero-title" class="fcc-h2" t-esc="priorityHeading"/>
+                            <p class="fcc-hint">Таны харах эрхтэй бүртгэлийн тойм</p>
+                            <button t-if="incidentMenu" type="button" class="fcc-btn fcc-hero-action" t-on-click="openIncidentConsole">
+                                Зөрчлийн дараалал <i class="fa fa-arrow-right" aria-hidden="true"/>
+                            </button>
+                        </section>
+                        <section class="fcc-panel fcc-priority" aria-labelledby="fcc-priority-title">
+                            <h2 id="fcc-priority-title" class="fcc-h2">Анхаарах асуудлууд</h2>
+                            <p class="fcc-hint">Хугацаа, ноцтой түвшнээр шалгах бүртгэл.</p>
+                            <ul class="fcc-priority-list">
+                                <li t-foreach="priorities" t-as="item" t-key="item.key">
+                                    <button type="button" class="fcc-priority-row" t-att-class="{'has-items': item.value}"
+                                            t-att-disabled="!item.drill" t-on-click="() => this.openDrill(item.drill)">
+                                        <i t-attf-class="fa fa-{{item.icon}}" aria-hidden="true"/>
+                                        <span t-esc="item.title"/>
+                                        <strong t-esc="item.value"/>
+                                        <i class="fa fa-angle-right" aria-hidden="true"/>
+                                    </button>
+                                </li>
+                            </ul>
+                        </section>
+                    </div>
+
+                    <section t-if="primaryKpis.length" class="fcc-kpis" aria-label="Гол үзүүлэлтүүд">
+                        <t t-foreach="primaryKpis" t-as="kpi" t-key="kpi.key">
+                            <button type="button" class="fcc-kpi fcc-kpi-feature"
+                                    t-attf-class="fcc-tone-{{kpi.tone}}"
+                                    t-att-disabled="!kpi.drill"
+                                    t-att-data-kpi="kpi.key"
+                                    t-on-click="() => this.openDrill(kpi.drill)">
+                                <span class="fcc-kpi-cap"><i t-attf-class="fa fa-{{kpi.icon}}" aria-hidden="true"/><i class="fa fa-arrow-up fcc-corner-arrow" aria-hidden="true"/></span>
+                                <span class="fcc-kpi-value" t-esc="kpi.value"/>
+                                <span class="fcc-kpi-label" t-esc="kpi.label"/>
+                                <span class="fcc-kpi-foot" t-esc="kpi.hint"/>
+                            </button>
+                        </t>
+                    </section>
+
+                    <div class="fcc-brief">
+                        <section t-if="trend.available" class="fcc-panel fcc-trend" aria-labelledby="fcc-trend-title">
+                            <div class="fcc-panel-head">
+                                <div>
+                                    <p class="fcc-section-tag">ЗӨРЧЛИЙН ХЯНАЛТ</p>
+                                    <h2 id="fcc-trend-title" class="fcc-h2">Илэрсэн зөрчлийн чиг хандлага</h2>
+                                </div>
+                                <span class="fcc-pill">8 долоо хоног · <t t-esc="trend.total"/> зөрчил</span>
+                            </div>
+                            <p class="fcc-hint" t-if="trend.total">Баганыг сонговол тухайн долоо хоногийн зөрчлүүд нээгдэнэ.</p>
+                            <p class="fcc-hint" t-else="">Сүүлийн 8 долоо хоногт танд харагдах зөрчил илрээгүй.</p>
+                            <div class="fcc-chart">
+                                <t t-foreach="trendWeeks" t-as="week" t-key="week.start">
+                                    <button type="button" class="fcc-chart-col"
+                                            t-att-class="{'is-current': week.current}"
+                                            t-att-aria-label="week.ariaLabel"
+                                            t-att-aria-current="week.current ? 'date' : undefined"
+                                            t-att-disabled="!week.count"
+                                            t-on-click="() => this.openDrill(week.drill)">
+                                        <span class="fcc-chart-track"><span class="fcc-chart-bar" t-attf-style="--fcc-height: {{week.height}}%" aria-hidden="true"><span t-esc="week.count"/></span></span>
+                                        <span class="fcc-chart-label" t-esc="week.label"/>
+                                    </button>
+                                </t>
+                            </div>
+                        </section>
+                        <!-- Heatmap -->
+                        <section class="fcc-panel fcc-panel-wide" aria-labelledby="fcc-heat-title">
+                            <div class="fcc-panel-head">
+                                <h2 id="fcc-heat-title" class="fcc-h2">Эрсдэлийн матриц 5×5</h2>
+                                <div class="fcc-seg" role="group" aria-label="Эрсдэлийн төрөл">
+                                    <button type="button" class="fcc-seg-btn"
+                                            t-attf-class="{{state.mode === 'residual' ? 'is-active' : ''}}"
+                                            t-att-aria-pressed="state.mode === 'residual' ? 'true' : 'false'"
+                                            t-on-click="() => this.setMode('residual')">Үлдэгдэл</button>
+                                    <button type="button" class="fcc-seg-btn"
+                                            t-attf-class="{{state.mode === 'inherent' ? 'is-active' : ''}}"
+                                            t-att-aria-pressed="state.mode === 'inherent' ? 'true' : 'false'"
+                                            t-on-click="() => this.setMode('inherent')">Анхдагч</button>
+                                </div>
+                            </div>
+
+                            <div t-if="!heatAvailable" class="fcc-state">
+                                <p><t t-esc="denied"/></p>
+                            </div>
+                            <div t-elif="heatTotal === 0" class="fcc-state">
+                                <p>Энэ төрлөөр үнэлэгдсэн эрсдэл хараахан алга.</p>
+                            </div>
+                            <t t-else="">
+                                <p class="fcc-hint">Нүд дээр дарвал тухайн үнэлгээтэй эрсдэлүүд нээгдэнэ. Нийт: <t t-esc="heatTotal"/></p>
+                                <div class="fcc-matrix-wrap">
+                                    <div class="fcc-matrix" role="table" aria-label="Магадлал ба нөлөөллийн матриц">
+                                        <div class="fcc-matrix-row" role="row">
+                                            <span class="fcc-axis-corner" role="columnheader">М, Н</span>
+                                            <t t-foreach="['1','2','3','4','5']" t-as="imp" t-key="imp">
+                                                <span class="fcc-axis" role="columnheader">Н<t t-esc="imp"/></span>
+                                            </t>
+                                        </div>
+                                        <t t-foreach="heatRows" t-as="row" t-key="row.likelihood">
+                                            <div class="fcc-matrix-row" role="row">
+                                                <span class="fcc-axis" role="rowheader">М<t t-esc="row.likelihood"/></span>
+                                                <t t-foreach="row.cells" t-as="cell" t-key="cell.key">
+                                                    <div role="cell"><button type="button" class="fcc-cell"
+                                                            t-attf-class="fcc-level-{{cell.level}} {{cell.count ? 'has-items' : ''}}"
+                                                            t-att-aria-label="cell.ariaLabel" t-att-disabled="!cell.count"
+                                                            t-on-click="() => this.openDrill(cell.drill)">
+                                                        <span aria-hidden="true" t-esc="cell.count"/><small aria-hidden="true" t-esc="cell.levelLabel"/>
+                                                    </button></div>
+                                                </t>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+                                <ul class="fcc-legend" aria-label="Түвшний тайлбар">
+                                    <li><span class="fcc-chip fcc-level-low"></span>Бага</li>
+                                    <li><span class="fcc-chip fcc-level-medium"></span>Дунд</li>
+                                    <li><span class="fcc-chip fcc-level-high"></span>Өндөр</li>
+                                    <li class="fcc-legend-note">М = магадлал, Н = нөлөөлөл</li>
+                                </ul>
+                            </t>
+                        </section>
+
+                    </div>
+                    <details t-if="secondaryKpis.length" class="fcc-more">
+                        <summary>Бусад үзүүлэлт</summary>
+                        <div class="fcc-more-grid">
+                            <t t-foreach="secondaryKpis" t-as="kpi" t-key="kpi.key">
+                                <button type="button" class="fcc-row-btn" t-on-click="() => this.openDrill(kpi.drill)">
+                                    <span><t t-esc="kpi.label"/><small t-if="kpi.of !== undefined"> · Нийт <t t-esc="kpi.of"/></small></span>
+                                    <strong class="fcc-count" t-esc="kpi.value"/>
+                                </button>
+                            </t>
+                        </div>
+                    </details>
+
+                    <div class="fcc-grid">
+                        <!-- Incident SLA -->
+                        <section class="fcc-panel" aria-labelledby="fcc-inc-title">
+                            <h2 id="fcc-inc-title" class="fcc-h2">Зөрчлийн хариу өгөх хугацаа</h2>
+                            <div t-if="!incidents.available" class="fcc-state"><p><t t-esc="denied"/></p></div>
+                            <t t-else="">
+                                <div class="fcc-sla">
+                                    <button type="button" class="fcc-sla-item fcc-tone-danger"
+                                            t-on-click="() => this.openDrill(incidents.drill_overdue)">
+                                        <span class="fcc-sla-num" t-esc="incidents.sla_overdue"/>
+                                        <span>Хугацаа хэтэрсэн</span>
+                                    </button>
+                                    <button type="button" class="fcc-sla-item fcc-tone-success"
+                                            t-on-click="() => this.openDrill(incidents.drill_on_track)">
+                                        <span class="fcc-sla-num" t-esc="incidents.sla_on_track"/>
+                                        <span>Хугацаандаа</span>
+                                    </button>
+                                </div>
+                                <h3 class="fcc-h3">Төлөвөөр (бүгд)</h3>
+                                <ul class="fcc-list">
+                                    <t t-foreach="incidents.by_state" t-as="row" t-key="row.key">
+                                        <li>
+                                            <button type="button" class="fcc-row-btn" t-on-click="() => this.openDrill(row.drill)">
+                                                <span t-esc="row.label"/>
+                                                <span class="fcc-count" t-esc="row.count"/>
+                                            </button>
+                                        </li>
+                                    </t>
+                                </ul>
+                                <h3 class="fcc-h3">Нээлттэй зөрчил, ноцтой түвшнээр</h3>
+                                <ul class="fcc-list">
+                                    <t t-foreach="incidents.open_by_severity" t-as="row" t-key="row.key">
+                                        <li>
+                                            <button type="button" class="fcc-row-btn" t-on-click="() => this.openDrill(row.drill)">
+                                                <span t-esc="row.label"/>
+                                                <span class="fcc-count" t-esc="row.count"/>
+                                            </button>
+                                        </li>
+                                    </t>
+                                </ul>
+                            </t>
+                        </section>
+
+                        <!-- Control coverage -->
+                        <section class="fcc-panel" aria-labelledby="fcc-ctl-title">
+                            <h2 id="fcc-ctl-title" class="fcc-h2">Хяналтын хамрах хүрээ</h2>
+                            <div t-if="!controls.available" class="fcc-state"><p><t t-esc="denied"/></p></div>
+                            <t t-else="">
+                                <p class="fcc-hint">
+                                    Сонгосон <t t-esc="controls.selected"/> / нийт каталог <t t-esc="controls.catalog"/> хяналт
+                                </p>
+                                <ul class="fcc-list">
+                                    <t t-foreach="implementationRows" t-as="row" t-key="row.key">
+                                        <li>
+                                            <button type="button" class="fcc-bar-btn" t-on-click="() => this.openDrill(row.drill)">
+                                                <span class="fcc-bar-label" t-esc="row.label"/>
+                                                <span class="fcc-bar" aria-hidden="true">
+                                                    <span class="fcc-bar-fill" t-attf-style="width: {{row.pct}}%"></span>
+                                                </span>
+                                                <span class="fcc-count" t-esc="row.count"/>
+                                            </button>
+                                        </li>
+                                    </t>
+                                </ul>
+                            </t>
+                        </section>
+
+                        <!-- Assets and risks breakdown -->
+                        <section class="fcc-panel" aria-labelledby="fcc-ast-title">
+                            <h2 id="fcc-ast-title" class="fcc-h2">Хөрөнгө ба эрсдэл</h2>
+                            <div t-if="!assets.available" class="fcc-state"><p><t t-esc="denied"/></p></div>
+                            <t t-else="">
+                                <h3 class="fcc-h3">Хөрөнгө, ангиллаар</h3>
+                                <ul class="fcc-list">
+                                    <t t-foreach="assets.by_classification" t-as="row" t-key="row.key">
+                                        <li>
+                                            <button type="button" class="fcc-row-btn" t-on-click="() => this.openDrill(row.drill)">
+                                                <span t-esc="row.label"/>
+                                                <span class="fcc-count" t-esc="row.count"/>
+                                            </button>
+                                        </li>
+                                    </t>
+                                </ul>
+                            </t>
+                            <div t-if="!risks.available" class="fcc-state"><p><t t-esc="denied"/></p></div>
+                            <t t-else="">
+                                <h3 class="fcc-h3">Эрсдэл, одоогийн түвшингээр</h3>
+                                <ul class="fcc-list">
+                                    <t t-foreach="risks.by_level" t-as="row" t-key="row.key">
+                                        <li>
+                                            <button type="button" class="fcc-row-btn" t-on-click="() => this.openDrill(row.drill)">
+                                                <span t-esc="row.label"/>
+                                                <span class="fcc-count" t-esc="row.count"/>
+                                            </button>
+                                        </li>
+                                    </t>
+                                </ul>
+                            </t>
+                        </section>
+
+                        <!-- Recent activity -->
+                        <section class="fcc-panel" aria-labelledby="fcc-act-title">
+                            <div class="fcc-panel-head">
+                                <h2 id="fcc-act-title" class="fcc-h2">Сүүлийн үйл ажиллагаа</h2>
+                                <button t-if="audit.available" type="button" class="fcc-link"
+                                        t-on-click="() => this.openDrill(audit.drill)">Аудитын бүртгэл</button>
+                            </div>
+                            <div t-if="!audit.available" class="fcc-state"><p><t t-esc="denied"/></p></div>
+                            <t t-elif="audit.recent.length === 0">
+                                <div class="fcc-state"><p>Сүүлийн үйл ажиллагаа алга.</p></div>
+                            </t>
+                            <t t-else="">
+                                <ol class="fcc-activity">
+                                    <t t-foreach="audit.recent" t-as="item" t-key="item.id">
+                                        <li>
+                                            <time class="fcc-time" t-esc="formatTs(item.timestamp)"/>
+                                            <span class="fcc-act-action" t-esc="item.action_label"/>
+                                            <span class="fcc-act-model" t-esc="item.model_name"/>
+                                        </li>
+                                    </t>
+                                </ol>
+                            </t>
+                        </section>
+                    </div>
+                </t>
+            </div>
+        </Layout>
+    </t>
+
+</templates>

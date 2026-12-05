@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_tariff_billing,campus tariff billing,model_formula_campus_tariff,group_billing_officer,1,1,1,0
+access_tariff_reviewer,campus tariff reviewer,model_formula_campus_tariff,group_scholarship_reviewer,1,0,0,0
+access_tariff_auditor,campus tariff auditor,model_formula_campus_tariff,group_finance_auditor,1,0,0,0
+access_tuition_billing,campus tuition billing,model_formula_campus_tuition,group_billing_officer,1,0,1,0
+access_tuition_reviewer,campus tuition reviewer,model_formula_campus_tuition,group_scholarship_reviewer,1,0,0,0
+access_tuition_auditor,campus tuition auditor,model_formula_campus_tuition,group_finance_auditor,1,0,0,0
+access_billing_student_lookup,campus student billing lookup,campus_university.model_campus_student,group_billing_officer,1,0,0,0

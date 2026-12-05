@@ -1,0 +1,74 @@
+{
+  "verified_on": "2026-12-05T20:14:03+08:00",
+  "reference_templates_byte_identical": 94,
+  "reference_png_equal_dimensions_in_local_browser": 93,
+  "comparison_concepts_in_archive_only": 9,
+  "live_screens_compared_in_browser": 85,
+  "live_screens_with_direct_zip_png_comparison": 85,
+  "live_screens_with_fixed_component_checks": 72,
+  "live_screens_with_exact_filter_geometry_checks": 8,
+  "live_screens_with_exact_table_geometry_checks": 14,
+  "registration_states_with_geometry_checks": [
+    "S05A",
+    "S05B",
+    "S05C"
+  ],
+  "risk_matrix_palette_checked": [
+    "I01",
+    "I01D",
+    "I01M",
+    "I03"
+  ],
+  "grade_layout_checked": [
+    "O02",
+    "O02A"
+  ],
+  "admissions_layout_checked": [
+    "W04"
+  ],
+  "sentinel_chart_layout_checked": [
+    "I01",
+    "I01D",
+    "I01M"
+  ],
+  "highest_measured_difference_percent": 2.028,
+  "role_entry_routes_browser_verified": [
+    "student",
+    "teacher",
+    "ciso",
+    "reviewer"
+  ],
+  "latest_comparison_failures": {},
+  "additional_workflow_states": [],
+  "not_visually_confirmed_as_live": [],
+  "local_odoo_tests": 148,
+  "pixel_change_percent_vs_zip_examples": {
+    "A01": 0.131,
+    "A01M": 0.197,
+    "A02": 0.135,
+    "W01": 0.261,
+    "W01M": 0.281,
+    "W04": 0.207,
+    "S01M": 1.189,
+    "S02": 0.918,
+    "S02M": 1.08,
+    "S05": 1.285,
+    "S05A": 1.115,
+    "S05B": 1.237,
+    "T01M": 1.291,
+    "T03M": 1.23,
+    "T04A": 0.622,
+    "T08": 0.935,
+    "W09": 0.44,
+    "I01": 2.028,
+    "I01D": 2.024,
+    "I01M": 0.847,
+    "I02": 1.403,
+    "I02A": 1.169,
+    "I04": 0.672,
+    "I05": 1.71,
+    "I19": 0.487,
+    "O02": 0.641,
+    "O02A": 0.521
+  }
+}

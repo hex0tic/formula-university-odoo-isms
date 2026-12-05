@@ -1,0 +1,480 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- /my home tile: shown only to users who have a campus student record -->
+    <template id="portal_my_home_campus" inherit_id="portal.portal_my_home" name="Campus portal home tile">
+        <xpath expr="//div[@id='portal_common_category']" position="before">
+            <div t-if="campus_has_student" class="o_portal_category row g-2 mt-3" id="portal_campus_category">
+                <t t-call="portal.portal_docs_entry">
+                    <t t-set="icon" t-value="''"/>
+                    <t t-set="title">Миний хичээл</t>
+                    <t t-set="text">Хуваарь, дүн, ирц, бүртгэл, мэдэгдэл</t>
+                    <t t-set="url" t-value="'/my/campus'"/>
+                    <t t-set="config_card" t-value="True"/>
+                </t>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="teacher_account_required" name="Teacher account required">
+        <t t-call="portal.portal_layout">
+            <main class="o_campus_portal campus-portal formula-portal-theme" aria-labelledby="teacher-account-title">
+                <section class="campus-card">
+                    <p class="fp-kicker">Багшийн портал</p>
+                    <h1 id="teacher-account-title" class="campus-title">Багшийн бүртгэлээр нэвтрэх шаардлагатай</h1>
+                    <p class="campus-muted">Одоогийн бүртгэл багшийн эрхгүй байна. Хэрэв та багш бол өөрийн багшийн бүртгэлээр нэвтэрнэ үү.</p>
+                    <div class="campus-actions">
+                        <a class="campus-btn campus-btn--primary" href="/web/session/logout?redirect=/campus/teacher">Өөр бүртгэлээр нэвтрэх</a>
+                        <a class="campus-btn campus-btn--ghost" href="/my/campus">Оюутны портал</a>
+                    </div>
+                </section>
+            </main>
+        </t>
+    </template>
+
+    <template id="atlas_student_nav_extra" name="Optional Campus destinations">
+        <t id="atlas-student-nav-extra"/>
+    </template>
+
+    <template id="atlas_student_nav_item" name="Campus navigation item">
+        <li>
+            <a t-att-href="destination[1]"
+               t-att-class="'campus-nav__link' + (' is-active' if campus_page == destination[0] else '')"
+               t-att-aria-current="'page' if campus_page == destination[0] else None">
+                <i t-att-class="'fa fa-fw fa-' + destination[2]" aria-hidden="true"/>
+                <span t-out="destination[3]"/>
+            </a>
+        </li>
+    </template>
+
+    <template id="campus_layout" name="Atlas Campus portal layout">
+        <t t-call="portal.frontend_layout">
+            <t t-set="is_portal" t-value="True"/>
+            <t t-set="no_header" t-value="True"/>
+            <t t-set="linked_student" t-value="has_student or (overview and overview.get('has_student')) or (catalog and catalog.get('has_student'))"/>
+            <t t-set="nav_today">Миний өдөр</t>
+            <t t-set="nav_schedule">Хуваарь</t>
+            <t t-set="nav_grades">Дүн</t>
+            <t t-set="nav_attendance">Ирц</t>
+            <t t-set="nav_enrollment">Хичээл сонголт</t>
+            <t t-set="nav_requests">Миний хүсэлтүүд</t>
+            <t t-set="nav_notifications">Мэдэгдэл</t>
+            <t t-set="nav_settings">Тохиргоо</t>
+            <t t-set="primary_destinations" t-value="[
+                ('overview', '/my/campus', 'home', nav_today),
+                ('schedule', '/my/campus/schedule', 'calendar', nav_schedule),
+                ('grades', '/my/campus/grades', 'graduation-cap', nav_grades),
+            ]"/>
+            <t t-set="more_destinations" t-value="[
+                ('attendance', '/my/campus/attendance', 'check-square-o', nav_attendance),
+                ('register', '/my/campus/register', 'plus-circle', nav_enrollment),
+                ('requests', '/my/campus/requests', 'file-text-o', nav_requests),
+                ('notifications', '/my/campus/notifications', 'bell-o', nav_notifications),
+                ('settings', '/my/campus/settings', 'cog', nav_settings),
+            ]"/>
+            <div id="wrap" class="o_campus_portal campus-portal formula-portal-theme atlas-campus"
+                 data-formula-atlas="1" data-atlas-role="campus">
+                <a class="campus-skip campus-btn" href="#campus-content">Агуулга руу шилжих</a>
+                <header class="campus-masthead">
+                    <a class="fp-brand atlas-campus-brand" href="/my/campus" aria-label="Formula Campus — Миний өдөр">
+                        <span class="atlas-campus-mark" aria-hidden="true">F</span>
+                        <span><strong>Formula</strong><small>Campus</small></span>
+                    </a>
+                    <div class="atlas-campus-account">
+                        <a t-if="linked_student" class="campus-btn atlas-campus-notices" href="/my/campus/notifications"
+                           aria-label="Мэдэгдэл" t-att-aria-current="'page' if campus_page == 'notifications' else None">
+                            <i class="fa fa-bell-o" aria-hidden="true"/>
+                        </a>
+                        <a class="campus-btn" href="/my">Миний бүртгэл</a>
+                    </div>
+                </header>
+                <nav class="campus-nav atlas-campus-sidebar d-none d-lg-block" aria-label="Оюутны үндсэн цэс">
+                    <ul class="campus-nav__list">
+                        <t t-foreach="primary_destinations if linked_student else primary_destinations[:1]" t-as="destination"
+                           t-call="campus_portal.atlas_student_nav_item"/>
+                        <t t-if="linked_student">
+                            <t t-foreach="more_destinations" t-as="destination" t-call="campus_portal.atlas_student_nav_item"/>
+                            <t t-call="campus_portal.atlas_student_nav_extra"/>
+                        </t>
+                    </ul>
+                    <a class="campus-text-link atlas-campus-university" href="/university">Formula University <span aria-hidden="true">↗</span></a>
+                </nav>
+                <nav t-if="linked_student" class="atlas-campus-tabs d-lg-none" aria-label="Оюутны гар утасны цэс">
+                    <ul class="atlas-campus-tabs__list">
+                        <t t-foreach="primary_destinations" t-as="destination" t-call="campus_portal.atlas_student_nav_item"/>
+                        <li>
+                            <details class="atlas-campus-more">
+                                <summary t-att-class="'campus-nav__link' + (' is-active' if campus_page in ('attendance', 'register', 'requests', 'notifications', 'incident', 'settings') else '')">
+                                    <i class="fa fa-fw fa-ellipsis-h" aria-hidden="true"/> <span>Бусад</span>
+                                </summary>
+                                <ul class="atlas-campus-more__list">
+                                    <t t-foreach="more_destinations" t-as="destination" t-call="campus_portal.atlas_student_nav_item"/>
+                                    <t t-call="campus_portal.atlas_student_nav_extra"/>
+                                </ul>
+                            </details>
+                        </li>
+                    </ul>
+                </nav>
+                <section id="campus-content" class="campus-content" tabindex="-1" aria-label="Оюутны порталын агуулга">
+                    <header t-if="campus_page != 'overview'" class="campus-head">
+                        <h1 class="campus-title" t-out="campus_heading"/>
+                        <p t-if="campus_intro" class="campus-subtitle" t-out="campus_intro"/>
+                    </header>
+                    <div t-if="campus_flash" t-att-class="'campus-alert campus-alert--' + campus_flash['type']"
+                         t-att-role="'alert' if campus_flash['type'] == 'danger' else 'status'">
+                        <i t-att-class="'fa fa-fw fa-' + ('exclamation-circle' if campus_flash['type'] == 'danger' else 'check-circle')"
+                           aria-hidden="true"/>
+                        <strong t-if="campus_flash['type'] == 'success'">Амжилттай.</strong>
+                        <strong t-else="">Үйлдэл амжилтгүй.</strong>
+                        <t t-out="campus_flash['text']"/>
+                        <a t-if="campus_flash['type'] == 'success' and campus_page in ('register', 'grades')"
+                           class="campus-text-link" href="/my/campus/schedule">Хуваариа харах <span aria-hidden="true">→</span></a>
+                    </div>
+                    <t t-out="0"/>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <template id="campus_no_student" name="No campus student record">
+        <section class="campus-card atlas-campus-empty" aria-labelledby="campus-no-student-title">
+            <h2 id="campus-no-student-title" class="campus-h2">Оюутны бүртгэл холбогдоогүй</h2>
+            <p class="campus-muted">Оюутны бүртгэлээрээ нэвтэрнэ үү. Хэрэв зөв бүртгэлээр нэвтэрсэн бол сургалтын албанд хандана уу.</p>
+            <div class="campus-actions">
+                <a class="campus-btn campus-btn--primary" href="/web/session/logout?redirect=/my/campus">Өөр бүртгэлээр нэвтрэх</a>
+                <a t-if="request.env.user.has_group('campus_university.group_campus_lecturer')" class="campus-btn campus-btn--ghost" href="/campus/teacher">Багшийн портал</a>
+            </div>
+        </section>
+    </template>
+
+    <!-- Overview -->
+    <template id="page_overview" name="Campus overview">
+        <t t-call="campus_portal.campus_layout">
+            <t t-if="not overview.get('has_student')">
+                <header class="campus-head"><h1 class="campus-title">Миний өдөр</h1></header>
+                <t t-call="campus_portal.campus_no_student"/>
+            </t>
+            <t t-else="">
+                <t t-set="agenda" t-value="overview['agenda']"/>
+                <t t-set="student" t-value="overview['student']"/>
+                <header class="campus-head">
+                    <p class="fp-kicker">Миний өдөр</p>
+                    <h1 class="campus-title">Сайн байна уу, <t t-out="student['name']"/></h1>
+                    <p class="campus-subtitle">
+                        <time t-att-datetime="agenda['today']" t-out="agenda['today']"/>
+                        <t t-if="student['program']"> · <t t-out="student['program']"/></t>
+                    </p>
+                </header>
+                <div class="atlas-campus-overview">
+                    <section class="campus-hero fp-hero atlas-campus-lead" aria-labelledby="campus-next-title">
+                        <div class="fp-hero__content">
+                            <p class="fp-kicker">Дараагийн хичээл</p>
+                            <t t-set="session" t-value="agenda['next_session']"/>
+                            <t t-if="session">
+                                <h2 class="campus-h2" id="campus-next-title" t-out="session['title']"/>
+                                <p class="atlas-campus-session-meta">
+                                    <time t-att-datetime="session['date']" t-out="session['date']"/>
+                                    <span><t t-out="session['start']"/><t t-if="session['end']"> – <t t-out="session['end']"/></t></span>
+                                </p>
+                                <p class="atlas-campus-session-meta">
+                                    <span t-if="session['kind']" t-out="session['kind']"/>
+                                    <span t-if="session['room']" t-out="session['room']"/>
+                                </p>
+                            </t>
+                            <h2 t-else="" class="campus-h2" id="campus-next-title">Удахгүй эхлэх хичээл алга</h2>
+                            <a class="campus-btn campus-btn--mint" href="/my/campus/schedule">Хуваариа харах <span aria-hidden="true">→</span></a>
+                        </div>
+                    </section>
+                    <section class="campus-card atlas-campus-progress" aria-labelledby="campus-progress-title">
+                        <h2 class="campus-h2" id="campus-progress-title">Сургалтын ахиц</h2>
+                        <dl class="campus-stats">
+                            <div class="campus-stat"><dt>Голч дүн (GPA)</dt><dd t-out="overview['gpa'] if overview['completed_count'] else '—'"/></div>
+                            <div class="campus-stat"><dt>Цуглуулсан кредит</dt><dd t-out="overview['credits_earned']"/></div>
+                            <div class="campus-stat"><dt>Судалж буй</dt><dd t-out="overview['enrolled_count']"/></div>
+                            <div class="campus-stat"><dt>Дууссан</dt><dd t-out="overview['completed_count']"/></div>
+                        </dl>
+                    </section>
+                    <section class="campus-card campus-today" aria-labelledby="campus-today-title">
+                        <div class="campus-section-head">
+                            <h2 id="campus-today-title" class="campus-h2">Өнөөдрийн хуваарь</h2>
+                            <span class="campus-badge campus-badge--success"><t t-out="agenda['today_count']"/> хичээл</span>
+                        </div>
+                        <p t-if="not agenda['today_sessions']" class="campus-muted">Өнөөдөр хуваарьт хичээл алга.</p>
+                        <ol t-else="" class="campus-agenda-list">
+                            <li t-foreach="agenda['today_sessions']" t-as="session">
+                                <t t-call="campus_portal.campus_session_row"/>
+                            </li>
+                        </ol>
+                        <a class="campus-text-link" href="/my/campus/schedule">Бүтэн хуваарь <span aria-hidden="true">→</span></a>
+                    </section>
+                    <section class="campus-card" aria-labelledby="campus-actions-title">
+                        <h2 class="campus-h2" id="campus-actions-title">Анхаарах зүйлс</h2>
+                        <ul class="campus-quick atlas-campus-action-list">
+                            <li><a href="/my/campus/requests"><strong>Дүнгийн хүсэлт</strong><span>Хянуулж буй <t t-out="overview['pending_count']"/> хүсэлт</span><span class="campus-quick__arrow" aria-hidden="true">→</span></a></li>
+                            <li><a href="/my/campus/register"><strong>Хичээл сонголт</strong><span>Нээлттэй хичээл, сул суудал</span><span class="campus-quick__arrow" aria-hidden="true">→</span></a></li>
+                            <li><a href="/my/campus/attendance"><strong>Ирцийн мэдээлэл</strong><span>Хичээл тус бүрийн ирц</span><span class="campus-quick__arrow" aria-hidden="true">→</span></a></li>
+                        </ul>
+                    </section>
+                </div>
+                <div class="campus-academic">
+                    <section class="campus-card" aria-labelledby="campus-grad-title">
+                        <h2 id="campus-grad-title" class="campus-h2">Төгсөлтийн нөхцөл</h2>
+                        <p t-if="overview['graduation_eligible']" class="campus-badge campus-badge--success">Төгсөх нөхцөл хангагдсан</p>
+                        <p t-else="" class="campus-badge campus-badge--warning">Төгсөх нөхцөл дутуу байна</p>
+                        <ul t-if="overview['graduation_missing']" class="campus-list">
+                            <li t-foreach="overview['graduation_missing']" t-as="line" t-esc="line"/>
+                        </ul>
+                    </section>
+                    <section class="campus-card" aria-labelledby="campus-transcript-title">
+                        <h2 id="campus-transcript-title" class="campus-h2">Транскрипт</h2>
+                        <a t-if="overview['transcript_ready']" class="campus-btn campus-btn--primary" href="/my/campus/transcript.pdf" download="download">PDF татах <span aria-hidden="true">↓</span></a>
+                        <p t-else="" class="campus-muted">Транскрипт татахын тулд дүн баталгаажсан байх шаардлагатай.</p>
+                    </section>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <template id="campus_session_row" name="Schedule session">
+        <div class="campus-session">
+            <p class="campus-session__time"><t t-esc="session['start']"/><t t-if="session['end']"> – <t t-esc="session['end']"/></t></p>
+            <div>
+                <strong t-esc="session['title']"/>
+                <p class="campus-muted"><t t-esc="session['course_code']"/> · <t t-esc="session['kind']"/><t t-if="session['room']"> · <t t-esc="session['room']"/></t></p>
+            </div>
+        </div>
+    </template>
+
+    <!-- Grades -->
+    <template id="page_grades" name="Campus grades">
+        <t t-call="campus_portal.campus_layout">
+            <t t-set="campus_heading">Хичээл ба дүн</t>
+            <t t-set="campus_intro">Судалж буй хичээл, кредит, баталгаажсан үнэлгээгээ харна уу.</t>
+            <t t-if="not has_student"><t t-call="campus_portal.campus_no_student"/></t>
+            <t t-else="">
+                <t t-set="summary" t-value="request.env['campus.portal.student']._atlas_grade_summary()"/>
+                <section class="campus-card atlas-campus-grades" aria-labelledby="campus-grade-summary">
+                    <div class="campus-section-head">
+                        <h2 class="campus-h2" id="campus-grade-summary">Сургалтын үзүүлэлт</h2>
+                        <a t-if="summary['completed_count']" class="campus-btn campus-btn--primary"
+                           href="/my/campus/transcript.pdf" download="download">
+                            <i class="fa fa-download" aria-hidden="true"/> Транскрипт PDF
+                        </a>
+                    </div>
+                    <dl class="campus-stats">
+                        <div class="campus-stat"><dt>Голч дүн (GPA)</dt><dd t-out="summary['gpa'] if summary['completed_count'] else '—'"/></div>
+                        <div class="campus-stat"><dt>Цуглуулсан кредит</dt><dd t-out="summary['credits_earned']"/></div>
+                        <div class="campus-stat"><dt>Дууссан хичээл</dt><dd t-out="summary['completed_count']"/></div>
+                    </dl>
+                    <p t-if="not summary['completed_count']" class="campus-muted">Транскрипт татахын тулд дүн баталгаажсан байх шаардлагатай.</p>
+                </section>
+                <p t-if="not rows" class="campus-muted campus-empty">Бүртгэлтэй хичээл алга.</p>
+                <ul class="campus-cards" t-else="" aria-label="Үнэлгээний дэлгэрэнгүй">
+                    <li t-foreach="rows" t-as="row" class="campus-card">
+                        <p class="fp-kicker" t-out="row['course_code']"/>
+                        <h2 class="campus-h2" t-out="row['course']"/>
+                        <dl class="campus-dl">
+                            <dt>Хичээлийн нээлт</dt><dd t-out="row['offering']"/>
+                            <dt>Улирал</dt><dd t-out="row['term'] or '—'"/>
+                            <dt>Кредит</dt><dd t-out="row['credits']"/>
+                            <dt>Бүртгэлийн төлөв</dt><dd><span t-att-class="'campus-badge' + (' campus-badge--success' if row['reg_state'] in ('enrolled', 'completed') else '')" t-out="row['reg_state_label']"/></dd>
+                            <dt>Оноо</dt><dd><t t-if="row['score'] is not False"><t t-out="row['score']"/></t><t t-else="">—</t></dd>
+                            <dt>Баталгаажсан үнэлгээ</dt><dd><t t-if="row['letter_grade']"><t t-out="row['letter_grade']"/> (<t t-out="row['grade_point']"/>)</t><t t-else="">—</t></dd>
+                        </dl>
+                        <details t-if="row['can_drop']" class="atlas-campus-confirm">
+                            <summary class="campus-btn campus-btn--danger">Хичээл хасах</summary>
+                            <form method="post" t-attf-action="/my/campus/drop/#{row['id']}" class="atlas-campus-confirm__body">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <p>«<t t-out="row['offering']"/>» хичээлийг хасах уу?</p>
+                                <button type="submit" class="campus-btn campus-btn--danger"
+                                        t-att-aria-label="'Хичээлийн бүртгэлээс хасах: ' + row['course']">Хасахыг баталгаажуулах</button>
+                            </form>
+                        </details>
+                        <p t-elif="row['reg_state'] == 'enrolled'" class="campus-muted">Хичээл хасах хугацаа хаалттай.</p>
+                    </li>
+                </ul>
+            </t>
+        </t>
+    </template>
+
+    <!-- Schedule -->
+    <template id="page_schedule" name="Campus schedule">
+        <t t-call="campus_portal.campus_layout">
+            <t t-set="campus_heading">Хичээлийн хуваарь</t>
+            <t t-set="campus_intro">Хичээл орох цаг, танхимыг долоо хоногоор харна уу.</t>
+            <t t-if="not has_student"><t t-call="campus_portal.campus_no_student"/></t>
+            <t t-else="">
+                <nav class="campus-week" aria-label="Долоо хоногоор шилжих">
+                    <p class="campus-week__range">
+                        <time t-att-datetime="data['week_start']" t-out="data['week_start']"/> – <time t-att-datetime="data['week_end']" t-out="data['week_end']"/>
+                        <small class="campus-muted"><i class="fa fa-clock-o" aria-hidden="true"/> <t t-out="data['timezone']"/></small>
+                    </p>
+                    <a class="campus-btn" t-attf-href="/my/campus/schedule?week=#{data['prev_week']}" aria-label="Өмнөх долоо хоног">← Өмнөх</a>
+                    <a t-if="not data['is_current_week']" class="campus-btn" href="/my/campus/schedule">Энэ долоо хоног</a>
+                    <a class="campus-btn" t-attf-href="/my/campus/schedule?week=#{data['next_week']}" aria-label="Дараагийн долоо хоног">Дараах →</a>
+                </nav>
+                <section t-if="not data['has_sessions']" class="campus-card atlas-campus-empty">
+                    <h2 class="campus-h2">Энэ долоо хоногт хичээлгүй</h2>
+                    <p class="campus-muted">Өөр долоо хоног сонгож хуваариа харна уу.</p>
+                </section>
+                <t t-else="">
+                    <nav class="atlas-campus-day-nav" aria-label="Хуваарийн өдрүүд">
+                        <a class="campus-btn" t-foreach="data['days']" t-as="day"
+                           t-att-href="'#campus-day-' + day['date']" t-att-aria-current="'date' if day['is_today'] else None">
+                            <time t-att-datetime="day['date']" t-out="day['label']"/>
+                        </a>
+                    </nav>
+                    <div class="campus-grid campus-grid--week">
+                        <section t-foreach="data['days']" t-as="day" t-att-id="'campus-day-' + day['date']"
+                                 tabindex="-1" t-att-class="'campus-day is-today' if day['is_today'] else 'campus-day'">
+                            <h2 class="campus-h3">
+                                <t t-if="day_index == 0">Даваа</t><t t-elif="day_index == 1">Мягмар</t><t t-elif="day_index == 2">Лхагва</t>
+                                <t t-elif="day_index == 3">Пүрэв</t><t t-elif="day_index == 4">Баасан</t><t t-elif="day_index == 5">Бямба</t><t t-else="">Ням</t>
+                                <time t-att-datetime="day['date']" t-out="day['label']"/>
+                                <small t-if="day['is_today']" class="atlas-campus-today-label">Өнөөдөр</small>
+                            </h2>
+                            <p t-if="not day['sessions']" class="campus-muted">Хичээлгүй</p>
+                            <ul t-else="" class="campus-agenda-list">
+                                <li t-foreach="day['sessions']" t-as="session"><t t-call="campus_portal.campus_session_row"/></li>
+                            </ul>
+                        </section>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Attendance -->
+    <template id="page_attendance" name="Campus attendance">
+        <t t-call="campus_portal.campus_layout">
+            <t t-set="campus_heading">Ирцийн мэдээлэл</t>
+            <t t-set="campus_intro">Хичээл тус бүрийн ирц, хоцролт, таслалтыг харна уу.</t>
+            <t t-if="not has_student"><t t-call="campus_portal.campus_no_student"/></t>
+            <t t-else="">
+                <p t-if="not rows" class="campus-muted campus-empty">Ирцийн бүртгэл алга.</p>
+                <ul class="campus-cards" t-else="" aria-label="Хичээл тус бүрийн ирц">
+                    <li t-foreach="rows" t-as="row" class="campus-card">
+                        <p class="fp-kicker" t-esc="row['course_code']"/>
+                        <h2 class="campus-h2" t-esc="row['offering']"/>
+                        <div t-if="row['rate'] is not False" class="atlas-campus-attendance">
+                            <label t-attf-for="campus-attendance-#{row_index}">Ирц (ирсэн + хоцорсон) <strong><t t-out="row['rate']"/>%</strong></label>
+                            <meter t-attf-id="campus-attendance-#{row_index}" min="0" max="100" t-att-value="str(row['rate'])"/>
+                        </div>
+                        <p t-else="" class="campus-muted">Энэ хичээлийн ирц хараахан бүртгэгдээгүй.</p>
+                        <dl class="campus-dl">
+                            <dt>Нийт цаг</dt><dd><t t-esc="row['total']"/></dd>
+                            <dt>Ирсэн</dt><dd><t t-esc="row['present']"/></dd>
+                            <dt>Хоцорсон</dt><dd><t t-esc="row['late']"/></dd>
+                            <dt>Таслалт</dt><dd><t t-esc="row['absent']"/></dd>
+                            <dt>Чөлөөтэй</dt><dd><t t-esc="row['excused']"/></dd>
+                        </dl>
+                    </li>
+                </ul>
+            </t>
+        </t>
+    </template>
+
+    <!-- Registration -->
+    <template id="page_register" name="Campus registration">
+        <t t-call="campus_portal.campus_layout">
+            <t t-set="campus_heading">Хичээл сонголт</t>
+            <t t-set="campus_intro">Нээлттэй хичээлүүд, бүртгэлийн хугацаа, сул суудлыг харна уу.</t>
+            <t t-if="not catalog['has_student']"><t t-call="campus_portal.campus_no_student"/></t>
+            <t t-elif="not catalog['term']"><p class="campus-muted campus-empty">Одоогоор нээлттэй улирал алга.</p></t>
+            <t t-else="">
+                <section class="campus-card campus-registration">
+                    <h2 class="campus-h2"><t t-esc="catalog['term']['name']"/></h2>
+                    <p t-if="catalog['window_open']" class="campus-badge campus-badge--success">Бүртгэл нээлттэй<t t-if="catalog['term']['registration_end']"> · дуусах: <t t-esc="catalog['term']['registration_end']"/></t></p>
+                    <p t-else="" class="campus-badge campus-badge--warning">Бүртгэлийн хугацаа хаагдсан</p>
+                </section>
+                <p t-if="not catalog['offerings']" class="campus-muted campus-empty">Нээлттэй хичээл алга.</p>
+                <ul class="campus-cards" t-else="">
+                    <li t-foreach="catalog['offerings']" t-as="item" class="campus-card">
+                        <p class="fp-kicker" t-esc="item['course_code']"/>
+                        <h2 class="campus-h2" t-esc="item['name']"/>
+                        <dl class="campus-dl">
+                            <dt>Багш</dt><dd><t t-esc="item['lecturer']"/></dd>
+                            <dt>Кредит</dt><dd><t t-esc="item['credits']"/></dd>
+                            <dt>Сул суудал</dt><dd><t t-esc="item['seats_left']"/> / <t t-esc="item['capacity']"/></dd>
+                        </dl>
+                        <p t-if="item['registered']" class="campus-badge campus-badge--success">Бүртгэлтэй</p>
+                        <details t-elif="item['can_register']" class="atlas-campus-confirm">
+                            <summary class="campus-btn campus-btn--primary">Бүртгүүлэх</summary>
+                            <form method="post" t-attf-action="/my/campus/register/#{item['id']}" class="atlas-campus-confirm__body">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <p>«<t t-out="item['name']"/>» хичээлд бүртгүүлэх үү? <t t-out="item['credits']"/> кредит.</p>
+                                <button type="submit" class="campus-btn campus-btn--primary"
+                                        t-att-aria-label="'Бүртгүүлэх: ' + item['course']">Бүртгэлийг баталгаажуулах</button>
+                            </form>
+                        </details>
+                        <p t-elif="not catalog['window_open']" class="campus-muted">Бүртгэлийн хугацаа хаалттай.</p>
+                        <p t-else="" class="campus-badge campus-badge--warning">Сул суудал байхгүй</p>
+                    </li>
+                </ul>
+            </t>
+        </t>
+    </template>
+
+    <!-- Requests (grade decisions, read only for the student) -->
+    <template id="page_requests" name="Campus requests">
+        <t t-call="campus_portal.campus_layout">
+            <t t-set="campus_heading">Дүнгийн хүсэлт</t>
+            <t t-set="campus_intro">Хүсэлтийг багш гаргаж, сургалтын алба шийдвэрлэнэ.</t>
+            <t t-if="not has_student"><t t-call="campus_portal.campus_no_student"/></t>
+            <t t-else="">
+                <p t-if="not rows" class="campus-muted campus-empty">Хүсэлт алга.</p>
+                <ul class="campus-cards" t-else="">
+                    <li t-foreach="rows" t-as="row" class="campus-card">
+                        <h2 class="campus-h2"><t t-esc="row['name']"/></h2>
+                        <dl class="campus-dl">
+                            <dt>Хичээл</dt><dd><t t-esc="row['offering']"/></dd>
+                            <dt>Төлөв</dt><dd><span t-att-class="'campus-badge' + (' campus-badge--warning' if row['state'] == 'submitted' else '')" t-out="row['state_label']"/></dd>
+                            <dt>Илгээсэн</dt><dd t-out="row['submitted_at'] or '—'"/>
+                            <dt>Шийдвэр</dt><dd><t t-esc="row['decided_at'] or '—'"/></dd>
+                        </dl>
+                    </li>
+                </ul>
+            </t>
+        </t>
+    </template>
+
+    <!-- Notifications -->
+    <template id="page_notifications" name="Campus notifications">
+        <t t-call="campus_portal.campus_layout">
+            <t t-set="campus_heading">Мэдэгдэл</t>
+            <t t-set="campus_intro">Таны бүртгэл, хичээл, дүнгийн хүсэлттэй холбоотой шинэчлэлтүүд.</t>
+            <t t-if="not has_student"><t t-call="campus_portal.campus_no_student"/></t>
+            <t t-else="">
+                <p t-if="not rows" class="campus-muted campus-empty">Мэдэгдэл алга.</p>
+                <ol class="campus-list campus-list--feed" t-else="">
+                    <li t-foreach="rows" t-as="row" class="campus-card atlas-campus-feed">
+                        <time class="campus-muted"><t t-esc="row['date']"/></time>
+                        <h2 class="campus-h2"><t t-esc="row['subject'] or 'Шинэчлэлт'"/></h2>
+                        <p t-if="row['body']"><t t-esc="row['body']"/></p>
+                    </li>
+                </ol>
+            </t>
+        </t>
+    </template>
+    <template id="atlas_appearance_settings" name="Atlas appearance">
+        <div class="atlas-appearance-settings">
+            <h2>Дэлгэцийн харагдац</h2>
+            <label for="atlas-appearance-choice">Өнгөний горим</label>
+            <select id="atlas-appearance-choice" data-atlas-appearance="1">
+                <option value="system">Системийн тохиргоогоор</option>
+                <option value="light">Цайвар</option>
+                <option value="dark">Бараан</option>
+            </select>
+            <p>Энэ тохиргоо тухайн хөтөч дээр хадгалагдана.</p>
+        </div>
+    </template>
+    <template id="atlas_student_settings" name="Atlas Campus settings">
+        <t t-call="campus_portal.campus_layout">
+            <t t-set="campus_heading">Тохиргоо</t>
+            <div class="campus-card" t-if="has_student">
+                <t t-call="campus_portal.atlas_appearance_settings"/>
+                <a class="campus-text-link" href="/my/security">Бүртгэлийн аюулгүй байдал →</a>
+            </div>
+            <t t-else="" t-call="campus_portal.campus_no_student"/>
+        </t>
+    </template>
+</odoo>

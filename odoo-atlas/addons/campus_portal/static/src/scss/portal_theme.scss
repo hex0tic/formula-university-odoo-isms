@@ -1,0 +1,498 @@
+// Shared visual language for the student website and lecturer client action.
+.formula-portal-theme {
+    --fp-navy: #101c32;
+    --fp-cream: #f7f5ee;
+    --fp-teal: #006b61;
+    --fp-mint: #d6f17a;
+    --fp-paper: #fffefa;
+    --fp-line: #d9ded5;
+    --fp-muted: #50616a;
+    --fp-soft: #e3f0e9;
+    --fp-teal-dark: #00574f;
+    --fp-danger: #8a302a;
+    --fp-danger-soft: #fae8e3;
+    --fp-radius: 14px;
+    --fp-motion: 160ms ease-out;
+
+    color: var(--fp-navy);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+
+    :focus-visible {
+        outline: 2px solid var(--fp-teal);
+        outline-offset: 3px;
+        box-shadow: 0 0 0 3px var(--fp-paper);
+    }
+
+    [tabindex="-1"] { scroll-margin-top: 1rem; }
+
+    .fp-kicker {
+        color: var(--fp-teal);
+        font-size: .8125rem;
+        font-weight: 750;
+        letter-spacing: .08em;
+        margin: 0;
+        text-transform: uppercase;
+    }
+
+    .fp-brand {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: .5rem;
+        color: var(--fp-navy);
+        font-size: .9375rem;
+        font-weight: 750;
+        text-decoration: none;
+
+        span { color: var(--fp-teal); }
+        &:hover { text-decoration: underline; text-underline-offset: .24em; }
+    }
+
+    .fp-hero {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        background: var(--fp-navy);
+        color: var(--fp-paper);
+        border-radius: var(--fp-radius);
+
+        // Offset curved lines pick up the Formula identity without competing with the text.
+        &::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            right: -8rem;
+            bottom: -15rem;
+            width: 27rem;
+            height: 23rem;
+            border: 1px solid rgba(214, 241, 122, .36);
+            border-radius: 48%;
+            box-shadow: 0 0 0 22px rgba(214, 241, 122, .09),
+                0 0 0 45px rgba(214, 241, 122, .07),
+                0 0 0 70px rgba(214, 241, 122, .045);
+            transform: rotate(-26deg);
+            pointer-events: none;
+        }
+
+        .fp-kicker { color: var(--fp-mint); }
+        .fp-hero__content { max-width: 48rem; }
+    }
+
+    .campus-btn, .campus-nav__link, .ctp-btn, .ctp-tab {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        gap: .55rem;
+        padding: .5rem .9rem;
+        border: 1px solid var(--fp-line);
+        border-radius: 8px;
+        background: var(--fp-paper);
+        color: var(--fp-teal);
+        font: inherit;
+        font-size: .925rem;
+        font-weight: 700;
+        line-height: 1.25;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color var(--fp-motion), border-color var(--fp-motion), color var(--fp-motion);
+
+        &:hover { background: var(--fp-soft); color: var(--fp-teal-dark); }
+        &:disabled { opacity: .62; cursor: not-allowed; }
+    }
+
+    .campus-btn--primary, .ctp-btn--primary {
+        background: var(--fp-teal);
+        border-color: var(--fp-teal);
+        color: white;
+
+        &:hover { background: var(--fp-teal-dark); color: white; }
+    }
+
+    .campus-nav__link.is-active, .ctp-tab.is-active {
+        background: var(--fp-navy);
+        border-color: var(--fp-navy);
+        color: var(--fp-paper);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &, *, *::before, *::after {
+            animation: none !important;
+            transition: none !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
+
+@keyframes campus-portal-enter {
+    from { opacity: .65; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+// Campus Atlas preview. The scope keeps the shared faculty styles independent.
+.formula-atlas {
+    @media (max-width: 991.98px) {
+        #wrapwrap:has(> main > .atlas-campus[data-atlas-role="campus"] > .atlas-campus-tabs) > #bottom {
+            padding-bottom: calc(3.75rem + env(safe-area-inset-bottom, 0px));
+        }
+    }
+
+    .atlas-campus[data-atlas-role="campus"] {
+        --fp-navy: var(--atlas-ink, #182c30);
+        --fp-cream: var(--atlas-canvas, #f1f4f0);
+        --fp-teal: var(--atlas-accent, #285c50);
+        --fp-teal-dark: var(--atlas-accent, #285c50);
+        --fp-mint: var(--atlas-hero-accent, #9ccead);
+        --fp-paper: var(--atlas-paper, #fff);
+        --fp-line: var(--atlas-border, #dfe6e0);
+        --fp-muted: var(--atlas-muted, #526766);
+        --fp-soft: var(--atlas-soft, #e8f2ea);
+        --fp-radius: var(--atlas-radius, 16px);
+        --fp-danger: var(--atlas-danger, #8a302a);
+        --fp-danger-soft: var(--atlas-danger-soft, #fae8e3);
+
+        display: grid;
+        grid-template: "header" auto "content" 1fr / minmax(0, 1fr);
+        min-height: 100vh;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        border-radius: 0;
+        font-family: Inter, "Noto Sans", system-ui, sans-serif;
+
+        :focus-visible {
+            outline: 2px solid var(--atlas-focus, #2563eb);
+            outline-offset: 2px;
+            box-shadow: 0 0 0 2px var(--fp-paper);
+        }
+
+        .campus-skip { z-index: 20; }
+        .campus-masthead {
+            grid-area: header;
+            gap: .5rem;
+            min-height: 64px;
+            padding: .45rem clamp(.875rem, 2.5vw, 2rem);
+            background: var(--fp-paper);
+        }
+
+        .atlas-campus-brand {
+            gap: .6rem;
+            align-items: center;
+
+            strong, small { display: block; line-height: 1.05; }
+            strong { color: var(--fp-navy); font-size: 1.125rem; font-weight: 800; }
+            small { margin-top: .2rem; color: var(--fp-muted); font-size: .75rem; }
+        }
+
+        .atlas-campus-mark {
+            display: grid;
+            width: 2.25rem;
+            height: 2.25rem;
+            place-items: center;
+            border-radius: 10px;
+            background: var(--atlas-hero, #204a43);
+            color: var(--fp-mint);
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .atlas-campus-account {
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+        }
+
+        .atlas-campus-notices { width: 44px; padding-inline: 0; }
+        .atlas-campus-sidebar {
+            grid-area: sidebar;
+            padding: 1rem .85rem;
+            border-right: 1px solid var(--fp-line);
+            background: var(--fp-paper);
+        }
+
+        .campus-nav__list, .atlas-campus-more__list {
+            display: grid;
+            gap: .2rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+
+            .campus-nav__link {
+                width: 100%;
+                justify-content: flex-start;
+                border-color: transparent;
+                background: transparent;
+                text-align: start;
+            }
+        }
+
+        .campus-nav__link {
+            color: var(--fp-navy);
+            transition: background-color var(--atlas-motion, 160ms ease-out);
+
+            &:hover, &.is-active {
+                border-color: var(--fp-line);
+                background: var(--fp-soft);
+                color: var(--fp-teal);
+            }
+        }
+
+        .campus-btn--primary {
+            &, &:hover { color: var(--fp-paper); }
+            &:hover { filter: brightness(.94); }
+        }
+
+        .atlas-campus-university { margin: 1rem .75rem; }
+        .campus-content {
+            grid-area: content;
+            min-width: 0;
+            width: 100%;
+            max-width: 100rem;
+            margin-inline: auto;
+            padding: 1.35rem clamp(.875rem, 2.5vw, 2rem) 2rem;
+            animation: none;
+        }
+
+        .campus-head { padding: 0 0 1rem; }
+        .campus-head .fp-kicker { margin-bottom: .35rem; }
+        .campus-title { font-size: clamp(1.65rem, calc(1.15rem + 1.25vw), 2.35rem); }
+        .campus-h2 { font-size: clamp(1.1rem, calc(1rem + .4vw), 1.4rem); }
+
+        .atlas-campus-overview {
+            display: grid;
+            gap: .85rem;
+            margin-bottom: .85rem;
+        }
+
+        .atlas-campus-lead {
+            align-content: center;
+            min-height: 12.5rem;
+            margin: 0;
+            padding: clamp(1rem, 2.2vw, 1.75rem);
+            background: var(--atlas-hero, #204a43);
+            color: #fff;
+
+            .campus-h2 { margin: .45rem 0; color: #fff; font-size: clamp(1.4rem, calc(1.1rem + 1vw), 2rem); }
+            .campus-btn { margin-top: .65rem; color: #182c30; }
+            &::after {
+                border-color: var(--fp-mint);
+                box-shadow: 0 0 0 18px rgba(255, 255, 255, .11), 0 0 0 36px rgba(255, 255, 255, .08);
+                opacity: .35;
+            }
+        }
+
+        .atlas-campus-session-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .25rem .6rem;
+            margin: 0 0 .25rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .campus-stats {
+            gap: .5rem;
+            margin: 0;
+            border: 0;
+            background: transparent;
+        }
+
+        .campus-stat {
+            min-width: 0;
+            padding: .65rem .75rem;
+            border-radius: .65rem;
+            background: var(--fp-soft);
+
+            dd { font-size: clamp(1.3rem, calc(1.05rem + .65vw), 1.75rem); }
+        }
+
+        .atlas-campus-progress .campus-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .atlas-campus-grades {
+            margin-bottom: .9rem;
+
+            .campus-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .campus-muted { margin-top: .65rem; }
+        }
+
+        .atlas-campus-action-list {
+            grid-template-columns: minmax(0, 1fr);
+            gap: .35rem;
+            margin: 0;
+
+            a { padding: .55rem .7rem; }
+            a:hover { background: var(--fp-soft); }
+        }
+
+        .atlas-campus-empty { padding-block: clamp(1.5rem, 5vw, 4rem); text-align: center; }
+        .atlas-campus-feed .campus-h2 { margin-bottom: .4rem; }
+        .campus-week {
+            padding: .65rem .75rem;
+            border: 1px solid var(--fp-line);
+            border-radius: var(--fp-radius);
+            background: var(--fp-paper);
+
+            small { display: block; font-size: .8rem; }
+        }
+
+        .atlas-campus-day-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .3rem;
+            margin-bottom: .75rem;
+
+            .campus-btn { min-width: 44px; padding-inline: .35rem; }
+            [aria-current="date"] { border-color: var(--fp-teal); background: var(--fp-soft); }
+        }
+
+        .campus-grid--week .campus-day {
+            display: block;
+            padding: .75rem;
+
+            &:target { outline: 2px solid var(--atlas-focus, #2563eb); outline-offset: 2px; }
+            .campus-session { padding-inline: .45rem; }
+            .campus-agenda-list > li {
+                margin-top: .45rem;
+                border: 0;
+                border-radius: .5rem;
+                background: var(--fp-soft);
+            }
+        }
+
+        .atlas-campus-today-label {
+            display: inline-block;
+            padding: .15rem .35rem;
+            border-radius: .35rem;
+            background: var(--fp-soft);
+            color: var(--fp-teal);
+            font-size: .75rem;
+        }
+
+        .atlas-campus-attendance {
+            margin-bottom: .65rem;
+
+            label { display: flex; justify-content: space-between; gap: .5rem; }
+            meter { display: block; width: 100%; height: .75rem; accent-color: var(--fp-teal); }
+        }
+
+        .atlas-campus-confirm {
+            margin-top: .35rem;
+
+            > summary {
+                list-style: none;
+                &::-webkit-details-marker { display: none; }
+                &::after { content: "+"; margin-inline-start: .25rem; }
+            }
+
+            &[open] > summary::after { content: "−"; }
+        }
+
+        .atlas-campus-confirm__body {
+            margin-top: .5rem;
+            padding: .75rem;
+            border: 1px solid var(--fp-line);
+            border-radius: .65rem;
+            background: var(--fp-cream);
+
+            p { margin-bottom: .55rem; }
+        }
+
+        .campus-alert .campus-text-link {
+            display: block;
+            width: fit-content;
+            margin-top: .2rem;
+        }
+
+        .atlas-campus-incident {
+            display: grid;
+            gap: .85rem;
+            align-items: start;
+
+            .form-control, .form-select { min-height: 44px; }
+            .form-text { color: var(--fp-muted); }
+        }
+
+        .atlas-campus-report + .atlas-campus-report { border-top: 1px solid var(--fp-line); }
+        .atlas-campus-tabs {
+            position: fixed;
+            z-index: 10;
+            inset: auto 0 0;
+            padding: .25rem .4rem calc(.25rem + env(safe-area-inset-bottom, 0px));
+            border-top: 1px solid var(--fp-line);
+            background: var(--fp-paper);
+        }
+
+        .atlas-campus-tabs__list {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: .2rem;
+            max-width: 42rem;
+            margin: auto;
+            padding: 0;
+            list-style: none;
+
+            > li > .campus-nav__link, summary {
+                width: 100%;
+                flex-direction: column;
+                gap: .15rem;
+                padding: .3rem .1rem;
+                border-color: transparent;
+                font-size: .75rem;
+                text-align: center;
+
+                .fa { font-size: 1rem; }
+            }
+        }
+
+        .atlas-campus-more {
+            summary { list-style: none; }
+            summary::-webkit-details-marker { display: none; }
+        }
+
+        .atlas-campus-more__list {
+            position: absolute;
+            right: .65rem;
+            bottom: calc(100% + .35rem);
+            width: calc(100% - 1.3rem);
+            max-width: 21rem;
+            max-height: 55vh;
+            overflow-y: auto;
+            padding: .5rem;
+            border: 1px solid var(--fp-line);
+            border-radius: var(--fp-radius);
+            background: var(--fp-paper);
+            box-shadow: 0 10px 24px rgba(24, 44, 48, .16);
+        }
+
+        @media (max-width: 420px) {
+            .atlas-campus-grades .campus-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 991.98px) {
+            .atlas-campus-tabs + .campus-content { padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); }
+        }
+
+        @media (min-width: 768px) {
+            .atlas-campus-overview { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+            .atlas-campus-incident { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+        }
+
+        @media (min-width: 992px) {
+            grid-template: "header header" auto "sidebar content" 1fr / clamp(12rem, 17.25vw, 15.5rem) minmax(0, 1fr);
+        }
+
+        @media (min-width: 1200px) {
+            .atlas-campus-day-nav { display: none; }
+            .campus-grid--week {
+                grid-template-columns: repeat(7, minmax(0, 1fr));
+                gap: .4rem;
+            }
+
+            .campus-grid--week .campus-day {
+                padding: .55rem;
+                .campus-session { grid-template-columns: minmax(0, 1fr); font-size: .875rem; }
+                .campus-h3 { font-size: .95rem; }
+            }
+        }
+    }
+}

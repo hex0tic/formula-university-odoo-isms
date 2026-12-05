@@ -12,6 +12,10 @@ Formula 5 багийн их сургуулийн шинэ кейс, академ
 - `odoo/addons/` — академик модуль, ISMS, audit/Helpdesk/Inventory интеграц.
 - `data/`, `policies/`, `evidence/` — canonical бүртгэл, бодлого, бодит screenshot ба тест.
 
+## Formula Atlas үзүүлэн
+
+Нийтийн веб, оюутан, багш, дотоод сургалтын алба болон ISMS-ийн шинэчилсэн хувилбар нь тусдаа Odoo орчинд ажиллана. [8072 локал үзүүлэнгийн заавар](odoo-atlas/README.md) · [ZIP-ийн эх галерей](design/Formula_Atlas_Redesign_Package/index.html) · [дэлгэцийн харьцуулалт](odoo-atlas/coverage/atlas-reference-verification.csv).
+
 ## Ажиллуулах
 
 `odoo/` дотор `docker compose up -d`. Хөтөч: `http://127.0.0.1:8069`. Одоо байгаа DB-г ажиллуулахад дахин импорт шаардлагагүй. Нэвтрэх мэдээлэл хамгаалсан `evidence/private/` болон `odoo/.env` дотор; тараах архивт ороогүй. Дэлгэрэнгүй: `management/operations.md`, `management/odoo-guide.md`.
@@ -24,6 +28,6 @@ Formula 5 багийн их сургуулийн шинэ кейс, академ
 
 ## GitHub репозитор
 
-Төслийн тусдаа private репозитор: [hex0tic/formula-university-odoo-isms](https://github.com/hex0tic/formula-university-odoo-isms).
+Төслийн тусдаа нийтийн репозитор: [hex0tic/formula-university-odoo-isms](https://github.com/hex0tic/formula-university-odoo-isms).
 
 Репозиторт код, кейсийн өгөгдөл, бодлого, удирдлагын баримт, тайлангийн DOCX/PDF, PPTX болон шалгалтын нотолгоо багтана. `.env`, нууц үгтэй тохиргоо, `evidence/private/`, өгөгдлийн сангийн нөөц ба runtime лог ороогүй. Шинээр clone хийсэн орчинд локал нууц үг, өгөгдлийн санг [ажиллуулах зааврын](management/operations.md#шинэ-тусдаа-орчинд-босгох-дараалал) дагуу бэлтгэнэ.

@@ -1,0 +1,295 @@
+<odoo>
+    <template id="layout" name="Formula University website">
+        <t t-call="web.layout">
+            <t t-set="html_data" t-value="{'lang': 'mn'}"/>
+            <t t-set="body_classname" t-value="'formula-atlas'"/>
+            <t t-set="x_icon" t-value="'/formula_campus_web/static/src/mark.svg'"/>
+            <t t-set="head">
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <meta name="description" content="Formula University. Сургалтын хөтөлбөр, кампусын амьдрал, элсэлтийн лавлагаа."/>
+                <t t-call-assets="web.assets_frontend" t-js="false"/>
+                <link rel="stylesheet" href="/formula_campus_web/static/src/campus.css"/>
+                <script src="/formula_campus_web/static/src/campus.js" defer="defer"></script>
+            </t>
+            <div class="fu-atlas" data-atlas-role="public" data-formula-atlas="1">
+                <a class="fu-skip" href="#fu-main">Агуулга руу алгасах</a>
+                <header class="fu-top" id="fu-top">
+                    <div class="fu-wrap fu-top-inner">
+                        <a class="fu-brand" href="/university" aria-label="Formula University нүүр">
+                            <img src="/formula_campus_web/static/src/mark.svg" width="43" height="43" alt=""/>
+                            <span>FORMULA <small>UNIVERSITY</small></span>
+                        </a>
+                        <nav class="fu-navigation" aria-label="Сургуулийн үндсэн цэс">
+                            <a href="/university" t-att-aria-current="'page' if campus_section == 'home' else None">Нүүр</a>
+                            <a href="/university/programs" t-att-aria-current="'location' if campus_section == 'programs' else None">Хөтөлбөрүүд</a>
+                            <a href="/university/admissions" t-att-aria-current="'location' if campus_section == 'admissions' else None">Элсэлт</a>
+                            <a href="/university#campus">Кампус</a>
+                        </nav>
+                        <details class="fu-portal-picker">
+                            <summary class="fu-button fu-button--primary">Портал <span aria-hidden="true" class="fu-chevron"></span></summary>
+                            <div class="fu-portal-links">
+                                <a href="/my/campus">Оюутны портал</a>
+                                <a href="/campus/teacher">Багшийн портал</a>
+                                <a t-if="show_staff_erp" href="/odoo">Ажилтны ERP</a>
+                            </div>
+                        </details>
+                    </div>
+                </header>
+                <main id="fu-main" tabindex="-1"><t t-out="0"/></main>
+                <footer class="fu-footer">
+                    <div class="fu-wrap fu-footer-inner">
+                        <div>
+                            <a class="fu-brand" href="/university">
+                                <img src="/formula_campus_web/static/src/mark.svg" width="40" height="40" alt=""/>
+                                <span>FORMULA <small>UNIVERSITY</small></span>
+                            </a>
+                            <p>Сургалтын зориулалттай зохиомол их сургуулийн веб.</p>
+                        </div>
+                        <nav aria-label="Хуудасны төгсгөлийн цэс">
+                            <a href="/university/programs">Хөтөлбөрүүд</a>
+                            <a href="/university/admissions">Элсэлт</a>
+                            <a href="/university#campus">Кампус</a>
+                        </nav>
+                        <a href="#fu-top">Дээш буцах <span aria-hidden="true">↑</span></a>
+                    </div>
+                </footer>
+            </div>
+        </t>
+    </template>
+
+    <template id="program_art" name="Programme area illustration">
+        <div t-att-class="'fu-program-art fu-program-art--' + item['area']" aria-hidden="true">
+            <svg t-if="item['area'] == 'technology'" viewBox="0 0 32 32" fill="none"><path d="M16 3 27 8v8c0 6-5 10-11 13C10 26 5 22 5 16V8l11-5zM11 16l3 3 7-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg t-elif="item['area'] == 'business'" viewBox="0 0 32 32" fill="none"><path d="M6 25h21M9 22V15m7 7V10m7 12V6M7 10l6 1 7-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <svg t-else="" viewBox="0 0 32 32" fill="none"><path d="M16 3v26M3 16h26M7 7l18 18M25 7 7 25" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="10" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+    </template>
+
+    <template id="program_card" name="Published programme card">
+        <article class="fu-program">
+            <t t-call="formula_campus_web.program_art"/>
+            <div class="fu-program-copy">
+                <p class="fu-kicker"><t t-esc="item['degree']"/> · <t t-esc="item['duration']"/></p>
+                <h3 t-esc="item['name']"/>
+                <p class="fu-program-school" t-esc="item['school']"/>
+                <p class="fu-program-summary" t-esc="item['summary']"/>
+                <p class="fu-program-availability">
+                    <span t-att-class="'fu-status' + (' fu-status--positive' if item['accepting'] else '')">
+                        <t t-if="item['accepting']">Өргөдөл авч байна</t>
+                        <t t-else="">Элсэлт нээгдээгүй</t>
+                    </span>
+                </p>
+                <a class="fu-text-link" t-att-href="'/university/programs/' + item['slug']"
+                   t-att-aria-label="'Хөтөлбөр харах: ' + item['name']">Хөтөлбөр харах <span aria-hidden="true">↗</span></a>
+            </div>
+        </article>
+    </template>
+
+    <template id="home" name="Formula University home">
+        <t t-call="formula_campus_web.layout">
+            <section class="fu-wrap fu-hero">
+                <div class="fu-hero-copy">
+                    <p class="fu-kicker">Сур. Бүтээ. Нөлөөл.</p>
+                    <h1>Мэдлэгээр ирээдүйг <em>бүтээнэ.</em></h1>
+                    <p class="fu-intro">Технологи, бизнес, дизайны мэдлэгийг бодит төсөлд хэрэгжүүлэх их сургуулийн орчин.</p>
+                    <div class="fu-actions">
+                        <a class="fu-button fu-button--primary" href="/university/programs">Хөтөлбөрүүд <span aria-hidden="true">↗</span></a>
+                        <a class="fu-button fu-button--outline" href="/university/admissions/apply">Элсэх өргөдөл</a>
+                    </div>
+                </div>
+                <figure class="fu-hero-figure">
+                    <img src="/formula_campus_web/static/src/campus.svg" width="1100" height="790"
+                         alt="Шилэн фасад, модтой талбай бүхий Formula University кампусын дүрслэл"/>
+                    <figcaption>Formula University <span>Кампусын дүрслэл</span></figcaption>
+                </figure>
+            </section>
+
+            <section class="fu-wrap fu-section" id="programs" aria-labelledby="fu-home-programs">
+                <div class="fu-section-heading">
+                    <div><p class="fu-kicker">Өөрийн чиглэлээ ол</p><h2 id="fu-home-programs">Суралцах хөтөлбөрүүд</h2></div>
+                    <a class="fu-text-link" href="/university/programs">Бүх хөтөлбөр <span aria-hidden="true">↗</span></a>
+                </div>
+                <div t-if="programs" class="fu-program-grid">
+                    <t t-foreach="programs" t-as="item"><t t-call="formula_campus_web.program_card"/></t>
+                </div>
+                <p t-else="" class="fu-panel">Одоогоор нийтэлсэн хөтөлбөр алга.</p>
+            </section>
+
+            <section class="fu-wrap fu-campus" id="campus" aria-labelledby="fu-campus-life">
+                <div>
+                    <p class="fu-kicker">Кампусын амьдрал</p>
+                    <h2 id="fu-campus-life">Хичээлээс цааш.</h2>
+                    <p>Суралцах орон зай нь багийн төсөл, дадлага, өөр өөр чиглэлийн хүмүүстэй хамтран ажиллах боломжоор үргэлжилнэ.</p>
+                    <a class="fu-text-link" href="/my/campus">Оюутны портал <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="fu-campus-list">
+                    <article><h3>Кибер лаборатори</h3><p>Зохиомол орчинд сүлжээ, хамгаалалтын дадлага хийнэ.</p></article>
+                    <article><h3>Төслийн студи</h3><p>Санаагаа загварчилж, хэрэглэгчээр туршина.</p></article>
+                    <article><h3>Дижитал кампус</h3><p>Хуваарь, дүн, ирц, хичээл сонголтоо порталаас удирдана.</p></article>
+                </div>
+            </section>
+
+            <section class="fu-wrap fu-section fu-admission-banner" aria-labelledby="fu-home-admissions">
+                <div>
+                    <p class="fu-kicker">Дараагийн алхам</p>
+                    <h2 id="fu-home-admissions">Өөрийн ирээдүйг эхлүүл.</h2>
+                    <p>Хөтөлбөрөө сонгоод өргөдлөө илгээгээрэй.</p>
+                </div>
+                <a class="fu-button fu-button--primary" href="/university/admissions">Элсэлтийн мэдээлэл <span aria-hidden="true">→</span></a>
+            </section>
+        </t>
+    </template>
+
+    <template id="programs" name="Public catalogue">
+        <t t-call="formula_campus_web.layout">
+            <header class="fu-wrap fu-page-title">
+                <p class="fu-kicker">Сургалтын каталог</p>
+                <h1>Хөтөлбөрүүд</h1>
+                <p class="fu-intro">Өөрийн сонирхол, сурах арга барилд тохирсон чиглэлээ сонгоорой.</p>
+            </header>
+            <div class="fu-wrap fu-page-content">
+                <form class="fu-filter" method="get" action="/university/programs" role="search" aria-label="Хөтөлбөр шүүх">
+                    <label>Хөтөлбөр хайх <input type="search" name="q" t-att-value="q" maxlength="80" placeholder="Жишээ: кибер"/></label>
+                    <label>Чиглэл
+                        <select name="area">
+                            <option value="">Бүх чиглэл</option>
+                            <option t-foreach="areas" t-as="entry" t-att-value="entry[0]" t-att-selected="area == entry[0]" t-esc="entry[1]"/>
+                        </select>
+                    </label>
+                    <label t-if="degrees">Сургалтын зэрэг
+                        <select name="degree">
+                            <option value="">Бүх зэрэг</option>
+                            <option t-foreach="degrees" t-as="entry" t-att-value="entry" t-att-selected="degree == entry" t-esc="entry"/>
+                        </select>
+                    </label>
+                    <button class="fu-button fu-button--primary" type="submit">Хайх</button>
+                </form>
+                <t t-if="programs">
+                    <div class="fu-results">
+                        <p>Үзүүлж буй хөтөлбөр: <t t-esc="len(programs)"/></p>
+                        <a t-if="q or area or degree" class="fu-text-link" href="/university/programs">Шүүлтүүр цэвэрлэх</a>
+                    </div>
+                    <div class="fu-program-grid"><t t-foreach="programs" t-as="item"><t t-call="formula_campus_web.program_card"/></t></div>
+                </t>
+                <div t-else="" class="fu-panel fu-feedback">
+                    <h2>Хөтөлбөр олдсонгүй</h2>
+                    <t t-if="q or area or degree">
+                        <p>Хайлтын үгээ өөрчлөх эсвэл шүүлтүүрээ цэвэрлэнэ үү.</p>
+                        <a class="fu-button fu-button--outline" href="/university/programs">Шүүлтүүр цэвэрлэх</a>
+                    </t>
+                    <p t-else="">Одоогоор нийтэлсэн хөтөлбөр алга.</p>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="program" name="Public programme details">
+        <t t-call="formula_campus_web.layout">
+            <div class="fu-wrap fu-page-content fu-page-content--standalone fu-detail-grid">
+                <div class="fu-stack">
+                    <header class="fu-page-title fu-page-title--inline">
+                        <a class="fu-text-link fu-back" href="/university/programs"><span aria-hidden="true">←</span> Бүх хөтөлбөр</a>
+                        <p class="fu-kicker" t-esc="program['school']"/>
+                        <h1 t-esc="program['name']"/>
+                        <p class="fu-program-facts"><t t-esc="program['degree']"/> · <t t-esc="program['duration']"/></p>
+                        <p class="fu-intro" t-esc="program['summary']"/>
+                        <div class="fu-actions">
+                            <a t-if="program['accepting']" class="fu-button fu-button--primary"
+                               t-att-href="'/university/admissions/apply?program=' + program['slug']">Элсэх өргөдөл <span aria-hidden="true">→</span></a>
+                            <t t-else="">
+                                <span class="fu-status">Элсэлт нээгдээгүй</span>
+                                <a class="fu-button fu-button--outline"
+                                   t-att-href="'/university/admissions?program=' + program['slug'] + '#fu-inquiry'">Элсэлтийн талаар асуух</a>
+                            </t>
+                        </div>
+                    </header>
+                    <section class="fu-panel fu-prose" aria-labelledby="fu-curriculum">
+                        <h2 id="fu-curriculum">Юу судлах вэ?</h2><p class="fu-program-text" t-esc="program['curriculum']"/>
+                        <h2>Хаана ажиллах боломжтой вэ?</h2><p class="fu-program-text" t-esc="program['outcome']"/>
+                    </section>
+                </div>
+                <div class="fu-detail-art">
+                    <t t-call="formula_campus_web.program_art"><t t-set="item" t-value="program"/></t>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="program_not_found" name="Public programme not found">
+        <t t-call="formula_campus_web.layout">
+            <div class="fu-wrap fu-page-content fu-page-content--standalone fu-feedback fu-not-found">
+                <h1>Хуудас олдсонгүй</h1>
+                <p>Хөтөлбөр нийтлэгдээгүй эсвэл холбоос буруу байна.</p>
+                <a class="fu-button fu-button--primary" href="/university/programs">Хөтөлбөрүүд рүү буцах <span aria-hidden="true">→</span></a>
+            </div>
+        </t>
+    </template>
+
+    <template id="admissions" name="Admissions information">
+        <t t-call="formula_campus_web.layout">
+            <header class="fu-wrap fu-page-title fu-page-heading">
+                <div>
+                    <h1>Элсэлт</h1>
+                    <p class="fu-intro">Хөтөлбөрөө сонгож, элсэх өргөдлөө илгээнэ үү.</p>
+                </div>
+                <a class="fu-button fu-button--primary" href="/university/admissions/apply">Өргөдөл эхлүүлэх <span aria-hidden="true">→</span></a>
+            </header>
+            <div class="fu-wrap fu-page-content fu-split">
+                <section class="fu-panel" aria-labelledby="fu-admission-steps">
+                    <h2 id="fu-admission-steps">Элсэх 3 алхам</h2>
+                    <ol class="fu-steps">
+                        <li><a href="/university/programs">Сонирхсон хөтөлбөрөө сонгоно.</a></li>
+                        <li>Элсэх өргөдлөө илгээнэ.</li>
+                        <li>Дугаар, шалгах кодоор төлөвөө харна.</li>
+                    </ol>
+                    <a class="fu-button fu-button--outline" href="/university/admissions/status">Өргөдлийн төлөв <span aria-hidden="true">→</span></a>
+                </section>
+                <div id="fu-inquiry">
+                    <form t-if="programs" class="fu-panel fu-form" method="post" action="/university/admissions/inquiry"
+                          aria-labelledby="fu-inquiry-title" data-submit-label="Лавлагаа илгээж байна…">
+                        <h2 id="fu-inquiry-title">Лавлагаа илгээх</h2>
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <div class="fu-honeypot" inert="inert"><label>Website <input name="website" tabindex="-1" autocomplete="off"/></label></div>
+                        <p t-if="error" class="fu-form-error" role="alert" tabindex="-1" t-esc="error"/>
+                        <label>Нэр<input name="name" required="required" minlength="2" maxlength="100" t-att-value="form.get('name','')" autocomplete="name"/></label>
+                        <label>Цахим шуудан<input type="email" name="email" required="required" maxlength="160" t-att-value="form.get('email','')" autocomplete="email"/></label>
+                        <label>Хөтөлбөр
+                            <select name="program" required="required">
+                                <option value="">Сонгох</option>
+                                <option t-foreach="programs" t-as="item" t-att-value="item['slug']"
+                                        t-att-selected="item['slug'] == selected" t-esc="item['name']"/>
+                            </select>
+                        </label>
+                        <label>Асуулт<textarea name="message" required="required" minlength="12" maxlength="1200" rows="4"><t t-esc="form.get('message','')"/></textarea></label>
+                        <button type="submit" class="fu-button fu-button--primary"><span data-submit-text="">Лавлагаа илгээх</span> <span aria-hidden="true">→</span></button>
+                    </form>
+                    <div t-else="" class="fu-panel">
+                        <h2>Лавлагаа илгээх</h2>
+                        <p>Нийтэлсэн хөтөлбөр гарсны дараа лавлагаа илгээх боломжтой.</p>
+                    </div>
+                </div>
+                <section class="fu-panel fu-faq" aria-labelledby="fu-faq-title">
+                    <h2 id="fu-faq-title">Түгээмэл асуулт</h2>
+                    <details><summary>Лавлагаа нь элсэлтийн өргөдөл үү?</summary><p>Лавлагааны маягтаар хөтөлбөрийн талаар асуулт илгээнэ. Элсэхийн тулд өргөдлийн маягтыг бөглөнө үү.</p></details>
+                    <details><summary>Оюутан хичээлээ хаана сонгох вэ?</summary><p>Идэвхтэй бүртгэлтэй оюутан <a href="/my/campus/register">порталын хичээл сонголт</a> хэсгээр бүртгүүлнэ.</p></details>
+                    <details><summary>Ямар мэдээлэл оруулах вэ?</summary><p>Сонирхсон хөтөлбөр болон асуултаа бичнэ. Сургалтын орчин тул хувийн нууц мэдээлэл оруулахгүй.</p></details>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <template id="received" name="Inquiry confirmation">
+        <t t-call="formula_campus_web.layout">
+            <header class="fu-wrap fu-page-title">
+                <h1>Лавлагаа бүртгэгдлээ</h1>
+            </header>
+            <div class="fu-wrap fu-page-content">
+                <div class="fu-panel fu-feedback">
+                    <span class="fu-feedback-mark" aria-hidden="true">✓</span>
+                    <p>Таны асуулт сургалтын орчны лавлагааны жагсаалтад нэмэгдлээ.</p>
+                    <a class="fu-button fu-button--primary" href="/university/programs">Хөтөлбөрүүд рүү буцах <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

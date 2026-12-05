@@ -1,0 +1,422 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="teacher_web_nav" name="Atlas Faculty navigation links">
+        <li><a href="/campus/teacher"
+               t-att-aria-current="'page' if teacher_page == 'dashboard' else None">Ажлын өдөр</a></li>
+        <li><a href="/campus/teacher#teacher-classes"
+               t-att-data-active="'true' if teacher_page == 'offering' else None">Миний хичээл</a></li>
+        <li><a href="/campus/teacher#teacher-attendance-work"
+               t-att-data-active="'true' if teacher_page == 'attendance' else None">Ирц бүртгэх</a></li>
+        <li><a href="/campus/teacher#teacher-grade-work"
+               t-att-data-active="'true' if teacher_page == 'grade' else None">Дүнгийн хүсэлт</a></li>
+        <li><a href="/campus/teacher/notifications"
+               t-att-aria-current="'page' if teacher_page == 'notifications' else None">Мэдэгдэл</a></li>
+        <li><a href="/campus/teacher/settings" t-att-aria-current="'page' if teacher_page == 'settings' else None">Тохиргоо</a></li>
+        <li><a href="/odoo/action-campus_portal.action_campus_teacher_portal">Odoo дахь багшийн портал</a></li>
+    </template>
+
+    <template id="teacher_web_layout" name="Atlas Faculty workspace">
+        <t t-call="portal.frontend_layout">
+            <t t-set="additional_title">Багшийн портал</t>
+            <t t-set="no_header" t-value="True"/>
+            <div id="wrap" class="faculty-workspace" data-formula-atlas="1" data-atlas-role="faculty">
+                <a class="faculty-skip" href="#campus-teacher-content">Агуулга руу шилжих</a>
+                <aside t-if="teacher_page != 'account'" class="faculty-sidebar">
+                    <a class="faculty-brand" href="/campus/teacher">
+                        <span class="faculty-mark" aria-hidden="true">F</span>
+                        <span><strong>Formula</strong><small>Faculty</small></span>
+                    </a>
+                    <nav class="campus-teacher-nav" aria-label="Багшийн ажлын орчин">
+                        <ul class="faculty-nav-links">
+                            <t t-call="campus_portal.teacher_web_nav"/>
+                        </ul>
+                    </nav>
+                </aside>
+                <div class="faculty-body">
+                    <div class="faculty-topbar">
+                        <a href="/university">Formula University</a>
+                        <span t-if="teacher_page != 'account'" t-out="request.env.user.name"/>
+                    </div>
+                    <div id="campus-teacher-content" class="faculty-content" tabindex="-1">
+                        <t t-out="0"/>
+                    </div>
+                </div>
+                <nav t-if="teacher_page != 'account'" class="faculty-mobile" aria-label="Багшийн гар утасны цэс">
+                    <a href="/campus/teacher"
+                       t-att-aria-current="'page' if teacher_page == 'dashboard' else None">Ажлын өдөр</a>
+                    <a href="/campus/teacher#teacher-classes"
+                       t-att-data-active="'true' if teacher_page == 'offering' else None">Хичээл</a>
+                    <a href="/campus/teacher#teacher-attendance-work"
+                       t-att-data-active="'true' if teacher_page == 'attendance' else None">Ирц</a>
+                    <details>
+                        <summary>Бусад</summary>
+                        <div class="faculty-more">
+                            <ul class="faculty-nav-links">
+                                <t t-call="campus_portal.teacher_web_nav"/>
+                                <li t-if="teacher_incident_link"><a href="/my/campus/incidents">Зөрчил мэдээлэх</a></li>
+                            </ul>
+                        </div>
+                    </details>
+                </nav>
+            </div>
+        </t>
+    </template>
+
+    <template id="teacher_atlas_account_required" name="Atlas Faculty account required">
+        <t t-call="campus_portal.teacher_web_layout">
+            <section class="faculty-panel faculty-account" aria-labelledby="teacher-account-title">
+                <h1 id="teacher-account-title">Багшийн бүртгэл шаардлагатай</h1>
+                <p class="faculty-muted">Одоогийн бүртгэл багшийн эрхгүй байна.</p>
+                <div class="faculty-actions">
+                    <a class="faculty-button faculty-primary" href="/web/session/logout?redirect=/campus/teacher">Өөр бүртгэлээр нэвтрэх</a>
+                    <a class="faculty-button" href="/my/campus">Оюутны портал</a>
+                </div>
+            </section>
+        </t>
+    </template>
+
+    <template id="teacher_dashboard" name="Atlas Faculty dashboard">
+        <t t-call="campus_portal.teacher_web_layout">
+            <header class="faculty-page-head">
+                <div>
+                    <h1>Ажлын өдөр</h1>
+                    <p class="faculty-muted">
+                        <time t-att-datetime="work['today']" t-out="work['today']"/>
+                        <t t-if="dashboard['term']"> · <t t-out="dashboard['term']['name']"/></t>
+                    </p>
+                </div>
+                <a class="faculty-button" href="#teacher-classes">Миний хичээл</a>
+            </header>
+            <div class="faculty-dashboard-grid">
+                <section class="faculty-hero" aria-labelledby="teacher-next-title">
+                    <t t-set="upcoming" t-value="work['upcoming']"/>
+                    <div class="faculty-hero-content">
+                        <p class="faculty-eyebrow">
+                            <t t-if="upcoming and upcoming['in_progress']">Одоо явагдаж буй хичээл</t>
+                            <t t-else="">Дараагийн хичээл</t>
+                        </p>
+                        <t t-if="upcoming">
+                            <h2 id="teacher-next-title" t-out="upcoming['offering']"/>
+                            <p>
+                                <t t-out="upcoming['start']"/> – <t t-out="upcoming['end'][11:]"/>
+                                · <t t-out="upcoming['kind']"/><t t-if="upcoming['room']"> · <t t-out="upcoming['room']"/></t>
+                            </p>
+                            <a class="faculty-button" t-attf-href="/campus/teacher/sessions/#{upcoming['id']}">Ирцийн хуудас <span aria-hidden="true">→</span></a>
+                        </t>
+                        <h2 t-else="" id="teacher-next-title">Товлосон хичээл алга</h2>
+                    </div>
+                </section>
+                <section class="faculty-panel" aria-labelledby="teacher-work-title">
+                    <h2 id="teacher-work-title">Ажлын жагсаалт</h2>
+                    <div id="teacher-attendance-work" class="faculty-queue-item" tabindex="-1">
+                        <h3>Ирц</h3>
+                        <t t-set="attendance" t-value="work['attendance']"/>
+                        <t t-if="attendance">
+                            <a class="faculty-link" t-attf-href="/campus/teacher/sessions/#{attendance['id']}"
+                               t-out="attendance['offering']"/>
+                            <p class="faculty-muted">
+                                <t t-out="attendance['start']"/> · <t t-out="attendance['recorded']"/> / <t t-out="attendance['total']"/> бүртгэсэн
+                            </p>
+                        </t>
+                        <a t-elif="upcoming" class="faculty-link"
+                           t-attf-href="/campus/teacher/sessions/#{upcoming['id']}">Дараагийн хичээлийн ирц</a>
+                        <p t-else="" class="faculty-muted">Сүүлд эхэлсэн хичээлд шалгах ирц алга.</p>
+                    </div>
+                    <div id="teacher-grade-work" class="faculty-queue-item" tabindex="-1">
+                        <h3>Хянуулж буй дүнгийн хүсэлт</h3>
+                        <ul t-if="work['requests']" class="faculty-list faculty-queue-requests" aria-label="Сүүлийн гурван хүсэлт">
+                            <li t-foreach="work['requests']" t-as="change">
+                                <a class="faculty-link" t-attf-href="/campus/teacher/offerings/#{change['offering_id']}#roster">
+                                    <t t-out="change['name']"/> · <t t-out="change['offering']"/>
+                                </a>
+                            </li>
+                        </ul>
+                        <p t-else="" class="faculty-muted">Таны одоо зааж буй хичээлд хүлээгдэж буй хүсэлт алга.</p>
+                    </div>
+                    <div class="faculty-queue-item">
+                        <a class="faculty-link" href="/campus/teacher/notifications">Мэдэгдэл харах <span aria-hidden="true">→</span></a>
+                    </div>
+                </section>
+            </div>
+            <dl class="faculty-stats" aria-label="Сургалтын үзүүлэлт">
+                <div><dt>Харагдаж буй хичээл</dt><dd t-out="len(dashboard['offerings'])"/></div>
+                <div><dt>Эдгээр хичээлийн бүртгэл</dt><dd t-out="seat_count"/></div>
+                <div><dt>Хянуулж буй нийт хүсэлт</dt><dd t-out="dashboard['pending_count']"/></div>
+            </dl>
+            <section id="teacher-classes" tabindex="-1" aria-labelledby="teacher-classes-title">
+                <h2 id="teacher-classes-title">Миний хичээлүүд</h2>
+                <p t-if="not dashboard['offerings']" class="faculty-panel faculty-muted">Танд оноогдсон хичээл алга.</p>
+                <ul t-else="" class="faculty-list faculty-course-grid">
+                    <li class="faculty-panel faculty-course" t-foreach="dashboard['offerings']" t-as="offering">
+                        <div class="faculty-section-head">
+                            <span class="faculty-code" t-out="offering['course_code']"/>
+                            <span class="faculty-badge" t-out="offering['state_label']"/>
+                        </div>
+                        <h3 t-out="offering['name']"/>
+                        <p class="faculty-muted"><t t-out="offering['seats_taken']"/> / <t t-out="offering['capacity']"/> суудал</p>
+                        <a class="faculty-button" t-attf-href="/campus/teacher/offerings/#{offering['id']}"
+                           t-attf-aria-label="Жагсаалт, ирц, дүн: #{offering['name']}">
+                            Жагсаалт, ирц, дүн <span aria-hidden="true">→</span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+        </t>
+    </template>
+
+    <template id="teacher_offering" name="Atlas Faculty roster and sessions">
+        <t t-call="campus_portal.teacher_web_layout">
+            <header class="faculty-page-head">
+                <div>
+                    <a class="faculty-link faculty-back" href="/campus/teacher#teacher-classes">← Миний хичээлүүд</a>
+                    <h1 t-out="roster['offering']['name']"/>
+                    <p class="faculty-muted">
+                        <t t-out="roster['offering']['course_code']"/>
+                        <t t-if="roster['offering']['semester']"> · <t t-out="roster['offering']['semester']"/></t>
+                    </p>
+                </div>
+            </header>
+            <nav class="faculty-actions faculty-subnav" aria-label="Хичээлийн хэсгүүд">
+                <a href="#roster" class="faculty-button">Оюутны жагсаалт</a>
+                <a href="#sessions" class="faculty-button">Хичээлийн цаг ба ирц</a>
+            </nav>
+            <section id="roster" class="faculty-panel" aria-labelledby="teacher-roster-title" tabindex="-1">
+                <div class="faculty-section-head">
+                    <h2 id="teacher-roster-title">Оюутны жагсаалт</h2>
+                    <span class="faculty-badge"><t t-out="len(roster['rows'])"/> бүртгэл</span>
+                </div>
+                <p t-if="teacher_flash" class="faculty-notice faculty-success" role="status" t-out="teacher_flash"/>
+                <p t-if="not roster['rows']" class="faculty-muted">Бүртгэлтэй оюутан алга.</p>
+                <ul t-else="" class="faculty-list faculty-divided">
+                    <li class="faculty-roster-row" t-foreach="roster['rows']" t-as="row">
+                        <div>
+                            <h3 t-out="row['student_name']"/>
+                            <p class="faculty-muted"><t t-out="row['student_code']"/> · <t t-out="row['reg_state_label']"/></p>
+                        </div>
+                        <dl class="faculty-row-meta">
+                            <div><dt>Баталгаат дүн</dt><dd><strong t-out="row['score']"/> · хувилбар <t t-out="row['grade_revision']"/></dd></div>
+                            <div t-if="row['request_name']">
+                                <dt>Сүүлийн хүсэлт</dt>
+                                <dd><t t-out="row['request_name']"/> · <t t-out="row['request_state_label']"/></dd>
+                            </div>
+                        </dl>
+                        <a class="faculty-button" t-attf-href="/campus/teacher/grades/#{row['enrollment_id']}"
+                           t-attf-aria-label="Дүн өөрчлөх хүсэлт: #{row['student_name']}">Дүн өөрчлөх хүсэлт</a>
+                    </li>
+                </ul>
+            </section>
+            <section id="sessions" class="faculty-panel" aria-labelledby="teacher-sessions-title" tabindex="-1">
+                <div class="faculty-section-head">
+                    <h2 id="teacher-sessions-title">Хичээлийн цаг</h2>
+                    <span class="faculty-badge"><t t-out="len(sessions)"/> цаг</span>
+                </div>
+                <p t-if="not sessions" class="faculty-muted">Хичээлийн хуваарь алга.</p>
+                <ul t-else="" class="faculty-list faculty-divided">
+                    <li t-foreach="sessions" t-as="session" class="faculty-session-row">
+                        <div>
+                            <h3><t t-out="session['start']"/> – <t t-out="session['end']"/></h3>
+                            <p class="faculty-muted"><t t-out="session['kind']"/><t t-if="session['room']"> · <t t-out="session['room']"/></t></p>
+                        </div>
+                        <a class="faculty-button" t-attf-href="/campus/teacher/sessions/#{session['id']}"
+                           t-attf-aria-label="Ирц бүртгэх: #{session['start']}">Ирц бүртгэх <span aria-hidden="true">→</span></a>
+                    </li>
+                </ul>
+            </section>
+        </t>
+    </template>
+
+    <template id="teacher_attendance" name="Atlas Faculty attendance form">
+        <t t-call="campus_portal.teacher_web_layout">
+            <t t-set="session" t-value="sheet['session']"/>
+            <header class="faculty-page-head">
+                <div>
+                    <a class="faculty-link faculty-back" t-attf-href="/campus/teacher/offerings/#{sheet['offering']['id']}#sessions">
+                        ← <t t-out="sheet['offering']['name']"/>
+                    </a>
+                    <h1 t-if="review_counts">Ирцийг нягтлах</h1>
+                    <h1 t-else="">Ирц бүртгэх</h1>
+                    <p class="faculty-muted">
+                        <t t-out="session['start']"/> – <t t-out="session['end']"/> · <t t-out="session['kind']"/><t t-if="session['room']"> · <t t-out="session['room']"/></t>
+                    </p>
+                </div>
+            </header>
+            <p t-if="teacher_flash" class="faculty-notice faculty-success" role="status" t-out="teacher_flash"/>
+            <div t-if="teacher_error" class="faculty-notice faculty-error" role="alert">
+                <strong>Ирцийг хадгалж чадсангүй.</strong>
+                <p t-out="teacher_error"/>
+            </div>
+            <p t-if="not sheet['rows']" class="faculty-panel faculty-muted">Идэвхтэй бүртгэлтэй оюутан алга.</p>
+            <form t-else="" class="faculty-panel faculty-attendance" method="post"
+                  t-attf-action="/campus/teacher/sessions/#{session['id']}" aria-labelledby="teacher-sheet-title">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <div class="faculty-section-head">
+                    <h2 id="teacher-sheet-title">Ирцийн хуудас</h2>
+                    <span class="faculty-badge"><t t-out="len(sheet['rows'])"/> оюутан</span>
+                </div>
+                <t t-if="review_counts">
+                    <p class="faculty-muted">Сонгосон төлвүүдийг нягтлаад хадгална уу.</p>
+                    <dl class="faculty-stats faculty-review-counts" aria-label="Сонгосон төлвүүдийн тоо">
+                        <div t-foreach="sheet['statuses']" t-as="status">
+                            <dt t-out="status['label']"/>
+                            <dd t-out="review_counts[status['key']]"/>
+                        </div>
+                    </dl>
+                    <ul class="faculty-list faculty-divided">
+                        <li class="faculty-session-row" t-foreach="sheet['rows']" t-as="row">
+                            <div>
+                                <strong t-out="row['student_name']"/>
+                                <p class="faculty-muted" t-out="row['student_code']"/>
+                            </div>
+                            <t t-foreach="sheet['statuses']" t-as="status">
+                                <span t-if="status['key'] == row['status']" class="faculty-badge" t-out="status['label']"/>
+                            </t>
+                            <input type="hidden" t-attf-name="attendance_#{row['enrollment_id']}" t-att-value="row['status']"/>
+                        </li>
+                    </ul>
+                </t>
+                <t t-else="">
+                    <p class="faculty-muted">Бүртгээгүй мөрд «Ирсэн» төлөвийг урьдчилан сонгосон. Хадгалахаас өмнө оюутан бүрийн төлвийг шалгана уу.</p>
+                    <ul class="faculty-list faculty-divided">
+                        <li t-foreach="sheet['rows']" t-as="row">
+                            <fieldset class="faculty-attendance-row">
+                                <legend>
+                                    <strong t-out="row['student_name']"/>
+                                    <span class="faculty-muted">
+                                        <t t-out="row['student_code']"/><t t-if="not row['recorded']"> · Бүртгээгүй</t>
+                                    </span>
+                                </legend>
+                                <div class="faculty-segments">
+                                    <label t-foreach="sheet['statuses']" t-as="status">
+                                        <input type="radio" t-attf-name="attendance_#{row['enrollment_id']}"
+                                               t-att-value="status['key']" t-att-checked="status['key'] == row['status']"
+                                               required="required"/>
+                                        <span t-out="status['label']"/>
+                                    </label>
+                                </div>
+                            </fieldset>
+                        </li>
+                    </ul>
+                </t>
+                <div class="faculty-actions faculty-form-actions">
+                    <t t-if="review_counts">
+                        <button class="faculty-button faculty-primary" type="submit">Ирц хадгалах</button>
+                        <button class="faculty-button" type="submit" name="intent" value="edit">Сонголтоо засах</button>
+                    </t>
+                    <button t-else="" class="faculty-button faculty-primary" type="submit" name="intent" value="review">Хадгалахаас өмнө нягтлах <span aria-hidden="true">→</span></button>
+                </div>
+            </form>
+        </t>
+    </template>
+
+    <template id="teacher_grade_request" name="Atlas Faculty grade request form">
+        <t t-call="campus_portal.teacher_web_layout">
+            <header class="faculty-page-head">
+                <div>
+                    <a class="faculty-link faculty-back" t-attf-href="/campus/teacher/offerings/#{enrollment['offering_id']}#roster">← <t t-out="enrollment['offering']"/></a>
+                    <h1>Дүн өөрчлөх хүсэлт</h1>
+                    <p class="faculty-muted"><t t-out="enrollment['student']"/> · <t t-out="enrollment['student_code']"/></p>
+                </div>
+            </header>
+            <div t-if="teacher_error" id="teacher-grade-error" class="faculty-notice faculty-error" role="alert">
+                <strong>Хүсэлтийг илгээж чадсангүй.</strong>
+                <p t-out="teacher_error"/>
+            </div>
+            <div class="faculty-grade-grid">
+                <form id="teacher-grade-form" class="faculty-panel faculty-grade-form" method="post"
+                      t-attf-action="/campus/teacher/grades/#{enrollment['id']}"
+                      t-att-aria-describedby="'teacher-grade-error' if teacher_error else None">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <input type="hidden" name="grade_revision" t-att-value="enrollment['grade_revision']"/>
+                    <h2>Үнэлгээний өөрчлөлт</h2>
+                    <div class="faculty-comparison">
+                        <div>
+                            <span class="faculty-muted">Одоогийн баталгаат дүн</span>
+                            <strong class="faculty-score" t-out="enrollment['score']"/>
+                            <small class="faculty-muted">Хувилбар <t t-out="enrollment['grade_revision']"/></small>
+                        </div>
+                        <div>
+                            <label for="campus-teacher-score">Санал болгох дүн</label>
+                            <input class="faculty-input faculty-score" type="number" id="campus-teacher-score" name="score"
+                                   min="0" max="100" step="0.01" required="required" t-att-value="form.get('score')"
+                                   aria-describedby="teacher-score-hint"/>
+                            <small class="faculty-muted" id="teacher-score-hint">0–100</small>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="campus-teacher-reason">Үндэслэл</label>
+                        <textarea class="faculty-input" id="campus-teacher-reason" name="reason" rows="4" required="required"
+                                  minlength="10" aria-describedby="teacher-reason-hint"><t t-out="form.get('reason', '')"/></textarea>
+                        <small class="faculty-muted" id="teacher-reason-hint">Дор хаяж 10 тэмдэгт.</small>
+                    </div>
+                    <div>
+                        <label for="campus-teacher-evidence">Нотолгооны лавлагаа (заавал биш)</label>
+                        <input class="faculty-input" id="campus-teacher-evidence" name="evidence" t-att-value="form.get('evidence', '')"/>
+                    </div>
+                    <div class="faculty-actions">
+                        <button class="faculty-button faculty-primary" type="submit">Хүсэлт хянуулахаар илгээх</button>
+                        <a class="faculty-button" t-attf-href="/campus/teacher/offerings/#{enrollment['offering_id']}#roster">Болих</a>
+                    </div>
+                    <p class="faculty-pending faculty-muted" role="status"></p>
+                </form>
+                <aside class="faculty-panel" aria-labelledby="teacher-grade-flow">
+                    <h2 id="teacher-grade-flow">Хүсэлт шийдвэрлэх дараалал</h2>
+                    <ol class="faculty-steps">
+                        <li>Багш өөрчлөх дүн, үндэслэлээ илгээнэ.</li>
+                        <li>Сургалтын алба хүсэлтийг хянана.</li>
+                        <li>Хүсэлтийг баталсны дараа дүн шинэчлэгдэнэ.</li>
+                    </ol>
+                </aside>
+            </div>
+            <script type="module">
+                const form = document.getElementById("teacher-grade-form");
+                const button = form.querySelector('button[type="submit"]');
+                const status = form.querySelector('[role="status"]');
+                form.addEventListener("submit", function (event) {
+                    if (button.disabled) {
+                        event.preventDefault();
+                        return;
+                    }
+                    button.disabled = true;
+                    status.textContent = "Хүсэлтийг илгээж байна…";
+                });
+                window.addEventListener("pageshow", function (event) {
+                    if (event.persisted) {
+                        button.disabled = false;
+                        status.textContent = "";
+                    }
+                });
+            </script>
+        </t>
+    </template>
+
+    <template id="teacher_notifications" name="Atlas Faculty notifications">
+        <t t-call="campus_portal.teacher_web_layout">
+            <header class="faculty-page-head">
+                <div>
+                    <h1>Мэдэгдлийн төв</h1>
+                    <p class="faculty-muted">Хичээл, дүнгийн хүсэлттэй холбоотой шинэчлэлтүүд.</p>
+                </div>
+            </header>
+            <section class="faculty-panel" aria-labelledby="teacher-notifications-title">
+                <h2 id="teacher-notifications-title">Сүүлийн мэдэгдэл</h2>
+                <p t-if="not notifications" class="faculty-muted">Мэдэгдэл алга.</p>
+                <ol t-else="" class="faculty-list faculty-divided">
+                    <li t-foreach="notifications" t-as="note">
+                        <time class="faculty-muted" t-out="note['date']"/>
+                        <h3 t-out="note['subject'] or 'Шинэчлэлт'"/>
+                        <p t-if="note['body']" t-out="note['body']"/>
+                    </li>
+                </ol>
+            </section>
+        </t>
+    </template>
+    <template id="atlas_faculty_settings" name="Atlas Faculty settings">
+        <t t-call="campus_portal.teacher_web_layout">
+            <h1>Тохиргоо</h1>
+            <section class="faculty-panel">
+                <t t-call="campus_portal.atlas_appearance_settings"/>
+                <a href="/my/security">Бүртгэлийн аюулгүй байдал →</a>
+            </section>
+        </t>
+    </template>
+</odoo>

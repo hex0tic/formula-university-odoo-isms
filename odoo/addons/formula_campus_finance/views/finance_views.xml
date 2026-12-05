@@ -1,0 +1,142 @@
+<odoo>
+    <record id="view_tariff_list" model="ir.ui.view">
+        <field name="name">formula.campus.tariff.list</field>
+        <field name="model">formula.campus.tariff</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="term_id"/>
+                <field name="product_id"/>
+                <field name="amount"/>
+                <field name="award_amount"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_tariff_form" model="ir.ui.view">
+        <field name="name">formula.campus.tariff.form</field>
+        <field name="model">formula.campus.tariff</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="term_id" readonly="id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="product_id" readonly="id" options="{'no_create': True}"/>
+                            <field name="company_id" readonly="id" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="True"/>
+                            <field name="amount"/>
+                            <field name="award_amount"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_tuition_list" model="ir.ui.view">
+        <field name="name">formula.campus.tuition.list</field>
+        <field name="model">formula.campus.tuition</field>
+        <field name="arch" type="xml">
+            <list decoration-info="scholarship_state == 'submitted'">
+                <field name="student_name"/>
+                <field name="term_id"/>
+                <field name="amount"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="scholarship_state" widget="badge"/>
+                <field name="invoice_id" groups="formula_campus_finance.group_billing_officer"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_tuition_form" model="ir.ui.view">
+        <field name="name">formula.campus.tuition.form</field>
+        <field name="model">formula.campus.tuition</field>
+        <field name="arch" type="xml">
+            <form edit="0" delete="0" duplicate="0">
+                <header>
+                    <button name="action_approve_scholarship" type="object" string="Approve scholarship"
+                            class="oe_highlight" groups="formula_campus_finance.group_scholarship_reviewer"
+                            invisible="scholarship_state != 'submitted'"/>
+                    <button name="action_reject_scholarship" type="object" string="Reject scholarship"
+                            groups="formula_campus_finance.group_scholarship_reviewer"
+                            invisible="scholarship_state != 'submitted'"/>
+                    <button name="action_issue_invoice" type="object" string="Issue invoice" class="oe_highlight"
+                            groups="formula_campus_finance.group_billing_officer"
+                            invisible="not id or invoice_id or scholarship_state == 'submitted'"/>
+                    <button name="action_open_invoice" type="object" string="Open invoice"
+                            groups="formula_campus_finance.group_billing_officer" invisible="not invoice_id"/>
+                    <field name="scholarship_state" widget="statusbar" invisible="not id"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="student_id" readonly="id" options="{'no_create': True, 'no_open': True}"
+                                   groups="formula_campus_finance.group_billing_officer"/>
+                            <field name="student_name" groups="!formula_campus_finance.group_billing_officer"/>
+                            <field name="tariff_id" readonly="id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="company_id" invisible="not id" options="{'no_open': True}"/>
+                            <field name="invoice_id" groups="formula_campus_finance.group_billing_officer" invisible="not invoice_id"/>
+                        </group>
+                        <group invisible="not id">
+                            <field name="currency_id" invisible="True"/>
+                            <field name="amount"/>
+                            <field name="award_amount"/>
+                        </group>
+                    </group>
+                    <group string="Scholarship audit" invisible="scholarship_state == 'none'">
+                        <field name="request_note"/>
+                        <field name="requested_by_id" options="{'no_open': True}"/>
+                        <field name="requested_at"/>
+                        <field name="decided_by_id" options="{'no_open': True}"/>
+                        <field name="decided_at"/>
+                    </group>
+                    <group string="Tuition audit" invisible="not id">
+                        <field name="create_uid" string="Prepared by" options="{'no_open': True}"/>
+                        <field name="create_date" string="Prepared at"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_tuition_search" model="ir.ui.view">
+        <field name="name">formula.campus.tuition.search</field>
+        <field name="model">formula.campus.tuition</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="student_name"/>
+                <field name="term_id"/>
+                <filter name="pending_scholarship" string="Awaiting scholarship review"
+                        domain="[('scholarship_state', '=', 'submitted')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_tariff" model="ir.actions.act_window">
+        <field name="name">Tuition Tariffs</field>
+        <field name="res_model">formula.campus.tariff</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_tuition" model="ir.actions.act_window">
+        <field name="name">Student Tuition</field>
+        <field name="res_model">formula.campus.tuition</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_scholarships" model="ir.actions.act_window">
+        <field name="name">Scholarship Review</field>
+        <field name="res_model">formula.campus.tuition</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('scholarship_state', '!=', 'none')]</field>
+        <field name="context">{'search_default_pending_scholarship': 1, 'create': False}</field>
+    </record>
+
+    <menuitem id="menu_finance_root" name="Campus Finance" sequence="27"
+              groups="group_billing_officer,group_scholarship_reviewer,group_finance_auditor"/>
+    <menuitem id="menu_tuition" name="Student Tuition" parent="menu_finance_root" action="action_tuition"
+              sequence="10" groups="group_billing_officer,group_finance_auditor"/>
+    <menuitem id="menu_scholarships" name="Scholarship Review" parent="menu_finance_root" action="action_scholarships"
+              sequence="20" groups="group_scholarship_reviewer,group_finance_auditor"/>
+    <menuitem id="menu_tariff" name="Tuition Tariffs" parent="menu_finance_root" action="action_tariff"
+              sequence="30" groups="group_billing_officer,group_finance_auditor"/>
+</odoo>

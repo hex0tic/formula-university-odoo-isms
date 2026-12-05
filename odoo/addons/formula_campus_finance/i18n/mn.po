@@ -1,0 +1,429 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#
+# * formula_campus_finance
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"PO-Revision-Date: 2026-12-05 10:00+0800\n"
+"Last-Translator: Formula Campus Finance\n"
+"Language-Team: Mongolian\n"
+"Language: mn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: formula_campus_finance
+#. odoo-python
+#: code:addons/formula_campus_finance/models/tuition.py:0
+msgid "A reviewer must be independent of the student, applicant and tuition preparer."
+msgstr ""
+"Оюутан, хүсэлт гаргагч, төлбөрийн бүртгэл үүсгэсэн ажилтан тухайн хүсэлтийг шийдвэрлэх эрхгүй."
+
+#. module: formula_campus_finance
+#: model:ir.model.fields,field_description:formula_campus_finance.field_formula_campus_tariff__amount
+#: model:ir.model.fields,field_description:formula_campus_finance.field_formula_campus_tuition__amount
+msgid "Amount"
+msgstr "Сургалтын төлбөрийн дүн"
+
+#. module: formula_campus_finance
+#: model:ir.model.constraint,message:formula_campus_finance.constraint_formula_campus_tuition_invoice_unique
+msgid "An invoice can belong to only one tuition record."
+msgstr "Нэг нэхэмжлэлийг зөвхөн нэг сургалтын төлбөрийн бүртгэлтэй холбож болно."
+
+#. module: formula_campus_finance
+#: model_terms:ir.ui.view,arch_db:formula_campus_finance.view_tuition_form
+msgid "Approve scholarship"
+msgstr "Тэтгэлэг батлах"
+
+#. module: formula_campus_finance
+#: model:ir.model.fields.selection,name:formula_campus_finance.selection__formula_campus_tuition__scholarship_state__approved
+msgid "Approved"
+msgstr "Баталсан"
+
+#. module: formula_campus_finance
+#: model:ir.model.fields,field_description:formula_campus_finance.field_formula_campus_tuition__award_amount
+msgid "Available scholarship"
+msgstr "Олгох боломжтой тэтгэлэг"
+
+#. module: formula_campus_finance
+#: model_terms:ir.ui.view,arch_db:formula_campus_finance.portal_campus_finance
+msgid "Awaiting issuance"
+msgstr "Нэхэмжлэл хараахан үүсээгүй"
+
+#. module: formula_campus_finance
+#: model:ir.model.fields.selection,name:formula_campus_finance.selection__formula_campus_tuition__scholarship_state__submitted
+msgid "Awaiting review"
+msgstr "Хянахыг хүлээж буй"
+
+#. module: formula_campus_finance
+#: model_terms:ir.ui.view,arch_db:formula_campus_finance.view_tuition_search
+msgid "Awaiting scholarship review"
+msgstr "Тэтгэлгийн хүсэлт хүлээгдэж буй"
+
+#. module: formula_campus_finance
+#: model:res.groups,name:formula_campus_finance.group_billing_officer
+msgid "Campus Billing Officer"
+msgstr "Сургалтын төлбөрийн ажилтан"
+
+#. module: formula_campus_finance
+#: model:ir.ui.menu,name:formula_campus_finance.menu_finance_root
+#: model:ir.module.category,name:formula_campus_finance.module_category_campus_finance
+#: model_terms:ir.ui.view,arch_db:formula_campus_finance.portal_my_home_finance
+#: model_terms:ir.ui.view,arch_db:formula_campus_finance.portal_campus_finance
+msgid "Campus Finance"
+msgstr "Сургалтын санхүү"
+
+#. module: formula_campus_finance
+#: model:res.groups,name:formula_campus_finance.group_finance_auditor
+msgid "Campus Finance Auditor"
+msgstr "Сургалтын санхүүгийн аудитор"
+
+#. module: formula_campus_finance
+#: model:res.groups,name:formula_campus_finance.group_scholarship_reviewer
+msgid "Campus Scholarship Reviewer"
+msgstr "Тэтгэлэг хянагч"
+
+#. module: formula_campus_finance
+#: model:ir.model.fields,field_description:formula_campus_finance.field_account_move__formula_tuition_ids
+msgid "Campus tuition records"
+msgstr "Сургалтын төлбөрийн бүртгэлүүд"
+
+#. module: formula_campus_finance
+#: model:ir.model,name:formula_campus_finance.model_formula_campus_tariff
+msgid "Campus tuition tariff"
+msgstr "Сургалтын төлбөрийн тариф"
+
+#. module: formula_campus_finance
+#. odoo-python
+#: code:addons/formula_campus_finance/models/tariff.py:0
+msgid "Choose a service product available for sale."
+msgstr "Борлуулах боломжтой үйлчилгээний бүтээгдэхүүн сонгоно уу."
+
+#. module: formula_campus_finance
+#: model:ir.model.fields,field_description:formula_campus_finance.field_formula_campus_tariff__company_id
+#: model:ir.model.fields,field_description:formula_campus_finance.field_formula_campus_tuition__company_id
+msgid "Company"
+msgstr "Компани"
+
+#. module: formula_campus_finance
+#: model:ir.model.fields,field_description:formula_campus_finance.field_formula_campus_tariff__currency_id
+#: model:ir.model.fields,field_description:formula_campus_finance.field_formula_campus_tuition__currency_id
+msgid "Currency"
+msgstr "Валют"
+
+#. module: formula_campus_finance
+#: model_terms:ir.ui.view,arch_db:formula_campus_finance.portal_campus_finance
+msgid "Currently unavailable"
+msgstr "Одоогоор харах боломжгүй"
+
+#. module: formula_campus_finance
+#: model:ir.model.fields,field_description:formula_campus_finance.field_formula_campus_tuition__decided_at
+msgid "Decided At"
+msgstr "Шийдвэр гаргасан огноо, цаг"
+
+#. module: formula_campus_finance
+#: model:ir.model.fields,field_description:formula_campus_finance.field_formula_campus_tuition__decided_by_id
+msgid "Decided By"
+msgstr "Шийдвэр гаргасан ажилтан"
+
+#. module: formula_campus_finance
+#: model_terms:ir.ui.view,arch_db:formula_campus_finance.portal_campus_finance
+msgid "Due date"
+msgstr "Төлөх эцсийн огноо"
+
+#. module: formula_campus_finance
+#. odoo-python
+#: code:addons/formula_campus_finance/models/tuition.py:0
+msgid "Enter a reason of 1 to 1,000 characters."
+msgstr "Шалтгаанаа 1–1,000 тэмдэгтэд багтаан бичнэ үү."
+
+#. module: formula_campus_finance
+#: model:ir.model.fields,field_description:formula_campus_finance.field_account_move__formula_is_campus_invoice
+msgid "Formula Is Campus Invoice"
+msgstr "Сургалтын төлбөрийн нэхэмжлэл"
+
+#. module: formula_campus_finance
+#: model_terms:ir.ui.view,arch_db:formula_campus_finance.portal_campus_finance
+#: model:ir.model.fields,field_description:formula_campus_finance.field_formula_campus_tuition__invoice_id
+msgid "Invoice"
+msgstr "Нэхэмжлэл"
+
+#. module: formula_campus_finance
+#: model_terms:ir.ui.view,arch_db:formula_campus_finance.portal_campus_finance
+msgid "Invoice total"
+msgstr "Нэхэмжлэлийн нийт дүн"
+
+#. module: formula_campus_finance
+#: model_terms:ir.ui.view,arch_db:formula_campus_finance.view_tuition_form
+msgid "Issue invoice"
+msgstr "Нэхэмжлэл үүсгэж баталгаажуулах"
+
+#. module: formula_campus_finance
+#: model_terms:ir.ui.view,arch_db:formula_campus_finance.portal_campus_finance
+msgid "My account"
+msgstr "Миний бүртгэл"
+
+#. module: formula_campus_finance
+#: model:ir.model.fields,field_description:formula_campus_finance.field_formula_campus_tuition__student_name
+msgid "Name"
+msgstr "Оюутны нэр"
+
+#. module: formula_campus_finance
+#. odoo-python
+#: code:addons/formula_campus_finance/models/tuition.py:0
+msgid "No invoice has been issued."
+msgstr "Нэхэмжлэл хараахан үүсээгүй байна."
+
+#. module: formula_campus_finance
+#: model:ir.model.fields.selection,name:formula_campus_finance.selection__formula_campus_tuition__scholarship_state__none
+msgid "No request"
+msgstr "Хүсэлт гаргаагүй"
+
+#. module: formula_campus_finance
+#. odoo-python
+#: code:addons/formula_campus_finance/models/tuition.py:0
+msgid "Only a pending request on unbilled tuition can be reviewed."
+msgstr "Зөвхөн нэхэмжлэл үүсээгүй төлбөрийн хүлээгдэж буй хүсэлтийг хянах боломжтой."
+
+#. module: formula_campus_finance
+#. odoo-python
+#: code:addons/formula_campus_finance/models/tuition.py:0
+msgid "Only billing officers can issue tuition invoices."
+msgstr "Зөвхөн сургалтын төлбөрийн ажилтан нэхэмжлэл үүсгэх эрхтэй."
+
+#. module: formula_campus_finance
+#. odoo-python
+#: code:addons/formula_campus_finance/models/tuition.py:0
+msgid "Only scholarship reviewers can make a decision."
+msgstr "Зөвхөн тэтгэлэг хянагч шийдвэр гаргах эрхтэй."
+
+#. module: formula_campus_finance
+#: model_terms:ir.ui.view,arch_db:formula_campus_finance.view_tuition_form
+msgid "Open invoice"
+msgstr "Нэхэмжлэл нээх"
+
+#. module: formula_campus_finance
+#: model_terms:ir.ui.view,arch_db:formula_campus_finance.portal_campus_finance
+msgid "Outstanding balance"
+msgstr "Төлөх үлдэгдэл"
+
+#. module: formula_campus_finance
+#: model:ir.model.fields,field_description:formula_campus_finance.field_formula_campus_tuition__partner_id
+msgid "Partner"
+msgstr "Харилцагч"
+
+#. module: formula_campus_finance
+#: model_terms:ir.ui.view,arch_db:formula_campus_finance.portal_campus_finance
+msgid "Payment status"
+msgstr "Төлбөрийн төлөв"
+
+#. module: formula_campus_finance
+#: model:ir.model.fields,field_description:formula_campus_finance.field_formula_campus_tuition__portal_user_id
+msgid "Portal User"
+msgstr "Порталын хэрэглэгч"
+
+#. module: formula_campus_finance
+#: model_terms:ir.ui.view,arch_db:formula_campus_finance.view_tuition_form
+msgid "Prepared at"
+msgstr "Бүртгэсэн огноо, цаг"
+
+#. module: formula_campus_finance
+#: model_terms:ir.ui.view,arch_db:formula_campus_finance.view_tuition_form
+msgid "Prepared by"
+msgstr "Бүртгэсэн ажилтан"
+
+#. module: formula_campus_finance
+#: model:ir.model.fields,field_description:formula_campus_finance.field_formula_campus_tariff__product_id
+msgid "Product"
+msgstr "Үйлчилгээний бүтээгдэхүүн"
+
+#. module: formula_campus_finance
+#: model_terms:ir.ui.view,arch_db:formula_campus_finance.portal_campus_finance
+msgid "Reason for applying"
+msgstr "Хүсэлт гаргах шалтгаан"
+
+#. module: formula_campus_finance
+#: model_terms:ir.ui.view,arch_db:formula_campus_finance.view_tuition_form
+msgid "Reject scholarship"
+msgstr "Тэтгэлгээс татгалзах"
+
+#. module: formula_campus_finance
+#: model:ir.model.fields.selection,name:formula_campus_finance.selection__formula_campus_tuition__scholarship_state__rejected
+msgid "Rejected"
+msgstr "Татгалзсан"
+
+#. module: formula_campus_finance
+#: model:ir.model.fields,field_description:formula_campus_finance.field_formula_campus_tuition__request_note
+msgid "Request Note"
+msgstr "Хүсэлт гаргах шалтгаан"
+
+#. module: formula_campus_finance
+#: model_terms:ir.ui.view,arch_db:formula_campus_finance.portal_campus_finance
+msgid "Request scholarship"
+msgstr "Тэтгэлэг хүсэх"
+
+#. module: formula_campus_finance
+#: model:ir.model.fields,field_description:formula_campus_finance.field_formula_campus_tuition__requested_at
+msgid "Requested At"
+msgstr "Хүсэлт гаргасан огноо, цаг"
+
+#. module: formula_campus_finance
+#: model:ir.model.fields,field_description:formula_campus_finance.field_formula_campus_tuition__requested_by_id
+msgid "Requested By"
+msgstr "Хүсэлт гаргасан оюутан"
+
+#. module: formula_campus_finance
+#: model:ir.ui.menu,name:formula_campus_finance.menu_scholarships
+#: model:ir.actions.act_window,name:formula_campus_finance.action_scholarships
+msgid "Scholarship Review"
+msgstr "Тэтгэлгийн хүсэлт хянах"
+
+#. module: formula_campus_finance
+#: model:ir.model.fields,field_description:formula_campus_finance.field_formula_campus_tuition__scholarship_state
+msgid "Scholarship State"
+msgstr "Тэтгэлгийн хүсэлтийн төлөв"
+
+#. module: formula_campus_finance
+#: model_terms:ir.ui.view,arch_db:formula_campus_finance.portal_campus_finance
+#: model:ir.model.fields,field_description:formula_campus_finance.field_formula_campus_tariff__award_amount
+msgid "Scholarship amount"
+msgstr "Тэтгэлгийн дүн"
+
+#. module: formula_campus_finance
+#: model_terms:ir.ui.view,arch_db:formula_campus_finance.view_tuition_form
+msgid "Scholarship audit"
+msgstr "Тэтгэлгийн шийдвэрийн бүртгэл"
+
+#. module: formula_campus_finance
+#: model_terms:ir.ui.view,arch_db:formula_campus_finance.portal_campus_finance
+msgid "Scholarship status"
+msgstr "Тэтгэлгийн хүсэлтийн төлөв"
+
+#. module: formula_campus_finance
+#. odoo-python
+#: code:addons/formula_campus_finance/models/tuition.py:0
+#, python-format
+msgid "Scholarship — %s"
+msgstr "Тэтгэлэг — %s"
+
+#. module: formula_campus_finance
+#. odoo-python
+#: code:addons/formula_campus_finance/models/tuition.py:0
+msgid "Select a tariff and a student. The workflow sets the other fields."
+msgstr "Тариф болон оюутныг сонгоно уу. Бусад талбар автоматаар бөглөгдөнө."
+
+#. module: formula_campus_finance
+#: model:ir.model.fields,field_description:formula_campus_finance.field_formula_campus_tuition__student_id
+msgid "Student"
+msgstr "Оюутан"
+
+#. module: formula_campus_finance
+#: model:ir.ui.menu,name:formula_campus_finance.menu_tuition
+#: model:ir.actions.act_window,name:formula_campus_finance.action_tuition
+msgid "Student Tuition"
+msgstr "Оюутны сургалтын төлбөр"
+
+#. module: formula_campus_finance
+#: model:ir.model,name:formula_campus_finance.model_formula_campus_tuition
+msgid "Student tuition"
+msgstr "Оюутны сургалтын төлбөр"
+
+#. module: formula_campus_finance
+#: model:ir.model.fields,field_description:formula_campus_finance.field_formula_campus_tuition__tariff_id
+msgid "Tariff"
+msgstr "Төлбөрийн тариф"
+
+#. module: formula_campus_finance
+#: model:ir.model.fields,field_description:formula_campus_finance.field_formula_campus_tariff__term_id
+#: model:ir.model.fields,field_description:formula_campus_finance.field_formula_campus_tuition__term_id
+msgid "Term"
+msgstr "Академик улирал"
+
+#. module: formula_campus_finance
+#. odoo-python
+#: code:addons/formula_campus_finance/models/tariff.py:0
+msgid "The company, term and product are fixed once the tariff is saved."
+msgstr "Тарифыг хадгалсны дараа компани, улирал, бүтээгдэхүүнийг өөрчлөх боломжгүй."
+
+#. module: formula_campus_finance
+#. odoo-python
+#: code:addons/formula_campus_finance/models/tuition.py:0
+msgid "The scholarship request must be reviewed before invoicing."
+msgstr "Нэхэмжлэл үүсгэхээс өмнө тэтгэлгийн хүсэлтийг шийдвэрлэнэ үү."
+
+#. module: formula_campus_finance
+#. odoo-python
+#: code:addons/formula_campus_finance/models/tuition.py:0
+msgid "The student must be active and linked to an active Portal user."
+msgstr "Идэвхтэй оюутны бүртгэлийг идэвхтэй порталын хэрэглэгчтэй холбосон байх шаардлагатай."
+
+#. module: formula_campus_finance
+#. odoo-python
+#: code:addons/formula_campus_finance/models/tuition.py:0
+msgid "The student's Portal account has changed. Review the account link before invoicing."
+msgstr ""
+"Оюутны порталын хэрэглэгч өөрчлөгдсөн байна. Нэхэмжлэхээс өмнө бүртгэлийн холбоосыг шалгана уу."
+
+#. module: formula_campus_finance
+#: model_terms:ir.ui.view,arch_db:formula_campus_finance.portal_campus_finance
+msgid "There are no tuition records for your account."
+msgstr "Таны сургалтын төлбөрийн бүртгэл одоогоор байхгүй байна."
+
+#. module: formula_campus_finance
+#: model:ir.model.constraint,message:formula_campus_finance.constraint_formula_campus_tuition_student_tariff_unique
+msgid "This student already has tuition for this term and company."
+msgstr "Энэ оюутны төлбөр тухайн компани, улиралд бүртгэгдсэн байна."
+
+#. module: formula_campus_finance
+#: model:ir.model.constraint,message:formula_campus_finance.constraint_formula_campus_tariff_company_term_unique
+msgid "This term already has a tuition tariff for the company."
+msgstr "Энэ компанид уг улирлын сургалтын төлбөрийн тариф бүртгэлтэй байна."
+
+#. module: formula_campus_finance
+#. odoo-python
+#: code:addons/formula_campus_finance/models/tuition.py:0
+msgid "This tuition is no longer open for a scholarship request."
+msgstr "Энэ сургалтын төлбөрт тэтгэлэг хүсэх боломжгүй."
+
+#. module: formula_campus_finance
+#: model:ir.ui.menu,name:formula_campus_finance.menu_tariff
+#: model:ir.actions.act_window,name:formula_campus_finance.action_tariff
+msgid "Tuition Tariffs"
+msgstr "Сургалтын төлбөрийн тариф"
+
+#. module: formula_campus_finance
+#: model_terms:ir.ui.view,arch_db:formula_campus_finance.view_tuition_form
+msgid "Tuition audit"
+msgstr "Төлбөрийн бүртгэлийн мэдээлэл"
+
+#. module: formula_campus_finance
+#. odoo-python
+#: code:addons/formula_campus_finance/models/tariff.py:0
+msgid "Tuition must be positive. The scholarship must be zero or less than tuition."
+msgstr ""
+"Сургалтын төлбөр тэгээс их байна. Тэтгэлгийн дүн тэгээс багагүй, сургалтын төлбөрөөс бага байна."
+
+#. module: formula_campus_finance
+#: model_terms:ir.ui.view,arch_db:formula_campus_finance.portal_campus_finance
+msgid "Tuition tariff"
+msgstr "Сургалтын төлбөрийн тариф"
+
+#. module: formula_campus_finance
+#. odoo-python
+#: code:addons/formula_campus_finance/models/tuition.py:0
+#, python-format
+msgid "Tuition — %s"
+msgstr "Сургалтын төлбөр — %s"
+
+#. module: formula_campus_finance
+#: model_terms:ir.ui.view,arch_db:formula_campus_finance.portal_my_home_finance
+msgid "Tuition, balances and scholarship requests"
+msgstr "Сургалтын төлбөр, үлдэгдэл, тэтгэлгийн хүсэлт"
+
+#. module: formula_campus_finance
+#. odoo-python
+#: code:addons/formula_campus_finance/models/tuition.py:0
+msgid "You can only apply for your own tuition."
+msgstr "Зөвхөн өөрийн сургалтын төлбөрт тэтгэлэг хүсэх боломжтой."

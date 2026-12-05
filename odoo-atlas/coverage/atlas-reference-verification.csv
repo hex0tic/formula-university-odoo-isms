@@ -1,0 +1,95 @@
+﻿id,portal,title,reference_state,evidence,live_route,source_css_match,layout_anchors_verified,filter_geometry_verified,table_geometry_verified,registration_state_geometry_verified,risk_matrix_palette_verified,grade_layout_verified,admissions_layout_verified,sentinel_chart_layout_verified,diff_from_local_render_percent,diff_from_zip_png_percent
+C1-S,Campus,Оюутны нүүр,Default,Архивын концепц,,,,,,,,,,,,
+C1-T,Faculty,Багшийн нүүр,Default,Архивын концепц,,,,,,,,,,,,
+C1-W,University,Сургуулийн нүүр,Default,Архивын концепц,,,,,,,,,,,,
+C2-S,Campus,Оюутны нүүр,Default,Архивын концепц,,,,,,,,,,,,
+C2-T,Faculty,Багшийн нүүр,Default,Архивын концепц,,,,,,,,,,,,
+C2-W,University,Сургуулийн нүүр,Default,Архивын концепц,,,,,,,,,,,,
+C3-S,Campus,Оюутны нүүр,Default,Архивын концепц,,,,,,,,,,,,
+C3-T,Faculty,Багшийн нүүр,Default,Архивын концепц,,,,,,,,,,,,
+C3-W,University,Сургуулийн нүүр,Default,Архивын концепц,,,,,,,,,,,,
+S01,Campus,Миний өдөр,Default,Браузераар харьцуулсан,/my/campus,True,.sidebar .topbar,False,False,False,False,False,False,False,0.924,1.062
+S01M,Campus,Миний өдөр,Default,Браузераар харьцуулсан,/my/campus,True,.topbar .bottomnav,False,False,False,False,False,False,False,1.183,1.189
+S02,Campus,Хичээлийн хуваарь,Default,Браузераар харьцуулсан,/my/campus/schedule,True,.sidebar .topbar,False,False,False,False,False,False,False,0.802,0.918
+S02M,Campus,Хичээлийн хуваарь,Default,Браузераар харьцуулсан,/my/campus/schedule,True,.topbar .bottomnav,False,False,False,False,False,False,False,1.043,1.08
+S03,Campus,Хичээл ба дүн,Default,Браузераар харьцуулсан,/my/campus/grades,True,.sidebar .topbar,False,True,False,False,False,False,False,0.684,0.81
+S04,Campus,Ирцийн мэдээлэл,Default,Браузераар харьцуулсан,/my/campus/attendance,True,.sidebar .topbar,False,True,False,False,False,False,False,0.77,0.867
+S05,Campus,Хичээл сонголт,Default,Браузераар харьцуулсан,/my/campus/register,True,.sidebar .topbar,True,False,False,False,False,False,False,1.188,1.285
+S05A,Campus,Хичээл сонголт,Confirmation,Браузераар харьцуулсан,HTTP workflow response,True,,False,False,True,False,False,False,False,,1.115
+S05B,Campus,Хичээл сонголт,Success,Браузераар харьцуулсан,HTTP workflow response,True,,False,False,True,False,False,False,False,,1.237
+S05C,Campus,Хичээл сонголт,Validation error,Браузераар харьцуулсан,/my/campus/register,True,.sidebar .topbar,True,False,True,False,False,False,False,1.266,1.364
+S06,Campus,Миний хүсэлтүүд,Default,Браузераар харьцуулсан,/my/campus/requests,True,.sidebar .topbar,False,False,False,False,False,False,False,1.128,1.229
+S07,Campus,Мэдэгдлийн төв,Default,Браузераар харьцуулсан,/my/campus/notifications,True,.sidebar .topbar,False,False,False,False,False,False,False,0.357,0.465
+S08,Campus,Транскрипт,Default,Браузераар харьцуулсан,/my/campus/transcript,True,.sidebar .topbar,False,False,False,False,False,False,False,0.655,0.748
+S09,Campus,Зөрчил мэдээлэх,Default,Браузераар харьцуулсан,/my/campus/incidents,True,.sidebar .topbar,False,False,False,False,False,False,False,0.205,0.339
+S09A,Campus,Миний мэдээлсэн зөрчил,Success,Браузераар харьцуулсан,HTTP workflow response,True,,False,False,False,False,False,False,False,,0.434
+S10,Campus,Тохиргоо,Default,Браузераар харьцуулсан,/my/campus/settings,True,.sidebar .topbar,False,False,False,False,False,False,False,0.609,0.757
+S10M,Campus,Тохиргоо,Default,Браузераар харьцуулсан,/my/campus/settings,True,.topbar .bottomnav,False,False,False,False,False,False,False,1.289,1.399
+S11,Campus,Миний өдөр,First-time / no student record,Браузераар харьцуулсан,HTTP workflow response,True,,False,False,False,False,False,False,False,,0.215
+S12,Campus,Хуваарь,Empty,Браузераар харьцуулсан,HTTP workflow response,True,,False,False,False,False,False,False,False,,0.231
+T01,Faculty,Ажлын өдөр,Default,Браузераар харьцуулсан,/campus/teacher,True,.sidebar .topbar,False,False,False,False,False,False,False,1.098,1.231
+T01M,Faculty,Ажлын өдөр,Default,Браузераар харьцуулсан,/campus/teacher,True,.topbar .bottomnav,False,False,False,False,False,False,False,1.285,1.291
+T02,Faculty,Хичээлийн дэлгэрэнгүй,Default,Браузераар харьцуулсан,/campus/teacher/offerings/37,True,.sidebar .topbar,True,True,False,False,False,False,False,0.676,0.798
+T03,Faculty,Ирц бүртгэх,Default,Браузераар харьцуулсан,/campus/teacher/sessions/11,True,.sidebar .topbar,False,False,False,False,False,False,False,1.649,1.778
+T03M,Faculty,Ирц бүртгэх,Default,Браузераар харьцуулсан,/campus/teacher/sessions/11,True,.topbar .bottomnav,False,False,False,False,False,False,False,1.231,1.23
+T03A,Faculty,Ирц бүртгэх,Success,Браузераар харьцуулсан,HTTP workflow response,True,,False,False,False,False,False,False,False,,1.775
+T03B,Faculty,Ирц бүртгэх,Validation error,Браузераар харьцуулсан,HTTP workflow response,True,,False,False,False,False,False,False,False,,1.812
+T04,Faculty,Дүн өөрчлөх хүсэлт,Default,Браузераар харьцуулсан,/campus/teacher/grades/38,True,.sidebar .topbar,False,False,False,False,False,False,False,0.435,0.615
+T04A,Faculty,Дүн өөрчлөх хүсэлт,Submitting,Илгээлтийн түр төлөвийг браузераар харьцуулсан,/campus/teacher/grades/38,True,.sidebar .topbar,False,False,False,False,False,False,False,0.445,0.622
+T04B,Faculty,Дүн өөрчлөх хүсэлт,Success,Браузераар харьцуулсан,HTTP workflow response,True,,False,False,False,False,False,False,False,,1.033
+T05,Faculty,Мэдэгдэл,Default,Браузераар харьцуулсан,/campus/teacher/notifications,True,.sidebar .topbar,False,False,False,False,False,False,False,0.574,0.671
+T06,Faculty,Багшийн бүртгэл,Permission-limited,Браузераар харьцуулсан,/campus/teacher,True,.sidebar .topbar,False,False,False,False,False,False,False,0.312,0.387
+T07,Faculty,Зөрчил мэдээлэх,Default,Браузераар харьцуулсан,/my/campus/incidents,True,.sidebar .topbar,False,False,False,False,False,False,False,0.571,0.686
+T08,Faculty,Багшийн тохиргоо,Default,Браузераар харьцуулсан,/campus/teacher/settings,True,.sidebar .topbar,False,False,False,False,False,False,False,0.804,0.935
+W01,University,Сургуулийн нүүр,Default,Браузераар харьцуулсан,/university,True,.webnav,False,False,False,False,False,False,False,0.125,0.261
+W01M,University,Сургуулийн нүүр,Default,Браузераар харьцуулсан,/university,True,.webnav,False,False,False,False,False,False,False,3.696,0.281
+W02,University,Хөтөлбөрүүд,Default,Браузераар харьцуулсан,/university/programs,True,.webnav,False,False,False,False,False,False,False,0.213,0.395
+W02A,University,Хөтөлбөрүүд,Empty,Браузераар харьцуулсан,/university/programs,True,.webnav,False,False,False,False,False,False,False,0.022,0.115
+W03,University,Кибер аюулгүй байдал,Default,Браузераар харьцуулсан,/university/programs/cybersecurity,True,.webnav,False,False,False,False,False,False,False,1.513,1.607
+W04,University,Элсэлт,Default,Браузераар харьцуулсан,/university/admissions,True,.webnav,False,False,False,False,False,True,False,0.026,0.207
+W05,University,Элсэх өргөдөл,Default,Браузераар харьцуулсан,/university/admissions/apply,True,.webnav,False,False,False,False,False,False,False,0.193,0.401
+W05M,University,Элсэх өргөдөл,Default,Браузераар харьцуулсан,/university/admissions/apply,True,.webnav,False,False,False,False,False,False,False,0.483,0.674
+W06,University,Өргөдөл хүлээн авлаа,Success,Браузераар харьцуулсан,HTTP workflow response,True,,False,False,False,False,False,False,False,,1.478
+W07,University,Өргөдлийн төлөв,Default,Браузераар харьцуулсан,/university/admissions/status,True,.webnav,False,False,False,False,False,False,False,0.791,0.92
+W07A,University,Өргөдлийн төлөв,Failure / retry,Браузераар харьцуулсан,HTTP workflow response,True,,False,False,False,False,False,False,False,,0.193
+W08,University,Лавлагаа бүртгэгдлээ,Success,Браузераар харьцуулсан,HTTP workflow response,True,,False,False,False,False,False,False,False,,0.102
+W09,University,Мэдээ ба арга хэмжээ,Default,Браузераар харьцуулсан,/university/news,True,.webnav,False,False,False,False,False,False,False,0.356,0.44
+W10,University,Хуудас олдсонгүй,Not found,Браузераар харьцуулсан,/university/programs/unmatched-program,True,.webnav,False,False,False,False,False,False,False,0,0.08
+A01,Shared,Нэвтрэх,Default,Браузераар харьцуулсан,/web/login,True,.loginside,False,False,False,False,False,False,False,0.012,0.131
+A01M,Shared,Нэвтрэх,Default,Браузераар харьцуулсан,/web/login,True,,False,False,False,False,False,False,False,0.052,0.197
+A02,Shared,Аюулгүй нэвтрэх,Default,Браузераар харьцуулсан,/web/login/totp,True,.loginside,False,False,False,False,False,False,False,0.034,0.135
+I01,Sentinel,Аюулгүй байдлын удирдлагын төв,Default,Браузераар харьцуулсан,/atlas/sentinel/I01,True,.sidebar .topbar,False,False,False,True,False,False,True,1.865,2.028
+I01D,Sentinel,Аюулгүй байдлын удирдлагын төв,Default,Браузераар харьцуулсан,/atlas/sentinel/I01D,True,.sidebar .topbar,False,False,False,True,False,False,True,1.863,2.024
+I01M,Sentinel,Аюулгүй байдлын удирдлагын төв,Default,Браузераар харьцуулсан,/atlas/sentinel/I01,True,.topbar .bottomnav,False,False,False,True,False,False,True,0.845,0.847
+I02,Sentinel,Зөрчил шийдвэрлэх төв,Default,Браузераар харьцуулсан,/atlas/sentinel/I02,True,.sidebar .topbar,True,True,False,False,False,False,False,1.243,1.403
+I02A,Sentinel,Зөрчлийн дэлгэрэнгүй,Drawer / investigation,Браузераар харьцуулсан,/atlas/sentinel/I02,True,.sidebar .topbar .drawer,True,True,False,False,False,False,False,0.949,1.169
+I03,Sentinel,Эрсдэлийн бүртгэл,Default,Браузераар харьцуулсан,/atlas/sentinel/I03,True,.sidebar .topbar,False,True,False,True,False,False,False,0.84,0.992
+I04,Sentinel,Хяналт ба SoA,Default,Браузераар харьцуулсан,/atlas/sentinel/I04,True,.sidebar .topbar,False,True,False,False,False,False,False,0.515,0.672
+I05,Sentinel,Хөрөнгийн бүртгэл,Default,Браузераар харьцуулсан,/atlas/sentinel/I05,True,.sidebar .topbar,True,True,False,False,False,False,False,1.546,1.71
+I06,Sentinel,Нотлох баримт,Default,Браузераар харьцуулсан,/atlas/sentinel/I06,True,.sidebar .topbar,False,False,False,False,False,False,False,1.218,1.38
+I07,Sentinel,Хяналтын тестүүд,Default,Браузераар харьцуулсан,/atlas/sentinel/I07,True,.sidebar .topbar,False,True,False,False,False,False,False,1.202,1.368
+I08,Sentinel,Олдвор ба CAPA,Default,Браузераар харьцуулсан,/atlas/sentinel/I08,True,.sidebar .topbar,False,False,False,False,False,False,False,1.478,1.645
+I09,Sentinel,Бодлого,Default,Браузераар харьцуулсан,/atlas/sentinel/I09,True,.sidebar .topbar,False,False,False,False,False,False,False,1.337,1.5
+I10,Sentinel,Аудитын гинж,Default,Браузераар харьцуулсан,/atlas/sentinel/I10,True,.sidebar .topbar,False,False,False,False,False,False,False,1.383,1.51
+I11,Sentinel,Эрхийн засаглал,Default,Браузераар харьцуулсан,/atlas/sentinel/I11,True,.sidebar .topbar,False,False,False,False,False,False,False,1.383,1.55
+I12,Sentinel,Эрхийн тойм ба баталгаажуулалт,Default,Браузераар харьцуулсан,/atlas/sentinel/I12,True,.sidebar .topbar,False,False,False,False,False,False,False,1.275,1.438
+I13,Sentinel,ISMS туслах,Default,Браузераар харьцуулсан,/atlas/sentinel/I13,True,.sidebar .topbar,False,False,False,False,False,False,False,1.071,1.206
+I14,Sentinel,Интеграцийн төв,Default,Браузераар харьцуулсан,/atlas/sentinel/I14,True,.sidebar .topbar,False,True,False,False,False,False,False,1.393,1.514
+I15,Sentinel,Тусламжийн тасалбар,Default,Браузераар харьцуулсан,/atlas/sentinel/I15,True,.sidebar .topbar,False,True,False,False,False,False,False,1.211,1.367
+I16,Sentinel,Бараа материал,Default,Браузераар харьцуулсан,/atlas/sentinel/I16,True,.sidebar .topbar,False,True,False,False,False,False,False,1.31,1.442
+I17,Sentinel,Удирдлагын тайлан,Default,Браузераар харьцуулсан,/atlas/sentinel/I17,True,.sidebar .topbar,False,False,False,False,False,False,False,0.142,0.273
+I18,Sentinel,Аюулгүй байдлын удирдлагын төв,Loading,Браузераар харьцуулсан,/atlas/sentinel/I18,True,.sidebar .topbar,False,False,False,False,False,False,False,0.142,0.251
+I19,Sentinel,Зөрчил шийдвэрлэх төв,Failure / retry,Тусгаарласан процессийн 503 хариуг браузераар харьцуулсан,HTTP workflow response,True,,False,False,False,False,False,False,False,,0.487
+O01,Operations,Сургалтын удирдлага,Default,Браузераар харьцуулсан,/atlas/operations/O01,True,.sidebar .topbar,False,False,False,False,False,False,False,0.525,0.615
+O02,Operations,Дүн хянан шийдвэрлэх,Default,Браузераар харьцуулсан,/atlas/operations/O02,True,.sidebar .topbar,False,False,False,False,True,False,False,0.552,0.641
+O02A,Operations,Дүн хянан шийдвэрлэх,Confirmation,Браузераар харьцуулсан,/atlas/operations/O02,True,.sidebar .topbar .dialog,False,False,False,False,True,False,False,0.426,0.521
+O03,Operations,Элсэлтийн өргөдөл,Default,Браузераар харьцуулсан,/atlas/operations/O03,True,.sidebar .topbar,True,True,False,False,False,False,False,1.576,1.701
+O04,Operations,Академик каталог,Default,Браузераар харьцуулсан,/atlas/operations/O04,True,.sidebar .topbar,True,True,False,False,False,False,False,1.753,1.84
+O05,Operations,Хөтөлбөр нийтлэх,Default,Браузераар харьцуулсан,/atlas/operations/O05,True,.sidebar .topbar,False,False,False,False,False,False,False,1.659,1.749
+O06,Operations,Системийн тохиргоо,Default,Браузераар харьцуулсан,/atlas/operations/O06,True,.sidebar .topbar,False,False,False,False,False,False,False,1.121,1.233
+O07,Operations,Formula туслах,Default,Браузераар харьцуулсан,/atlas/operations/O07,True,.sidebar .topbar,False,False,False,False,False,False,False,1.501,1.607
+P01,Campus,Даалгавар ба сурах материал,Default,Браузераар харьцуулсан,/my/campus/learning,True,.sidebar .topbar,False,False,False,False,False,False,False,0.732,0.818
+P02,Campus,Төлбөрийн мэдээлэл,Default,Браузераар харьцуулсан,/my/campus-finance,True,.sidebar .topbar,False,False,False,False,False,False,False,1.162,1.248
+S13M,Campus,Бусад / Navigation,Default,Браузераар харьцуулсан,/my/campus/more,True,.topbar .bottomnav,False,False,False,False,False,False,False,0.102,0.107
+T09M,Faculty,Бусад / Navigation,Default,Браузераар харьцуулсан,/campus/teacher/more,True,.topbar .bottomnav,False,False,False,False,False,False,False,0.128,0.13
+I20M,Sentinel,Бусад / Navigation,Default,Браузераар харьцуулсан,/atlas/sentinel/I20M,True,.topbar .bottomnav,False,False,False,False,False,False,False,0.082,0.087

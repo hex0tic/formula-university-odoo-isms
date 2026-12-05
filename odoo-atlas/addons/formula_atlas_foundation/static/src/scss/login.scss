@@ -1,0 +1,114 @@
+#wrapwrap > main > :is(.oe_website_login_container, .container):has(.atlas-login-intro) {
+    display: grid;
+    grid-template-columns: minmax(19rem, .95fr) minmax(19rem, 1fr);
+    align-items: center;
+    align-content: center;
+    gap: .75rem clamp(2rem, 7vw, 8rem);
+    width: 100%;
+    min-height: 100svh;
+    max-width: none;
+    padding: clamp(1rem, 5vw, 5rem) !important;
+    background: var(--atlas-canvas);
+    color: var(--atlas-ink);
+
+    > :is(form, owl-component, .o_database_list, .oe_login_form) {
+        grid-column: 2;
+        justify-self: center;
+        width: 100%; max-width: 28rem;
+    }
+    > .o_database_list { max-width: 28rem !important; }
+    > owl-component:not(:has(*)) { display: none; }
+    :is(.oe_login_form:not(.d-none), .o_user_switch) {
+        padding: clamp(1.2rem, 4vw, 2rem);
+        background: var(--atlas-paper);
+        color: var(--atlas-ink);
+        border: 1px solid var(--atlas-border);
+        border-radius: 20px;
+        box-shadow: 0 18px 64px #182c3010;
+    }
+    > form.oe_login_form:not(.d-none) { margin: 0; }
+    .form-control {
+        background: var(--atlas-paper);
+        color: var(--atlas-ink);
+        border-color: var(--atlas-border);
+    }
+    .oe_login_buttons .btn-primary {
+        min-height: 44px;
+        color: var(--atlas-paper);
+        border-color: var(--atlas-accent);
+        background: var(--atlas-accent);
+    }
+    .oe_login_form :is(a, input, button):focus-visible { outline: 2px solid var(--atlas-focus); outline-offset: 3px; }
+
+    @media (max-width: 770px) {
+        grid-template-columns: minmax(0, 1fr);
+        align-content: start;
+        > :is(form, owl-component, .o_database_list, .oe_login_form) { grid-column: 1; }
+    }
+}
+#wrapwrap:has(.atlas-login-intro) #top { display: none; }
+.atlas-login-intro {
+    position: relative;
+    isolation: isolate;
+    align-self: stretch;
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    overflow: hidden;
+    min-height: #{"min(680px, 85vh)"};
+    padding: clamp(1.3rem, 4vw, 4rem);
+    border-radius: 26px;
+    color: #fff;
+    background: var(--atlas-hero);
+
+    &::before, &::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        border-radius: 50%;
+        inset: auto -24% -61% auto;
+        width: 118%;
+        aspect-ratio: 1;
+        border: 1px solid var(--atlas-hero-accent);
+        opacity: .36;
+        box-shadow: 0 0 0 3rem #83d5cb12, 0 0 0 6rem #83d5cb16;
+    }
+    &::after { transform: translate(-17%, -14%); opacity: .2; }
+    > a {
+        width: fit-content;
+        color: #fff;
+        border-bottom: 1px solid var(--atlas-hero-accent);
+        text-decoration: none;
+        padding-block: .55rem;
+    }
+    .atlas-mark { background: #fff2; }
+    @media (max-width: 770px) {
+        grid-row: auto;
+        min-height: 0;
+        border-radius: 18px;
+        gap: .9rem;
+    }
+}
+.atlas-login-brand { display: flex; align-items: center; gap: .7rem; line-height: 1.05; letter-spacing: .1em; }
+.atlas-login-brand strong span { color: var(--atlas-hero-accent); }
+.atlas-login-brand small { display: block; margin-top: .26rem; font-size: .58rem; }
+.atlas-login-copy { max-width: 37ch; font-size: clamp(.95rem, 1.6vw, 1.15rem); }
+.atlas-login-copy > p:last-child { margin-bottom: 0; }
+.atlas-login-title { margin-block: .65rem 1rem; font-weight: 800; line-height: 1.07; font-size: clamp(1.7rem, 4.4vw, 4.1rem); letter-spacing: -.055em; }
+.atlas-login-kicker { font-size: .75rem; font-weight: 800; letter-spacing: .11em; margin: 0; }
+.atlas-login-intro .atlas-login-kicker { color: var(--atlas-hero-accent); }
+.atlas-login-heading {
+    margin-bottom: 1.4rem;
+    > h1 { font-weight: 800; font-size: clamp(1.6rem, 3vw, 2.45rem); letter-spacing: -.04em; margin-block: .3rem; }
+    > p { color: var(--atlas-muted); }
+}
+
+.atlas-totp-help { color: var(--atlas-muted); margin-block: 0 1rem; }
+.oe_login_form:has(.atlas-totp-help) .form-control { min-height: 44px; }
+.oe_login_form:has(.atlas-totp-help) label[for="switch-remember"] {
+    display: inline;
+    vertical-align: middle;
+}

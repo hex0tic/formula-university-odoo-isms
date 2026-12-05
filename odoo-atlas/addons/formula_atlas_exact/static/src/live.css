@@ -1,0 +1,123 @@
+/* The supplied stylesheet is the visual contract. Only live keyboard states,
+   controls absent from the prototype, and browser native behavior are set here. */
+[data-atlas-screen] [aria-disabled="true"] { cursor: default; pointer-events: none; }
+[data-atlas-screen] .topsearch[role="button"] { cursor: pointer; }
+[data-atlas-screen] :focus-visible { outline: 2px solid var(--focus, #2563eb); outline-offset: 3px; }
+[data-atlas-screen] .loginform { margin: 0; }
+[data-atlas-screen] .atlas-login-options > summary { cursor: pointer; font-size: 11px; color: var(--muted); }
+[data-atlas-screen] .atlas-login-options > label { display: block; margin-top: .3rem; color: var(--muted); }
+[data-atlas-screen] .atlas-login-options input { vertical-align: middle; }
+[data-atlas-screen] .rowbetween > a { color: inherit; }
+/* Keep the reference foreground when a static card becomes a live link. */
+[data-atlas-screen] :is(a.metric, a.lineitem, a.workspace, a.sidehelp) { color: inherit; }
+[data-atlas-screen] .atlas-reference-filter { position: relative; min-width: 105px; max-width: 100%; }
+[data-atlas-screen] .atlas-reference-option {
+    max-width: 15rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+[data-atlas-screen] .atlas-reference-filter > select {
+    position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
+}
+[data-atlas-screen] .atlas-reference-filter:focus-within {
+    outline: 2px solid var(--focus, #2563eb); outline-offset: 3px;
+}
+[data-atlas-screen] .atlas-reference-filter > select option { color: var(--ink); background: var(--paper); }
+[data-atlas-screen] .filters .search input::placeholder { color: var(--muted); opacity: 1; }
+[data-atlas-screen] .filters .search input[type="search"] {
+    appearance: none; padding: 0; margin: 0; min-height: 0;
+}
+[data-atlas-screen^="S05"] .course h3 {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    overflow-wrap: anywhere;
+}
+[data-atlas-screen="S05A"] #campus-registration-confirm:focus { outline: none; }
+[data-atlas-screen="O02A"] #atlas-reject-title:focus { outline: none; }
+[data-atlas-screen] .atlas-grade-pager {
+    display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted);
+}
+[data-atlas-screen] .atlas-grade-pager a {
+    color: var(--accent); min-width: 24px; text-align: center; font-weight: 700;
+}
+[data-atlas-screen^="O02"] .atlas-grade-reason summary {
+    display: block; color: var(--muted); cursor: pointer;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+[data-atlas-screen^="O02"] .atlas-grade-reason summary::-webkit-details-marker { display: none; }
+[data-atlas-screen^="O02"] .atlas-grade-reason p { margin-block: 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+[data-atlas-screen] table[data-atlas-reference-columns] { table-layout: fixed; min-width: 630px; }
+[data-atlas-screen] table[data-atlas-reference-columns] :is(td, th) {
+    text-overflow: ellipsis; overflow: hidden;
+}
+[data-atlas-screen] table[data-atlas-reference-columns] td small {
+    text-overflow: ellipsis; overflow: hidden;
+}
+[data-atlas-screen="I03"] main > .two { min-height: 285px; }
+[data-atlas-screen="I03"] .linecopy { min-width: 0; }
+[data-atlas-screen="I03"] .linecopy > b {
+    overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+@media (max-width: 760px) {
+    [data-atlas-screen="I03"] main > .two { min-height: 0; }
+}
+[data-atlas-screen] .atlas-search-dialog {
+    margin: 10vh auto auto; border: 1px solid var(--line, #dfe6e0); padding: 1.2rem;
+    width: calc(100% - 30px); max-width: 530px; border-radius: 16px;
+    background: var(--paper, white); color: var(--ink, #182c30);
+}
+[data-atlas-screen] .atlas-search-dialog::backdrop { background: #172a3180; }
+[data-atlas-screen] .atlas-search-dialog input { width: 100%; margin-block: .5em; }
+[data-atlas-screen] .atlas-search-dialog a { display: block; padding: .65em .4em; border-radius: 7px; }
+[data-atlas-screen] .atlas-search-dialog a:hover { background: var(--soft, #e8f2ea); }
+
+/* Maintain the MFA footer row in the reference and expose the optional Odoo
+   remember-device checkbox when the user opens it. */
+[data-atlas-screen="A02"] .atlas-login-options { position: relative; }
+[data-atlas-screen="A02"] .atlas-login-options > label {
+    position: absolute; z-index: 1; inset-inline-end: 0; top: 1.3rem;
+    display: flex; align-items: center; gap: .4rem; white-space: nowrap;
+    background: var(--paper); padding: .45rem .65rem; border: 1px solid var(--line); border-radius: 6px;
+}
+[data-atlas-screen="A02"] .atlas-login-options:not([open]) > label { display: none; }
+
+[data-atlas-screen="I02A"] .atlas-incident-description {
+    color: var(--muted); margin-block: .7rem; font-size: .85rem;
+}
+[data-atlas-screen="I02A"] .atlas-incident-description summary { cursor: pointer; }
+[data-atlas-screen="I02A"] .atlas-incident-description p { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+[data-atlas-screen] .atlas-sentinel-search-submit {
+    display: inline-flex; padding: 0; border: 0; color: inherit; background: transparent;
+    cursor: pointer; flex: none; align-items: center;
+}
+[data-atlas-screen] :is(.atlas-sentinel-pager, .atlas-list-pager) {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end;
+    gap: .7rem; color: var(--muted); font-size: 12px; margin-top: .65rem;
+}
+[data-atlas-screen] .cardhead > .atlas-list-pager { margin-top: 0; }
+[data-atlas-screen] :is(.atlas-sentinel-pager, .atlas-list-pager) > a {
+    color: var(--accent); text-decoration: underline; text-underline-offset: 2px;
+}
+[data-atlas-screen="S04"] .atlas-attendance-additional > summary {
+    color: var(--accent); font-size: 12px; cursor: pointer;
+}
+[data-atlas-screen="S04"] .atlas-attendance-additional { position: relative; }
+[data-atlas-screen="S04"] .atlas-attendance-extra {
+    position: absolute; z-index: 4; inset-inline-end: 0;
+    width: min(430px, 75vw); max-height: 55vh; overflow: auto;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 10px;
+    box-shadow: var(--shadow); padding-inline: 12px;
+}
+[data-atlas-screen] .atlas-incident-history > summary {
+    color: var(--accent); cursor: pointer; font-size: 12px; padding-block: .4rem;
+}
+
+@media (max-width: 760px) {
+    [data-atlas-screen="S01"] .dashboardlead .hero h2 {
+        white-space: nowrap; text-overflow: ellipsis; overflow: hidden;
+    }
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+    [data-atlas-screen="T01"] .two { grid-template-columns: minmax(0, 1fr); }
+    [data-atlas-screen="T01"] .coursegrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-atlas-screen="T01"] .course :is(h3, p) { overflow-wrap: anywhere; }
+}

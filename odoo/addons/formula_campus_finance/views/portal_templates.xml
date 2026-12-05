@@ -1,0 +1,61 @@
+<odoo>
+    <template id="portal_my_home_finance" inherit_id="portal.portal_my_home" name="Campus Finance portal tile">
+        <xpath expr="//div[@id='portal_common_category']" position="before">
+            <div t-if="campus_finance_has_tuition" class="o_portal_category row g-2 mt-3">
+                <t t-call="portal.portal_docs_entry">
+                    <t t-set="title">Campus Finance</t>
+                    <t t-set="text">Tuition, balances and scholarship requests</t>
+                    <t t-set="url" t-value="'/my/campus-finance'"/>
+                    <t t-set="config_card" t-value="True"/>
+                </t>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="portal_campus_finance" name="Campus Finance">
+        <t t-call="portal.portal_layout">
+            <main class="container py-4">
+                <a href="/my/home">My account</a>
+                <h1 class="mt-2 mb-4">Campus Finance</h1>
+                <div t-if="scholarship_notice" class="alert alert-warning" role="alert" t-out="scholarship_notice"/>
+                <p t-if="not tuition_rows">There are no tuition records for your account.</p>
+                <section t-foreach="tuition_rows" t-as="row" class="card mb-3">
+                    <div class="card-body">
+                        <h2 class="h4 card-title" t-out="row['term']"/>
+                        <p class="text-muted" t-out="row['company']"/>
+                        <dl class="row mb-2">
+                            <dt class="col-sm-4">Tuition tariff</dt><dd class="col-sm-8" t-out="row['tuition']"/>
+                            <t t-if="row['award']">
+                                <dt class="col-sm-4">Scholarship amount</dt><dd class="col-sm-8" t-out="row['award']"/>
+                            </t>
+                            <dt class="col-sm-4">Scholarship status</dt><dd class="col-sm-8" t-out="row['scholarship']"/>
+                            <t t-if="row.get('invoice')">
+                                <t t-set="invoice" t-value="row['invoice']"/>
+                                <dt class="col-sm-4">Invoice</dt><dd class="col-sm-8" t-out="invoice['name']"/>
+                                <dt class="col-sm-4">Invoice total</dt><dd class="col-sm-8" t-out="invoice['total']"/>
+                                <dt class="col-sm-4">Outstanding balance</dt><dd class="col-sm-8" t-out="invoice['balance']"/>
+                                <dt class="col-sm-4">Payment status</dt><dd class="col-sm-8" t-out="invoice['payment']"/>
+                                <t t-if="invoice['due']">
+                                    <dt class="col-sm-4">Due date</dt><dd class="col-sm-8" t-out="invoice['due']"/>
+                                </t>
+                            </t>
+                            <t t-else="">
+                                <dt class="col-sm-4">Invoice</dt>
+                                <dd class="col-sm-8" t-if="row['is_issued']">Currently unavailable</dd>
+                                <dd class="col-sm-8" t-else="">Awaiting issuance</dd>
+                            </t>
+                        </dl>
+                        <form t-if="row['can_apply']" method="post"
+                              t-attf-action="/my/campus-finance/#{row['id']}/scholarship" class="border-top pt-3">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <label t-attf-for="scholarship-#{row['id']}" class="form-label">Reason for applying</label>
+                            <textarea t-attf-id="scholarship-#{row['id']}" class="form-control mb-2"
+                                      name="note" rows="2" required="required" maxlength="1000"/>
+                            <button type="submit" class="btn btn-primary">Request scholarship</button>
+                        </form>
+                    </div>
+                </section>
+            </main>
+        </t>
+    </template>
+</odoo>
